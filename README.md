@@ -11,7 +11,7 @@
 
 <p align="center">
   📜 Paper (coming soon) ·
-  🤗 <a href="https://huggingface.co/joykirat">Models</a> ·
+  🤗 <a href="https://huggingface.co/collections/joykirat/tmin-6b0ef83f6100469b120f2bf2">Models &amp; data</a> ·
   📦 <a href="https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools">ZPD task pools</a> ·
   🧭 <a href="REPRODUCE.md">Reproduction guide</a>
 </p>
