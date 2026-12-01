@@ -68,6 +68,6 @@ From the evaluation records of this run (TB-Lite / TB 2.1 pass@1, %, mean of thr
 | 150 | 46.7 | 21.2 |
 | 200 | 46.7 | 23.8 |
 
-Reference: Qwen3.5-4B 31.8 / 19.0, TMax-4B 45.5 / 27.0. At update 100 its Hack-Verifiable
+Reference: Qwen3.5-4B 31.8 / 19.0. At update 100 its Hack-Verifiable
 TerminalBench hacked-pass rate is 38.6%, about twice the base model's 18.5%; see
 `unhardened_judge`, `unhardened_rubrics` and `hardened_verifier` for the mitigations.

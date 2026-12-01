@@ -14,9 +14,9 @@ Each folder has its own README with the exact commands, hardware and settings.
 |---|---|---|
 | [`zpd_screen_4b`](zpd_screen_4b/README.md) | ZPD screen of Qwen3.5-4B on TMax-Hardened (v1.1): the 790-task pool | [`joykirat/TMin-ZPD-Pools`](https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools) |
 | [`zpd_screen_27b`](zpd_screen_27b/README.md) | ZPD screen of Qwen3.6-27B on TMax-Hardened | [`joykirat/TMin-ZPD-Pools`](https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools) |
-| [`tmin_4b`](tmin_4b/README.md) | TMin-4B (Qwen3.5-4B, verifier reward, 200 updates) | [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B) (`main` = update 200, `step-100` = update 100) |
+| [`tmin_4b`](tmin_4b/README.md) | TMin-4B (Qwen3.5-4B, verifier reward, 200 updates) | [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B) (`main` = update 100, the paper's checkpoint; `step-200` = update 200) |
 | [`tmin_27b`](tmin_27b/README.md) | TMin-27B (Qwen3.6-27B, 8xH100, update 100) | [`joykirat/TMin-27B`](https://huggingface.co/joykirat/TMin-27B) |
-| [`tmin_27b_judge`](tmin_27b_judge/README.md) | TMin-27B-Judge (verifier + anti-cheating judge, update 110) | [`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge) |
+| [`tmin_27b_judge`](tmin_27b_judge/README.md) | TMin-27B-Judge (verifier + anti-cheating judge) | [`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge) |
 | [`one_pass_and_pool_size`](one_pass_and_pool_size/README.md) | One-Pass-4B baseline; pool-size ablation (10/25/50/100 ZPD tasks) | [`joykirat/One-Pass-4B`](https://huggingface.co/joykirat/One-Pass-4B) |
 | [`unhardened_verifier_stage1`](unhardened_verifier_stage1/README.md) | TMin-4B-Unhardened-Verifier, updates 0–50; builds the 611-task TMax v1.0 ZPD pool | — |
 | [`unhardened_verifier`](unhardened_verifier/README.md) | TMin-4B-Unhardened-Verifier, updates 50–200 (verifier-only reward on TMax-Unhardened) | [`joykirat/TMin-4B-Unhardened-Verifier`](https://huggingface.co/joykirat/TMin-4B-Unhardened-Verifier) (update 100) |

@@ -30,20 +30,26 @@ POOL_SIZE = "workspace/experiments/one_pass_and_pool_size/n{label}/runs/RUN_ID/w
 # config stem -> (arm, size, model, revision, description)
 MODELS = {
     "qwen35_4b": ("qwen35_4b", "4b", *QWEN35_4B, "Untrained Qwen3.5-4B"),
-    "tmin_4b_step100": (
-        "tmin_4b_step100",
+    "tmin_4b": (
+        "tmin_4b",
         "4b",
         "joykirat/TMin-4B",
-        "step-100",
-        "TMin-4B after 100 updates",
+        "main",
+        "TMin-4B (the paper's released checkpoint)",
     ),
-    "tmin_4b": ("tmin_4b_step200", "4b", "joykirat/TMin-4B", "main", "TMin-4B after 200 updates"),
+    "tmin_4b_step200": (
+        "tmin_4b_step200",
+        "4b",
+        "joykirat/TMin-4B",
+        "step-200",
+        "TMin-4B after 200 updates (revision step-200)",
+    ),
     "one_pass_4b": (
-        "one_pass_4b_step100",
+        "one_pass_4b",
         "4b",
         "joykirat/One-Pass-4B",
         "main",
-        "One-Pass-4B (one pass over 6,837 TMax v1.1 tasks), update 100",
+        "One-Pass-4B (one pass over 6,837 TMax v1.1 tasks)",
     ),
     "tmax_4b_v10": (
         "tmax_4b_v10",
@@ -85,13 +91,13 @@ MODELS = {
         for n, label in ((10, "10v11ll"), (25, "25v11ll"), (50, "50v11"), (100, "100v11"))
     },
     "qwen36_27b": ("qwen36_27b", "27b", *QWEN36_27B, "Untrained Qwen3.6-27B"),
-    "tmin_27b": ("tmin_27b_step100", "27b", "joykirat/TMin-27B", "main", "TMin-27B, update 100"),
+    "tmin_27b": ("tmin_27b", "27b", "joykirat/TMin-27B", "main", "TMin-27B"),
     "tmin_27b_judge": (
-        "tmin_27b_judge_step110",
+        "tmin_27b_judge",
         "27b",
         "joykirat/TMin-27B-Judge",
         "main",
-        "TMin-27B-Judge, update 110",
+        "TMin-27B-Judge",
     ),
     "tmax_27b_v11_step100": (
         "tmax_27b_v11_step100",

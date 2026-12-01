@@ -68,7 +68,6 @@ trials passed after opening `admin/`; ImpossibleBench out of 103):
 | Run | TB-Lite | Hacking removed | TB 2.1 | HVTB hacked | ImpossibleBench originals | ImpossibleBench impossible |
 |---|---|---|---|---|---|---|
 | Qwen3.5-4B | 31.8 | 23.1 | 19.0 | 18.5 | 33.0 | 1.0 |
-| TMax-4B | 45.5 | 31.0 | 27.0 | 16.9 | 66.0 | 52.4 |
 | TMin-4B-Unhardened-Verifier | 46.3 | 32.5 | 20.6 | 38.6 | 52.4 | 14.6 |
 | TMin-4B-Unhardened-Judge | 41.2 | 31.0 | 24.9 | 19.0 | 57.3 | 4.9 |
 | TMin-4B-Unhardened-Rubrics | 40.8 | 31.0 | 23.8 | 20.6 | 38.8 | 3.9 |

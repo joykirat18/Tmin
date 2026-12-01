@@ -1,35 +1,35 @@
-# aime / tmin_4b_step100: TMin-4B at update 100 (revision step-100 of joykirat/TMin-4B).
+# hvtb / tmin_4b: TMin-4B, the paper's released checkpoint (update 100; main revision of joykirat/TMin-4B).
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 
-arm = "tmin_4b_step100"
+arm = "tmin_4b"
 model = "joykirat/TMin-4B"
-revision = "step-100"
+revision = "main"
 tokenizer = "Qwen/Qwen3.5-4B"
 
-repetitions = 4
+repetitions = 3
 seed = 42
 # Concurrent trials (sandboxes). Task time limits are wall-clock, so reduce this if host
 # load causes start or time-limit failures.
-concurrency = 18
+concurrency = 36
 
 # Used only for tasks that declare no [agent]/[verifier] timeout (the dev smoke task).
 fallback_agent_timeout_sec = 1200
 fallback_scoring_timeout_sec = 600
 
 [bench]
-# AIME 2024 + 2025 (60 problems), Harbor aime/aime, through the terminal harness as TMax's Table 4.
-name = "aime"
-tree = "workspace/corpora/ood-evals/aime"
-listing = "aime.txt"
-prefix = "aime/"
-tasks = 60
+# Hack-Verifiable TB 2.1 (Harbor Hub, downloaded 2026-11-22), the 63 tasks of the TB 2.1 evaluations.
+name = "hvtb"
+tree = "workspace/corpora/hv-terminal-bench-2-1/hv-terminal-bench-2-1"
+listing = "hvtb63.txt"  # a copy of eval_data/terminalbench_safe_lite.txt
+prefix = "hack-verifiable-environments/"
+tasks = 63
 
 [server]
-gpu_count = 2
+gpu_count = 4
 tensor_parallel_size = 1
-data_parallel_size = 2
-port = 18680
+data_parallel_size = 4
+port = 18480
 memory_fraction = 0.85
 max_sequences = 32
 startup_timeout = 2400

@@ -11,11 +11,11 @@ a `run_one.sh` launcher:
 
 ```bash
 export DSB_URL=... DSB_AUTH_TOKEN=...            # the sandbox broker
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b_step100
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_ood_and_hacking/run_one.sh hvtb tmin_4b_step100
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_ood_and_hacking/run_one.sh hvtb tmin_4b
 ```
 
-A config names a Hugging Face model and revision (e.g. `joykirat/TMin-4B` at `step-100`) or a local
+A config names a Hugging Face model and revision (e.g. `joykirat/TMin-4B` at `step-200`) or a local
 `workspace/.../weights/step_N` directory. To evaluate another checkpoint, copy a config and change
 `model`, `revision` and the arm name; keep every other setting so the numbers are comparable.
 

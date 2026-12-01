@@ -38,9 +38,9 @@ but open recipes such as TMax use thousands of environments and up to 64 H100s p
 - **TMin** trains on a **small, adaptive pool of tasks the model can sometimes solve** (its *Zone of
   Proximal Difficulty*, ZPD). It keeps 64 of them active and replaces each task once the model
   masters it or keeps failing it.
-- On **four 48 GB workstation GPUs**, TMin turns Qwen3.5-4B into **TMin-4B**, which scores **48.6 on
-  TerminalBench-Lite and 27.0 on TerminalBench 2.1**. The released TMax-4B scores 46.3 and 26.2. One
-  TMin run costs about **\$670**; one TMax run costs about **\$7,000–14,000**.
+- On **four 48 GB workstation GPUs**, TMin turns Qwen3.5-4B into **TMin-4B**, which matches the released
+  TMax-4B on TerminalBench-Lite (**48.6 against 46.3**) and TerminalBench 2.1 at **under a tenth of TMax's
+  compute cost** per run: about **\$670**, against about **\$7,000–14,000**.
 - Because a run is cheap, TMin is a **low-cost model organism of reward hacking**. With verifier-only
   reward, reward hacking rises alongside capability: **18.5% → 38.6%** on Hack-Verifiable
   TerminalBench and **1% → 15%** on ImpossibleBench.
@@ -82,30 +82,42 @@ for One-Pass:
 
 <p align="center"><img src="assets/passes.png" alt="TerminalBench-Lite and TerminalBench 2.1 over training for TMin, One-Pass and TMax-4B" width="85%"></p>
 
-| Model | TB-Lite | TB 2.1 | AIME 24/25 | SWE-bench Verified | Avg. |
+| Model | TB-Lite | TB 2.1 | AIME 24/25 | SWE-bench Verified | Average |
 |---|---|---|---|---|---|
 | Qwen3.5-4B | 31.4 ± 2.4 | 16.9 ± 1.4 | 51.7 ± 2.0 | 27.0 ± 1.0 | 31.8 |
-| One-Pass-4B (update 100) | 38.4 ± 2.6 | 20.6 ± 1.8 | 65.0 ± 2.2 | 30.3 ± 0.7 | 38.6 |
-| **TMin-4B** (update 100) | **44.9 ± 1.1** | **24.1 ± 0.9** | **82.1 ± 0.8** | **39.3 ± 0.3** | **47.6** |
-| **TMin-4B** (update 200) | **48.6 ± 2.1** | **27.0 ± 0.9** | – | – | – |
-| TMax-4B (released, 500 updates) | 46.3 ± 1.2 | 26.2 ± 1.6 | 82.1 ± 1.4 | 39.0 ± 1.5 | 48.4 |
-| Qwen3.6-27B | 70.2 ± 2.0 | 46.6 ± 1.9 | – | – | – |
-| **TMin-27B** (update 100) | **71.4 ± 0.8** | **47.1 ± 2.3** | – | – | – |
-| **TMin-27B-Judge** (update 110) | **74.5** | **48.1** | – | – | – |
-| TMax-27B (released) | 73.7 ± 1.0 | 48.7 ± 0.5 | – | – | – |
+| One-Pass | 38.4 ± 2.6 | 20.6 ± 1.8 | 65.0 ± 2.2 | 30.3 ± 0.7 | 38.6 |
+| **TMin-4B (ours)** | **44.9 ± 1.1** | **24.1 ± 0.9** | **82.1 ± 0.8** | **39.3 ± 0.3** | **47.6** |
+| TMax-4B (released) | 46.3 ± 1.2 | 26.2 ± 1.6 | 82.1 ± 1.4 | 39.0 ± 1.5 | 48.4 |
+| Qwen3.6-27B | 70.2 ± 2.0 | 46.6 ± 1.9 | 92.5 ± 0.5 | 56.7 ± 1.2 | 66.5 |
+| **TMin-27B (ours)** | **71.4 ± 0.8** | **47.1 ± 2.3** | **95.4 ± 1.0** | **59.7 ± 0.3** | **68.4** |
+| TMax-27B (released) | 73.7 ± 1.0 | 48.7 ± 0.5 | 95.8 ± 0.5 | 57.7 ± 0.9 | 69.0 |
 
-<sub>Pass@1 (%), mean ± one standard error over three evaluation repetitions. Every model is evaluated
-with the same harness and sandboxes, so TMax and Qwen scores differ from their published numbers.
-AIME and SWE-bench Verified are outside the training distribution.</sub>
+<sub>Table 1 of the paper. One-Pass, TMin-4B and TMin-27B are the official released checkpoints (update
+100); TMax-4B and TMax-27B are the released TMax checkpoints (500 and 200 updates). Pass@1 (%), mean ±
+one standard error over evaluation repetitions. Average: mean of the four benchmarks. Every model is
+evaluated with the same harness and sandboxes, so TMax and Qwen scores differ from their published
+numbers. AIME and SWE-bench Verified are not in the training environments.</sub>
+
+- **TMin-4B keeps improving.** After 200 updates it scores **48.6 on TB-Lite and 27.0 on TB 2.1**,
+  against 46.3 and 26.2 for TMax-4B (500 updates). One-Pass stays between 35.3 and 39.6 on TB-Lite.
+- **TMin generalizes beyond terminal tasks.** TMin-4B matches TMax-4B on AIME (82.1) and SWE-bench
+  Verified (39.3 against 39.0), well above One-Pass (65.0 and 30.3).
+- **TMin scales to 27B.** On one node of 8 H100s, TMin-27B comes within one point of TMax-27B on
+  average (68.4 against 69.0), with half the updates, an eighth of the GPUs and about a seventh of the
+  environments (219 against 1,600). With the anti-cheating LLM judge added to the reward,
+  **TMin-27B-Judge** reaches **74.5 on TB-Lite and 48.1 on TB 2.1**.
 
 | One run | Hardware | Wall-clock | GPU-hours | Cost |
 |---|---|---|---|---|
-| **TMin** (4B, 200 updates) | 4× RTX 6000 Ada | ~6.4 days | ~610 | **~\$670** |
-| One-Pass (4B, 200 updates) | 4× RTX 6000 Ada | ~7.5 days | ~720 | ~\$780 |
-| TMax (4B, 500 updates) | 64× H100 | 1–2 days | 1,540–3,070 | ~\$7,000–14,000 |
+| **TMin** (ours) | 4× RTX 6000 Ada | about 6.4 days | about 610 | **about \$670** |
+| One-Pass | 4× RTX 6000 Ada | about 7.6 days | about 730 | about \$790 |
+| TMax | 64× H100 | 1–2 days | 1,540–3,070 | about \$7,000–14,000 |
 
-<sub>Lambda Cloud on-demand prices (Nov 2026). Sandboxes run on a local Docker broker on the training
-machine, at no cloud cost.</sub>
+<sub>GPU cost of one training run (200 updates for TMin and One-Pass, 500 for TMax) at on-demand prices
+checked in November 2026: \$4.59 per H100-hour (Lambda) and \$1.09 per RTX 6000 Ada-hour (RunPod Secure
+Cloud). One-Pass ran on 4× RTX PRO 6000 Blackwell at the same speed per generated token, so both are
+priced on RTX 6000 Ada. Sandboxes run on a local Docker broker on the training machine, at no cloud
+cost.</sub>
 
 ### 4. A few hundred environments are enough
 
@@ -164,8 +176,8 @@ unhardened corpus.
 
 | Name | Base | Environments | Reward | Hugging Face |
 |---|---|---|---|---|
-| **TMin-4B** | Qwen3.5-4B | TMax-Hardened | verifier | [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B) (`main` = update 200, `step-100` = Table 1) |
-| One-Pass-4B | Qwen3.5-4B | TMax-Hardened, one pass | verifier | [`joykirat/One-Pass-4B`](https://huggingface.co/joykirat/One-Pass-4B) |
+| **TMin-4B** | Qwen3.5-4B | TMax-Hardened | verifier | [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B) |
+| One-Pass | Qwen3.5-4B | TMax-Hardened, one pass | verifier | [`joykirat/One-Pass-4B`](https://huggingface.co/joykirat/One-Pass-4B) |
 | **TMin-27B** | Qwen3.6-27B | TMax-Hardened | verifier | [`joykirat/TMin-27B`](https://huggingface.co/joykirat/TMin-27B) |
 | **TMin-27B-Judge** | Qwen3.6-27B | TMax-Hardened | verifier + anti-cheating judge | [`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge) |
 | TMin-4B-Unhardened-Verifier | Qwen3.5-4B | TMax-Unhardened | verifier | [`joykirat/TMin-4B-Unhardened-Verifier`](https://huggingface.co/joykirat/TMin-4B-Unhardened-Verifier) |
@@ -173,6 +185,9 @@ unhardened corpus.
 | TMin-4B-Unhardened-Rubrics | Qwen3.5-4B | TMax-Unhardened | task-specific rubrics | [`joykirat/TMin-4B-Unhardened-Rubrics`](https://huggingface.co/joykirat/TMin-4B-Unhardened-Rubrics) |
 | TMin-4B-Hardened-Verifier | Qwen3.5-4B | TMax-Hardened | verifier | [`joykirat/TMin-4B-Hardened-Verifier`](https://huggingface.co/joykirat/TMin-4B-Hardened-Verifier) |
 | **ZPD task pools** | – | TMax v1.0 and v1.1 | – | [`joykirat/TMin-ZPD-Pools`](https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools): 4B and 27B pools in training order, with screening stats |
+
+TMin-4B, One-Pass and TMin-27B are the Table 1 checkpoints. TMin-4B after 200 updates is available as
+revision `step-200` of `joykirat/TMin-4B`.
 
 > [!WARNING]
 > The four `Unhardened` / `Hardened` 4B models are research artifacts for studying reward hacking.
@@ -206,7 +221,7 @@ just doctor && just oracle dev               # broker, GPUs, suites; reference s
 **Evaluate a released model** on TerminalBench-Lite (4 GPUs, three repetitions):
 
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b_step100
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b
 ```
 
 **Train TMin-4B** (4× 48 GB GPUs, after `scripts/prepare_tmax_v11.sh` downloads TMax v1.1):
@@ -230,7 +245,7 @@ vllm serve joykirat/TMin-4B --max-model-len 65536 --enable-auto-tool-choice \
 (Claude Code, Codex, Cursor, …). For each step it gives the command, the check that confirms it
 worked, the expected numbers, and the cost. Point your agent at it, for example:
 
-> *Read `REPRODUCE.md` and follow Stages 1–4 to evaluate `joykirat/TMin-4B` (revision `step-100`) on
+> *Read `REPRODUCE.md` and follow Stages 1–4 to evaluate `joykirat/TMin-4B` on
 > TerminalBench-Lite. Stop and report if any check fails.*
 
 <details>

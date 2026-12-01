@@ -21,8 +21,8 @@ OUT = (
 ARMS = (  # config names under configs/swebv and configs/swebv3
     "qwen35_4b",
     "tmax_4b_v11",
-    "tmin_4b_step100",
     "tmin_4b",
+    "tmin_4b_step200",
     "tmax_4b_v11_step100",
     "tmax_4b_v11_step200",
     "one_pass_4b",

@@ -1,4 +1,4 @@
-# swebv / tmin_4b: TMin-4B at update 200 (main revision of joykirat/TMin-4B).
+# swebv / tmin_4b: TMin-4B, the paper's released checkpoint (update 100; main revision of joykirat/TMin-4B).
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 

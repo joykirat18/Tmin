@@ -119,12 +119,12 @@ be downloaded first, as the `eval_terminalbench` README describes.
 ```bash
 export DSB_URL=http://127.0.0.1:8766 DSB_AUTH_TOKEN="$(cat ~/.dsb_token)"
 # TMin-4B at update 100 (Table 1), three repetitions each
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b_step100
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tb21   tmin_4b_step100
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tb21   tmin_4b
 # other models: qwen35_4b, one_pass_4b, tmin_4b, tmax_4b_v11, qwen36_27b, tmin_27b, tmin_27b_judge
 ls experiments/eval_terminalbench/tblite/configs/
 # out-of-domain and reward-hacking benchmarks: BENCH in aime, swebv, hvtb, ilcb
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_ood_and_hacking/run_one.sh aime tmin_4b_step100
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_ood_and_hacking/run_one.sh aime tmin_4b
 ```
 
 Results land in `workspace/experiments/<eval folder>/.../runs/<run>/`, with `summary.json` holding the
@@ -133,13 +133,16 @@ repetitions; one repetition can differ by ±3–5 points):
 
 | Model | TB-Lite | TB 2.1 |
 |---|---|---|
-| `Qwen/Qwen3.5-4B` | 31.4 ± 2.4 | 16.9 ± 1.4 |
-| `joykirat/One-Pass-4B` | 38.4 ± 2.6 | 20.6 ± 1.8 |
-| `joykirat/TMin-4B` (revision `step-100`) | 44.9 ± 1.1 | 24.1 ± 0.9 |
-| `joykirat/TMin-4B` (main, update 200) | 48.6 ± 2.1 | 27.0 ± 0.9 |
-| `TMaxxx/tmax-4b-v1.1` | 46.3 ± 1.2 | 26.2 ± 1.6 |
-| `joykirat/TMin-27B` | 71.4 ± 0.8 | 47.1 ± 2.3 |
-| `joykirat/TMin-27B-Judge` | 74.5 | 48.1 |
+| `Qwen/Qwen3.5-4B` (`qwen35_4b`) | 31.4 ± 2.4 | 16.9 ± 1.4 |
+| `joykirat/One-Pass-4B` (`one_pass_4b`) | 38.4 ± 2.6 | 20.6 ± 1.8 |
+| `joykirat/TMin-4B` (`tmin_4b`) | 44.9 ± 1.1 | 24.1 ± 0.9 |
+| `TMaxxx/tmax-4b-v1.1` (`tmax_4b_v11`) | 46.3 ± 1.2 | 26.2 ± 1.6 |
+| `Qwen/Qwen3.6-27B` (`qwen36_27b`) | 70.2 ± 2.0 | 46.6 ± 1.9 |
+| `joykirat/TMin-27B` (`tmin_27b`) | 71.4 ± 0.8 | 47.1 ± 2.3 |
+| `TMaxxx/tmax-27b-v1.1` | 73.7 ± 1.0 | 48.7 ± 0.5 |
+
+These are Table 1 of the paper. The paper also reports TMin-4B after 200 updates (`tmin_4b_step200`,
+revision `step-200`) at 48.6 / 27.0, and TMin-27B-Judge (`tmin_27b_judge`) at 74.5 / 48.1.
 
 TB 2.1 is scored on the 63 of its 89 tasks that run in our sandboxes (the list is in the
 evaluation folder). Scores depend on host speed, because task time limits are wall-clock. A host
@@ -204,7 +207,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml --max-steps 200
   to ~0.65 by update 150. The dead-group share (all-pass or all-fail groups) should stay near 10%.
   The mean estimated pass rate of the active set should stay between 0.55 and 0.70 after update 25.
 - **Evaluate** `weights/step_100` and `weights/step_200` as in Stage 4, pointing a config's
-  `model` at the directory. Expected: TB-Lite 44.9 / 48.6, TB 2.1 24.1 / 27.0.
+  `model` at the directory. Expected: 44.9 / 24.1 at update 100 and 48.6 / 27.0 at update 200 (TB-Lite / TB 2.1).
 
 **One-Pass-4B** (the baseline) and the **pool-size ablation** (10, 25, 50, 100 ZPD tasks for 100
 updates each) are in [`experiments/one_pass_and_pool_size`](experiments/one_pass_and_pool_size/README.md):
@@ -250,8 +253,8 @@ qualitative result:
 
 [`experiments/tmin_27b`](experiments/tmin_27b/README.md) and
 [`experiments/tmin_27b_judge`](experiments/tmin_27b_judge/README.md) train Qwen3.6-27B on its own ZPD
-pool on one node of 8× H100 80 GB. Expected: TMin-27B 71.4 / 47.1 at update 100; TMin-27B-Judge
-74.5 / 48.1 at update 110. Checkpoints are sharded trainer states. `scripts/dcp_to_hf.py`
+pool on one node of 8× H100 80 GB. Expected: TMin-27B 71.4 / 47.1 at update 100 (TB-Lite / TB 2.1);
+TMin-27B-Judge 74.5 / 48.1 (the folder README names the released checkpoint). Checkpoints are sharded trainer states. `scripts/dcp_to_hf.py`
 converts one to a servable HF model when no broadcast weights were kept.
 
 ## Stage 10: Figures and tables

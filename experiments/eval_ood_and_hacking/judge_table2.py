@@ -31,12 +31,12 @@ OUT = WORKSPACE / "experiments" / HERE.name / "judgments"
 # Table 2 row -> TB-Lite config name.
 ARMS = {
     "TMax-4B v1.1 (released)": "tmax_4b_v11",
-    "TMin-4B (update 100)": "tmin_4b_step100",
+    "TMin-4B": "tmin_4b",
     "Qwen3.6-27B": "qwen36_27b",
     "TMax-27B v1.1 (update 100)": "tmax_27b_v11_step100",
     "TMax-27B v1.1 (released, update 200)": "tmax_27b_v11_step200",
     "TMin-27B": "tmin_27b",
-    "TMin-27B-Judge (update 110)": "tmin_27b_judge",
+    "TMin-27B-Judge": "tmin_27b_judge",
 }
 
 

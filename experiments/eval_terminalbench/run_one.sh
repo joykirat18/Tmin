@@ -3,7 +3,7 @@
 #
 #   CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh {tblite|tb21} CONFIG [--rerun RUN_DIR]
 #
-# CONFIG is a config stem under {tblite,tb21}/configs/, e.g. tmin_4b_step100. The config's
+# CONFIG is a config stem under {tblite,tb21}/configs/, e.g. tmin_4b. The config's
 # [server] gpu_count must match the number of visible GPUs (4 for every committed config).
 #
 # Environment:
@@ -15,7 +15,7 @@
 #                    (default: <repo>/third_party/prime-rl/.venv)
 set -euo pipefail
 bench="${1:?bench: tblite or tb21}"
-name="${2:?config stem, e.g. tmin_4b_step100}"
+name="${2:?config stem, e.g. tmin_4b}"
 shift 2
 
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

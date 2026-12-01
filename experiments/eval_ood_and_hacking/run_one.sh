@@ -4,14 +4,14 @@
 #   CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_ood_and_hacking/run_one.sh BENCH MODEL [--rerun RUN_DIR]
 #
 # BENCH is a directory under configs/ (aime, aime_plain, swebv, swebv3, hvtb, ilcb, pool64) and
-# MODEL a config name in it (e.g. tmin_4b_step100). The config's [server] gpu_count must match the
+# MODEL a config name in it (e.g. tmin_4b). The config's [server] gpu_count must match the
 # number of visible GPUs. Requires:
 #   - PRIME_RL_VENV: the prime-rl environment (default third_party/prime-rl/.venv);
 #   - DSB_SOCKET, or DSB_URL + DSB_AUTH_TOKEN: the sandbox broker;
 #   - TARL_WORKSPACE (default <repo>/workspace): task trees, weights and outputs, on persistent storage.
 set -euo pipefail
 bench="${1:?bench, e.g. aime}"
-name="${2:?model config, e.g. tmin_4b_step100}"
+name="${2:?model config, e.g. tmin_4b}"
 shift 2
 
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

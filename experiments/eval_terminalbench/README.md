@@ -30,14 +30,14 @@ appendix pool-composition and task-selection figures, and the cost table (Table 
 | Config | Model | Revision |
 |---|---|---|
 | `qwen35_4b` | `Qwen/Qwen3.5-4B` | pinned commit |
-| `tmin_4b_step100` | `joykirat/TMin-4B` (update 100) | `step-100` |
-| `tmin_4b` | `joykirat/TMin-4B` (update 200) | `main` |
-| `one_pass_4b` | `joykirat/One-Pass-4B` (update 100) | `main` |
+| `tmin_4b` | `joykirat/TMin-4B` | `main` |
+| `tmin_4b_step200` | `joykirat/TMin-4B` after 200 updates | `step-200` |
+| `one_pass_4b` | `joykirat/One-Pass-4B` | `main` |
 | `tmax_4b_v10`, `tmax_4b_v11`, `tmax_4b_v11_step{100,200}` | `allenai/tmax-4b`; `TMaxxx/tmax-4b-v1.1` (released, and its updates 100 and 200) | pinned commits |
 | `pool_size_n{10,25,50,100}` | local weights of the pool-size ablation runs (not released) | — |
 | `qwen36_27b` | `Qwen/Qwen3.6-27B` | pinned commit |
-| `tmin_27b` | `joykirat/TMin-27B` (update 100) | `main` |
-| `tmin_27b_judge` | `joykirat/TMin-27B-Judge` (update 110) | `main` |
+| `tmin_27b` | `joykirat/TMin-27B` | `main` |
+| `tmin_27b_judge` | `joykirat/TMin-27B-Judge` | `main` |
 | `tmax_27b_v11_step{100,200}` | `TMaxxx/tmax-27b-v1.1` (its updates 100 and 200) | pinned commits |
 
 `revision` is passed to vLLM's `--revision`. A `model` starting with `workspace/` is a local weights
@@ -53,8 +53,8 @@ read arms named `tmin_4b_step{25..200}`, `one_pass_4b_step{25,50,100}`,
 ```bash
 export DSB_URL=... DSB_AUTH_TOKEN=...      # sandbox broker (or DSB_SOCKET for a local one)
 export TARL_WORKSPACE=$PWD/workspace       # persistent: outputs, task trees, local weights
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b_step100
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tb21 tmin_4b_step100
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tmin_4b
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tb21 tmin_4b
 ```
 
 - Every config serves on 4 GPUs: 4B models at data parallel 4; 27B models at tensor parallel 2 x
@@ -85,16 +85,15 @@ pass@1 (%), mean over evaluation repetitions.
 
 | Model | TB-Lite | TB 2.1 |
 |---|---|---|
-| Qwen3.5-4B (no RL) | 31.4 | 16.9 |
-| TMax-4B (v1.0) | 42.7 | 24.3 |
-| TMax-4B v1.1 (released) | 44.3 | 25.4 |
-| One-Pass-4B (update 100) | 38.4 | 20.6 |
-| TMin-4B (update 100) | 44.9 | 24.1 |
-| TMin-4B (update 200) | 48.6 | 27.0 |
-| TMax-27B v1.1 (its update 100) | 71.8 | 47.1 |
-| TMin-27B (update 100) | 71.4 | 47.1 |
-| TMin-27B-Judge (update 110) | 74.5 | 48.1 |
+| Qwen3.5-4B | 31.4 ± 2.4 | 16.9 ± 1.4 |
+| One-Pass | 38.4 ± 2.6 | 20.6 ± 1.8 |
+| TMin-4B | 44.9 ± 1.1 | 24.1 ± 0.9 |
+| TMax-4B (released) | 46.3 ± 1.2 | 26.2 ± 1.6 |
+| Qwen3.6-27B | 70.2 ± 2.0 | 46.6 ± 1.9 |
+| TMin-27B | 71.4 ± 0.8 | 47.1 ± 2.3 |
+| TMax-27B (released) | 73.7 ± 1.0 | 48.7 ± 0.5 |
 
-TMin-4B at update 100 is pooled over two evaluations (six repetitions); the two three-repetition
-runs gave 46.3 and 43.5 on TB-Lite, so single-run gaps of 2-3 points are within run-to-run noise
-(GPU sampling is not bit-reproducible). Each training run is one seed.
+These are the TerminalBench columns of the paper's Table 1. After 200 updates, TMin-4B
+(`tmin_4b_step200`) reaches 48.6 on TB-Lite and 27.0 on TB 2.1. With an LLM judge added to the
+reward, the 27B policy (`tmin_27b_judge`) reaches 74.5 and 48.1.
+

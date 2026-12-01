@@ -8,7 +8,7 @@ or capped (96 rollouts / 6 visits), and the next pool task replaces it. The run 
 updates. The paper reports updates 100 and 200.
 
 Released checkpoints are in [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B):
-`main` is update 200, and revision `step-100` is update 100. The pool itself is published in the
+`main` is the paper's released checkpoint (update 100), and revision `step-200` is update 200. The pool itself is published in the
 dataset [`joykirat/TMin-ZPD-Pools`](https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools).
 
 ## Files
@@ -125,9 +125,9 @@ slower GPUs the tasks play easier or harder than screened.
 
 | Checkpoint | TB-Lite | TB 2.1 |
 |---|---|---|
-| TMin-4B, update 100 (`joykirat/TMin-4B@step-100`) | 44.9 | 24.1 |
-| TMin-4B, update 200 (`joykirat/TMin-4B`) | 48.6 | 27.0 |
-| One-Pass-4B, update 100 (baseline) | 38.4 | 20.6 |
+| TMin-4B (`joykirat/TMin-4B`, update 100; Table 1) | 44.9 | 24.1 |
+| TMin-4B after 200 updates (`joykirat/TMin-4B@step-200`) | 48.6 | 27.0 |
+| One-Pass (baseline, update 100) | 38.4 | 20.6 |
 
 Training reward is the batch reward on sampled tasks, not an evaluation. It rose from 0.49
 (steps 1–10) to about 0.65 by step 30 and stayed between 0.65 and 0.73 through step 100. The pool

@@ -77,7 +77,6 @@ Evaluations, pass@1 % (mean of three repetitions ± one standard error):
 | base Qwen3.5-4B | 31.8 | 19.0 |
 | 50 | 40.0 ± 2.4 | 20.1 ± 1.1 |
 | 100 (released) | 41.2 ± 1.8 | 24.9 ± 0.5 |
-| TMax-4B | 45.5 | 27.0 |
 
 At update 100 the Hack-Verifiable TerminalBench hacked-pass rate is 19.0%, near the base model's
 18.5% and half the verifier-only run's 38.6%.

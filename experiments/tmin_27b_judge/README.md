@@ -3,7 +3,7 @@
 Trains **TMin-27B-Judge** ([`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge)):
 TMin-27B ([`tmin_27b`](../tmin_27b/README.md)) value for value, with the anti-cheating rollout
 judge of TMin-4B-Unhardened-Judge ([`unhardened_judge`](../unhardened_judge/README.md), checklist
-v13f) added to the reward. The paper reports update 110.
+v13f) added to the reward. The released checkpoint is update 110 of this run.
 
 ## Files
 
@@ -70,4 +70,4 @@ TB-Lite and TB 2.1 pass@1 ± SEM over 3 seeds (raw, cheated passes not removed;
 | 100 | 0.686 ± 0.004 | 0.714 ± 0.008 | 0.423 ± 0.023 | 0.471 ± 0.023 |
 | 110 | **0.745 ± 0.021** | 0.698 ± 0.014 | 0.481 ± 0.005 | **0.519 ± 0.029** |
 
-The released TMin-27B-Judge is update 110: **TB-Lite 74.5, TB 2.1 48.1**.
+The released TMin-27B-Judge (update 110 above) scores **TB-Lite 74.5, TB 2.1 48.1**, as reported in the paper.

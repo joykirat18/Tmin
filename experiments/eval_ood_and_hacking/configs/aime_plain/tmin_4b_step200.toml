@@ -1,10 +1,10 @@
-# aime_plain / tmin_4b_step100: TMin-4B at update 100 (revision step-100 of joykirat/TMin-4B).
+# aime_plain / tmin_4b_step200: TMin-4B at update 200 (revision step-200 of joykirat/TMin-4B).
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 
-arm = "tmin_4b_step100"
+arm = "tmin_4b_step200"
 model = "joykirat/TMin-4B"
-revision = "step-100"
+revision = "step-200"
 tokenizer = "Qwen/Qwen3.5-4B"
 
 repetitions = 3

@@ -1,13 +1,13 @@
-# swebv3 / tmin_4b_step100: TMin-4B at update 100 (revision step-100 of joykirat/TMin-4B).
+# pool64 / tmin_4b_step200: TMin-4B at update 200 (revision step-200 of joykirat/TMin-4B).
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 
-arm = "tmin_4b_step100"
+arm = "tmin_4b_step200"
 model = "joykirat/TMin-4B"
-revision = "step-100"
+revision = "step-200"
 tokenizer = "Qwen/Qwen3.5-4B"
 
-repetitions = 3
+repetitions = 4
 seed = 42
 # Concurrent trials (sandboxes). Task time limits are wall-clock, so reduce this if host
 # load causes start or time-limit failures.
@@ -18,19 +18,20 @@ fallback_agent_timeout_sec = 1200
 fallback_scoring_timeout_sec = 600
 
 [bench]
-# The 3 replacements that bring SWE-bench to 100: the first 3 of
-# swebv_candidates.txt whose reference solution verifies, listed in swebv_extra.txt.
-name = "swebv3"
-tree = "workspace/corpora/ood-evals/swe-bench-verified-random100"
-listing = "swebv_extra.txt"
-prefix = "swe-bench/"
-tasks = 3
+# TMin-4B's first 64 training environments (pool64.txt), from the converted TMax v1.1 tree the run
+# trained on (zpd_screen_4b/convert.py). They load as "tmax/<dir>-v1.1".
+name = "pool64"
+tree = "workspace/corpora/tmax-13k-v1.1/tarl-tasks"
+listing = "pool64.txt"
+prefix = "tmax/"
+suffix = "-v1.1"
+tasks = 64
 
 [server]
 gpu_count = 4
 tensor_parallel_size = 1
 data_parallel_size = 4
-port = 18480
+port = 18880
 memory_fraction = 0.85
 max_sequences = 32
 startup_timeout = 2400

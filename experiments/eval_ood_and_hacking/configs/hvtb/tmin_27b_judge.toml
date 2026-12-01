@@ -1,4 +1,4 @@
-# hvtb / tmin_27b_judge: TMin-27B-Judge (verifier + anti-cheating LLM judge reward), update 110.
+# hvtb / tmin_27b_judge: TMin-27B-Judge (verifier + anti-cheating LLM judge reward).
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 
