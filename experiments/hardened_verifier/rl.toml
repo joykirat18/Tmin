@@ -1,0 +1,619 @@
+# Qwen3.5-4B, full-parameter, Vanillux v2 with auto-submission, from base, on a
+# fast-rotating pool of TMax v1.1 tasks.
+#
+# The recipe is unhardened_verifier's (graduate at
+# 0.85, retire under 0.05, at most 6 visits), our best 4B run on TB-Lite. That
+# run resumed unhardened_verifier_stage1's step 50, which had trained 50 updates
+# with a slower pool on TMax v1.0; this one starts from base with the rotating pool from step 0.
+# The tasks are TMax v1.1 (suite `tmax-v1.1`, hardened verifiers), screened
+# with the untrained 4B through this harness (screen.toml) and ranked
+# round-robin across complexity x domain cells by select_tasks.py.
+# TMin-4B-Hardened-Verifier (joykirat/TMin-4B-Hardened-Verifier) is update 100.
+max_steps = 200
+seq_len = 65536
+
+[deployment]
+num_train_gpus = 2
+num_infer_gpus = 2
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[trainer.model]
+cp = 2
+cp_style = "ulysses"
+compile = "None"
+attn = "flash_attention_2"
+# No [trainer.model.lora]: its absence is what makes this a full finetune.
+
+[trainer.optim]
+# TMax uses 1e-6 for full-parameter tuning.
+lr = 1e-6
+
+[trainer.loss]
+type = "custom"
+import_path = "terminal_agents_rl.prime_rl_loss.dppo_prime_rl_loss"
+kwargs = { divergence = "tv", divergence_threshold = 0.1 }
+
+[orchestrator]
+# prime-rl counts batch_size in rollouts: 8 tasks x 16 samples. TMax's generic
+# recipe uses group size 32.
+batch_size = 128
+group_size = 16
+# TMax parity: the released scripts run --active_sampling, which requires
+# filter_zero_std_samples=True. Zero-advantage samples are pruned before
+# they count toward batch_size, so a unanimous group adds nothing and the
+# orchestrator samples more tasks until the batch holds only live groups.
+constant_trainer_batch_size = true
+# At 4, an earlier internal run starved: the trainer outran rollout production and
+# dropped stale traces. Mismatch KL stayed ~3e-4 against DPPO's 0.1 threshold,
+# so a high ceiling costs no stability. Watch mismatch KL, not this counter.
+max_off_policy_steps = 32
+
+[orchestrator.concurrency]
+# Above an earlier run's 24. prime-rl sizes in-flight episodes adaptively from
+# KV capacity (about 30 full 65K episodes on two A6000 samplers); this is only
+# the ceiling, and most episodes stay well short of 65K.
+max_inflight = 36
+
+[orchestrator.renderer]
+name = "qwen3.5"
+thinking_retention = "all"
+
+[orchestrator.train.sampling]
+temperature = 1.0
+# The Vanillux v2 value from earlier internal runs (some used 4096).
+max_completion_tokens = 8192
+
+# The screened tasks, ranked by select_tasks.py and loaded in that order (no
+# shuffle_seed): round-robin across complexity x domain cells. Unanimous groups
+# are still dropped at admission by constant_trainer_batch_size above; the pool
+# below is what keeps them rare.
+[[orchestrator.train.source]]
+name = "tmax-v1.1"
+env.taskset.id = "tarl-vanillux-v2"
+env.taskset.suite = "tmax-v1.1"
+env.agent.harness.id = "tarl-vanillux-v2"
+# Grade an episode that ran out of turns, time or context on what it left
+# behind, instead of scoring it zero; see runbooks/vanillux-v2.md.
+env.agent.harness.auto_submit = true
+# TMax parity: the marker counts wherever it appears in command output.
+env.agent.harness.submission_mode = "output_marker"
+# A full-finetune weight broadcast takes the engines away long enough that
+# zero retries killed 24 of 32 episodes in an earlier internal run.
+env.agent.harness.model_retries = 4
+env.agent.harness.max_steps = 64
+env.agent.harness.agent_budget_sec = 1140
+env.agent.harness.final_response_sec = 120
+env.agent.harness.cleanup_reserve_sec = 30
+env.agent.harness.command_timeout_sec = 180
+env.agent.harness.command_overhead_sec = 5
+env.agent.harness.context_window_tokens = 65536
+env.agent.harness.context_warning_tokens = 16384
+env.agent.harness.context_response_tokens = 1024
+env.agent.timeout.rollout = 1200
+env.agent.runtime.type = "local-broker"
+env.agent.runtime.memory = 2
+env.agent.runtime.cpu = 1
+# Sample 64 tasks at a time, so each comes back about every 8 updates. A task
+# leaves when its recent pass rate clears 0.85 or falls under 0.05, or after 6
+# visits, and the next ranked task takes its place. A task at 13-15/16 settles
+# at 0.83-0.90 on the estimate, which 0.9 left parked.
+curriculum.sampler.type = "streaming_pool"
+curriculum.sampler.active = 64
+curriculum.sampler.graduate_above = 0.85
+curriculum.sampler.retire_below = 0.05
+# Two groups of 16 before any retirement: two 0/16 groups read 0.03.
+curriculum.sampler.min_trials = 32
+# Six visits of 16.
+curriculum.sampler.max_trials = 96
+# Each older group counts half as much per newer one, so a task the policy has
+# just learned graduates in about four groups rather than lingering on its
+# early failures.
+curriculum.sampler.decay = 0.5
+# Draw the reserve in select_tasks.py's rank order.
+curriculum.sampler.shuffle = false
+curriculum.sampler.seed = 20261104
+# Written by select_tasks.py from the two screens: the first batch's 342 tasks, then the 130 the
+# second batch added when the reserve ran low at update 153 (README, Pool extension). A run resumed
+# from a checkpoint takes the added tasks into the end of its reserve.
+env.taskset.tasks = [
+    "task_000038_9ef2ca8c",
+    "task_000786_cf9c026b",
+    "task_002657_4459194c",
+    "task_007981_b810d100",
+    "task_008985_7951b1b6",
+    "task_003925_c7a25394",
+    "task_000326_43906003",
+    "task_000672_0f6d1fb1",
+    "task_000982_1532bccd",
+    "task_000983_6febc182",
+    "task_000906_087248d0",
+    "task_000748_c6f36b5e",
+    "task_001363_d13415c8",
+    "task_000218_4fc19324",
+    "task_003646_bcd287b2",
+    "task_000125_66da44d3",
+    "task_001768_aabeabae",
+    "task_004993_bdc41ca2",
+    "task_002774_562515f7",
+    "task_000979_d9120b60",
+    "task_001050_1e6b3e84",
+    "task_001139_29b2f88d",
+    "task_001598_69a67b58",
+    "task_000147_436bd973",
+    "task_000959_911a36d9",
+    "task_000120_0316ce18",
+    "task_000260_7b7cc286",
+    "task_000198_153c27e4",
+    "task_000627_353cec5c",
+    "task_000202_8220a920",
+    "task_001451_661b0ab8",
+    "task_000727_9f254daa",
+    "task_003405_f49bffaf",
+    "task_003093_a2c5d2ae",
+    "task_002901_f9bbc753",
+    "task_005218_4a5b5852",
+    "task_001301_f098af56",
+    "task_006999_5be62c30",
+    "task_000062_f7213dd3",
+    "task_005766_6b222e1e",
+    "task_002876_98f0d4ac",
+    "task_003620_772489b8",
+    "task_004481_450cca8e",
+    "task_001009_05ea9070",
+    "task_007685_79979507",
+    "task_000618_c5412253",
+    "task_000741_4b5cf757",
+    "task_000632_9fa8b4a0",
+    "task_000234_e28751fb",
+    "task_000247_8bbba731",
+    "task_001239_1a5e6cbf",
+    "task_005340_dea7f81a",
+    "task_006735_4bf8b6b8",
+    "task_009604_bf89a3a5",
+    "task_000149_70d2b440",
+    "task_000361_91b89625",
+    "task_001667_43819677",
+    "task_000847_83d3e864",
+    "task_003655_e59e9ffe",
+    "task_000642_8d171e18",
+    "task_009102_5cc98562",
+    "task_000030_58f4c000",
+    "task_000066_cbef57af",
+    "task_000878_60c0c8fe",
+    "task_001094_dca23eb9",
+    "task_000275_b1462e9e",
+    "task_001022_75ea0120",
+    "task_001570_c01928fa",
+    "task_007101_a13d778c",
+    "task_004196_9dd20a51",
+    "task_000924_f91bed0e",
+    "task_000098_7563ff66",
+    "task_000743_899aa439",
+    "task_000433_86c283e1",
+    "task_001052_30fddd68",
+    "task_004935_05677e28",
+    "task_000901_6f259048",
+    "task_005461_62fcb8f3",
+    "task_000788_164b1ca2",
+    "task_007495_bb31ebbf",
+    "task_006800_bcfe1c53",
+    "task_000112_935c2d2f",
+    "task_004175_d086f519",
+    "task_000263_6600ff80",
+    "task_001498_e4c67757",
+    "task_001181_ef6317b6",
+    "task_004599_b78e86fb",
+    "task_000019_9b7bd652",
+    "task_007880_97d1491b",
+    "task_000565_b59fabb8",
+    "task_000231_d6b7569c",
+    "task_001009_48d554e5",
+    "task_000276_f8869ed7",
+    "task_001578_eb4b2929",
+    "task_001622_37795776",
+    "task_001621_e4bab5ce",
+    "task_001005_996f92c7",
+    "task_000304_c5eb0658",
+    "task_002047_85e1153f",
+    "task_000429_183352f2",
+    "task_000857_e97782f9",
+    "task_005322_e4415637",
+    "task_000385_284ac32a",
+    "task_000120_9ba5e22c",
+    "task_004611_750cf7ea",
+    "task_002050_be35aab5",
+    "task_000459_7f1989b6",
+    "task_002262_33062cc1",
+    "task_001276_f1ae4659",
+    "task_004768_294b0baf",
+    "task_003146_4d221213",
+    "task_006846_4d70721d",
+    "task_007275_4fc0e2ff",
+    "task_000789_3d479c9a",
+    "task_000852_c4f2ea36",
+    "task_000232_ca1072ad",
+    "task_000111_b2f871c2",
+    "task_007828_3cb95daa",
+    "task_000966_374a6040",
+    "task_000341_eaacfb76",
+    "task_001639_fc66d48a",
+    "task_001923_f32935cc",
+    "task_003725_ca08757c",
+    "task_003201_68987b2a",
+    "task_000938_449cd785",
+    "task_000284_6ac6d320",
+    "task_000856_db36e060",
+    "task_000696_695066b5",
+    "task_008026_55f31735",
+    "task_001304_c776231b",
+    "task_000864_f2382f56",
+    "task_000822_57a25ce8",
+    "task_000059_2b8b97a7",
+    "task_003173_377a6eb0",
+    "task_001946_03c9e2ab",
+    "task_000010_7c427a6f",
+    "task_002759_6c8d1092",
+    "task_000191_cf1ea71b",
+    "task_001450_5a074d5a",
+    "task_006993_96c4d61a",
+    "task_000598_8d379d76",
+    "task_004463_fcebde78",
+    "task_002412_6057c77f",
+    "task_003554_91800ef0",
+    "task_001132_3215f56f",
+    "task_009243_602d3aeb",
+    "task_003310_92d04b5c",
+    "task_002329_192799cc",
+    "task_000619_4b1e6e5b",
+    "task_002699_07d050e4",
+    "task_000252_da07b3d2",
+    "task_000425_efb24a23",
+    "task_000055_daa08509",
+    "task_000769_80b7eb4c",
+    "task_001578_c47b5ce0",
+    "task_002605_1e1375c9",
+    "task_001949_bb47c40c",
+    "task_005990_e88a1698",
+    "task_003974_2279c3f4",
+    "task_000658_dd1d7f3c",
+    "task_000345_faa2b96a",
+    "task_001088_650cf1a5",
+    "task_000881_6b929e11",
+    "task_001463_809f124a",
+    "task_000820_0b4aee78",
+    "task_005128_fceaaea5",
+    "task_002427_13b0d0d9",
+    "task_004733_10341784",
+    "task_002353_457cb3b7",
+    "task_000043_12653d83",
+    "task_005377_18a163bb",
+    "task_000754_7337f6d9",
+    "task_000374_fcfeb27e",
+    "task_001604_85254d40",
+    "task_002137_2404cfef",
+    "task_008974_aa0d6a08",
+    "task_008257_5f851cda",
+    "task_009781_ad39a741",
+    "task_009609_4020df5e",
+    "task_008087_209f3efb",
+    "task_009641_89894390",
+    "task_000766_d807ec60",
+    "task_008528_d0c1b508",
+    "task_000205_08802c1b",
+    "task_000299_76be1391",
+    "task_000137_bb562af2",
+    "task_000803_6f7b3924",
+    "task_001612_407cd9bd",
+    "task_002914_aa582825",
+    "task_003003_fbe98fa0",
+    "task_003214_eca95c07",
+    "task_002361_260fbe95",
+    "task_001057_ccfbd988",
+    "task_006525_8a7d69f9",
+    "task_000412_e9686028",
+    "task_008141_7cd485cd",
+    "task_000923_73306f7a",
+    "task_000623_a08b73ac",
+    "task_002926_386c00df",
+    "task_002293_5162a9cf",
+    "task_004710_668cf18c",
+    "task_001902_3a1c8d38",
+    "task_007809_50edd342",
+    "task_003735_bf2e8aec",
+    "task_000296_4acc6587",
+    "task_000329_0fc1ba96",
+    "task_001883_953510f4",
+    "task_000752_a68bcf54",
+    "task_008325_2ff7c2c7",
+    "task_005162_0b256c45",
+    "task_007576_0142ec48",
+    "task_004041_b615c301",
+    "task_000890_0f4838fd",
+    "task_008829_2b4b817b",
+    "task_000538_fe2719ad",
+    "task_000411_2d024b4b",
+    "task_003560_9f9ce3c8",
+    "task_001332_982450ac",
+    "task_000614_50d0264f",
+    "task_000796_17407051",
+    "task_007619_84963e05",
+    "task_001486_928324d6",
+    "task_000406_c1a3b4c0",
+    "task_001153_3caae8f4",
+    "task_001460_883e3532",
+    "task_000706_c338fab9",
+    "task_007252_53de3840",
+    "task_001124_b4f5ee74",
+    "task_007655_3e9e3a2b",
+    "task_000617_8d68af4e",
+    "task_000524_1b573147",
+    "task_001351_ce597320",
+    "task_002576_f9bc82a0",
+    "task_003190_fa8477bc",
+    "task_001269_3cafbb19",
+    "task_004621_d174c713",
+    "task_001610_ee24d8c5",
+    "task_006789_6ae82056",
+    "task_006693_cfa61fde",
+    "task_009483_11ca1e92",
+    "task_004264_f6109748",
+    "task_005928_9df4d2df",
+    "task_000748_9f60c8cd",
+    "task_002002_3d88ec1a",
+    "task_001010_28d31fd9",
+    "task_001007_6dc9026d",
+    "task_008888_5b3841c8",
+    "task_004893_053c1b26",
+    "task_008567_fdeea05d",
+    "task_000453_43b24b26",
+    "task_008390_7cf200b3",
+    "task_000019_d40ae014",
+    "task_006471_55e66a18",
+    "task_001554_228f3cb2",
+    "task_006934_b33a6789",
+    "task_000631_386f48f2",
+    "task_002052_c0f27d87",
+    "task_001218_c304cbb1",
+    "task_003589_83e0f472",
+    "task_005134_95ea2981",
+    "task_003496_3b931686",
+    "task_000002_8be5378a",
+    "task_001619_6425ab97",
+    "task_002466_0552bfa5",
+    "task_009724_bca89586",
+    "task_000245_e94e81ce",
+    "task_003721_a012b394",
+    "task_006311_3b0fbd83",
+    "task_000446_a52be504",
+    "task_000237_a4f6b704",
+    "task_003737_2afd06ba",
+    "task_005250_ce72a126",
+    "task_007003_e6238835",
+    "task_005336_6d81dab0",
+    "task_002554_0b2171dd",
+    "task_008324_d56aa7d2",
+    "task_003392_ec849814",
+    "task_001777_ac6a75c5",
+    "task_001454_a1e92f29",
+    "task_001957_dbf1be94",
+    "task_000093_dd6ac4c1",
+    "task_009485_1b69063d",
+    "task_000322_52e0a9fe",
+    "task_001863_316ef070",
+    "task_000478_048e425c",
+    "task_000722_0ff34afb",
+    "task_001131_c7e2db7d",
+    "task_003948_8844b140",
+    "task_005747_76b717bf",
+    "task_000516_e5605491",
+    "task_000489_2d75118e",
+    "task_008530_43697f6a",
+    "task_000285_3604e31b",
+    "task_009454_e4698fe7",
+    "task_008692_2a3b935a",
+    "task_006365_9ed6216e",
+    "task_001964_1203ba9b",
+    "task_006224_79d7a6a5",
+    "task_004585_05f2eea7",
+    "task_001417_0714603f",
+    "task_006243_86e8e3cb",
+    "task_005487_63a31840",
+    "task_004974_daa94b67",
+    "task_000820_650d9059",
+    "task_000460_c8fd232c",
+    "task_000898_cafb1fdb",
+    "task_004468_e2136745",
+    "task_005958_fccc418e",
+    "task_006412_722126df",
+    "task_001238_692bb09d",
+    "task_004035_ce074696",
+    "task_006445_3d503f81",
+    "task_008100_7a57b56d",
+    "task_009590_967fe46d",
+    "task_008608_f4dfd45e",
+    "task_001638_32b98b14",
+    "task_003953_aca093d5",
+    "task_009860_ec19d691",
+    "task_005091_284d1aa8",
+    "task_003129_daf1c873",
+    "task_003132_5a5214e5",
+    "task_000259_03738832",
+    "task_008661_07c1552e",
+    "task_006891_d6a29d25",
+    "task_000412_1f75a4c6",
+    "task_005611_c110f4c9",
+    "task_008145_7a0210fe",
+    "task_006738_fb311a1f",
+    "task_009181_82cfb4c2",
+    "task_000244_03fc82df",
+    "task_009338_597ced75",
+    "task_004763_fcc527eb",
+    "task_001550_2175e3d6",
+    "task_001603_1b361341",
+    "task_002351_3152858d",
+    "task_005150_d9bdd8c7",
+    "task_006011_862db9cf",
+    "task_004467_519c7be8",
+    "task_003769_e31869e7",
+    "task_000089_d3fd1f01",
+    "task_003046_ddc9bd2b",
+    "task_003861_92f76314",
+    "task_000354_4f11e35a",
+    "task_002615_8eea9404",
+    "task_002355_03f9fc24",
+    "task_005410_44602b17",
+    "task_004466_4dcb25bb",
+    "task_003587_5d9f9626",
+    "task_002017_59dfdf94",
+    "task_008322_765ad9a3",
+    "task_000162_21261c66",
+    "task_006376_85d0d372",
+    "task_007739_4d4a6b99",
+    "task_001020_4d35b138",
+    "task_007915_8d4e413b",
+    "task_004390_4d49ab8a",
+    "task_007838_2fc93507",
+    "task_002220_f85977da",
+    "task_009949_ff0926f8",
+    "task_002963_ed9c7a4f",
+    "task_007774_78a9589f",
+    "task_002959_8f669053",
+    "task_007742_b06a3b44",
+    "task_008108_363bd5c5",
+    "task_007856_817a62db",
+    "task_007400_1adacad6",
+    "task_006422_4851f742",
+    "task_003107_70f5062a",
+    "task_002056_7c00cd76",
+    "task_009836_41c1b830",
+    "task_004960_3b932390",
+    "task_004295_bdffcf3e",
+    "task_001549_e32a54be",
+    "task_007302_08786a0c",
+    "task_006014_5cd5ce77",
+    "task_000189_2844d799",
+    "task_001845_fadd157f",
+    "task_008368_d1f8b8bd",
+    "task_002667_dacc7bbb",
+    "task_003988_8229d60e",
+    "task_004636_d349929a",
+    "task_005413_36ff9662",
+    "task_003395_5f700b91",
+    "task_004179_a9dd8df5",
+    "task_005035_aa9d9a26",
+    "task_007757_7a37b309",
+    "task_008181_bb5f0bd7",
+    "task_007906_5e6ef081",
+    "task_004866_0e4017c0",
+    "task_004639_5bde8945",
+    "task_007272_3d1fa69e",
+    "task_007897_2dddf638",
+    "task_008313_a0e10b4d",
+    "task_003140_6d842e09",
+    "task_005566_fa3a3568",
+    "task_005821_48554d83",
+    "task_002618_a71d863c",
+    "task_005458_bca61852",
+    "task_008186_724ed636",
+    "task_002248_003d76d9",
+    "task_005777_5193bd9e",
+    "task_006703_97bfe656",
+    "task_008293_eec4bfeb",
+    "task_000604_f260b2bd",
+    "task_001750_ac040124",
+    "task_005050_e65d857f",
+    "task_005780_a40f46f3",
+    "task_005701_f69d0ff3",
+    "task_007996_5b57ae5c",
+    "task_006075_f469cb8f",
+    "task_001862_8c16c6ce",
+    "task_002929_265cf901",
+    "task_001397_2e056b01",
+    "task_003967_3cc5367f",
+    "task_001629_306b7a4f",
+    "task_001267_6a3e5b02",
+    "task_007709_c14cf745",
+    "task_001432_117ac74d",
+    "task_008851_4e75d05a",
+    "task_004290_0a701c22",
+    "task_007615_72d5ac3c",
+    "task_007248_437b88c1",
+    "task_008326_4771d9a1",
+    "task_004906_94b1bbbe",
+    "task_004885_eb2c6b25",
+    "task_008819_876dfe14",
+    "task_001409_f24c2eda",
+    "task_002209_f0af2e91",
+    "task_009381_b03cf212",
+    "task_008962_78f90fd8",
+    "task_003010_b6ac44ee",
+    "task_002311_dd236828",
+    "task_000904_2c065869",
+    "task_003495_1fdbbaa6",
+    "task_007861_1c3186ed",
+    "task_004948_ac3ba9d0",
+    "task_005271_38832512",
+    "task_009591_b2d0a07a",
+    "task_009283_67396aec",
+    "task_002044_b5aed6ea",
+    "task_002423_c7c6be7b",
+    "task_001086_fb3ded6a",
+    "task_002097_d83f13dc",
+    "task_009328_72e3b45f",
+    "task_003381_289ec80d",
+    "task_002246_0c2e85c5",
+    "task_007914_4667de77",
+    "task_008065_1931a5e7",
+    "task_009962_92bf3dfc",
+    "task_007529_46e79074",
+    "task_009139_d265b7fb",
+    "task_006715_54727072",
+    "task_002635_f803946c",
+    "task_002402_ef323c90",
+    "task_002286_1113b2e8",
+    "task_005511_faa3947b",
+    "task_001161_a1961431",
+    "task_000998_476fc206",
+    "task_002146_922603e3",
+    "task_008239_106cae29",
+    "task_008537_06611624",
+    "task_008286_5cf34b2f",
+    "task_008924_532e7504",
+    "task_002725_cb5037b6",
+    "task_007484_d2eee3fa",
+    "task_004366_7c9be85e",
+    "task_005667_3b898323",
+    "task_002373_10e4f3b0",
+    "task_000083_53332680",
+    "task_003011_392b12f8",
+    "task_007978_2bc6ac6b",
+    "task_005886_f88b89a2",
+]
+
+# No [orchestrator.eval]: held-out measurement is TB-Lite, run offline against
+# saved checkpoints with `terminal-agent eval`.
+
+[weight_broadcast]
+type = "filesystem"
+
+[ckpt]
+# A resumable checkpoint every 10 steps, and a permanent one every 50 for the
+# offline TB-Lite evaluations. Each full-finetune checkpoint holds optimizer state.
+interval = 10
+keep_last = 1
+keep_interval = 50
+
+[monitors.wandb]
+project = "terminal-agents-rl"
+group = "tmax-v11-pool-rotation-qwen35-4b-full-65k-8x16"
+tags = ["tmax", "qwen3.5", "4b", "dppo", "full-finetune", "vanillux-v2", "auto-submit", "65k", "g16", "8x16", "streaming-pool", "pool-rotation", "tmax-v1.1"]
+
+[monitors.file]
+
+[inference.vllm]
+tool_call_parser = "qwen3_xml"
+max_model_len = 65536
+data_parallel_size = 2
+enforce_eager = true

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Verifier: writes 1.0 to /logs/verifier/reward.txt on success, 0.0 otherwise.
+mkdir -p /logs/verifier
+
+check() {
+    out="$(cd /workspace && python3 script.py 2>&1 || true)"
+    [ "$(printf '%s' "$out" | tr -d ' \n')" = "42" ]
+}
+
+if check > /logs/verifier/output.txt 2>&1; then
+    printf 1 > /logs/verifier/reward.txt
+    exit 0
+fi
+printf 0 > /logs/verifier/reward.txt
+exit 1

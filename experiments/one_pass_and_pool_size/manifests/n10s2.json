@@ -1,0 +1,173 @@
+{
+  "n": 10,
+  "label": "10s2",
+  "seed": 20261101,
+  "rule": "seeded random 10 of REDRAW_N10_ZPD_CANDIDATES: pass rate in [0.2, 0.8] and median rollout < 900 s, measured on the N=25/N=50 runs (>= 32 rollouts per task)",
+  "candidates": [
+    "task_000012_58fdcccc",
+    "task_000047_afbf5dcc",
+    "task_000063_e9329728",
+    "task_000235_c8d81611",
+    "task_000315_295b6f71",
+    "task_000460_c8fd232c",
+    "task_000496_7cb9fcdb",
+    "task_000516_e5605491",
+    "task_000518_a1762ff1",
+    "task_000594_afb55b0a",
+    "task_000657_8a6da3d4",
+    "task_000670_3acaaa09",
+    "task_000701_d0fe6657",
+    "task_000707_1b3b8e20",
+    "task_000756_0a07d922",
+    "task_000759_0cf8df8e",
+    "task_000788_164b1ca2",
+    "task_000822_57a25ce8",
+    "task_001225_556cc66b",
+    "task_001518_a3122a8f",
+    "task_001522_c5f0015f",
+    "task_001539_4a8bab7c",
+    "task_003479_48a0caa1",
+    "task_008141_7cd485cd",
+    "task_009546_61bbca6c"
+  ],
+  "measured": {
+    "task_000012_58fdcccc": {
+      "pass_rate": 0.704,
+      "median_rollout_s": 271,
+      "rollouts": 186
+    },
+    "task_000047_afbf5dcc": {
+      "pass_rate": 0.276,
+      "median_rollout_s": 798,
+      "rollouts": 145
+    },
+    "task_000063_e9329728": {
+      "pass_rate": 0.614,
+      "median_rollout_s": 255,
+      "rollouts": 176
+    },
+    "task_000235_c8d81611": {
+      "pass_rate": 0.299,
+      "median_rollout_s": 473,
+      "rollouts": 221
+    },
+    "task_000315_295b6f71": {
+      "pass_rate": 0.562,
+      "median_rollout_s": 587,
+      "rollouts": 32
+    },
+    "task_000460_c8fd232c": {
+      "pass_rate": 0.675,
+      "median_rollout_s": 482,
+      "rollouts": 80
+    },
+    "task_000496_7cb9fcdb": {
+      "pass_rate": 0.582,
+      "median_rollout_s": 647,
+      "rollouts": 146
+    },
+    "task_000516_e5605491": {
+      "pass_rate": 0.506,
+      "median_rollout_s": 879,
+      "rollouts": 81
+    },
+    "task_000518_a1762ff1": {
+      "pass_rate": 0.692,
+      "median_rollout_s": 315,
+      "rollouts": 130
+    },
+    "task_000594_afb55b0a": {
+      "pass_rate": 0.682,
+      "median_rollout_s": 352,
+      "rollouts": 201
+    },
+    "task_000657_8a6da3d4": {
+      "pass_rate": 0.474,
+      "median_rollout_s": 560,
+      "rollouts": 97
+    },
+    "task_000670_3acaaa09": {
+      "pass_rate": 0.362,
+      "median_rollout_s": 346,
+      "rollouts": 69
+    },
+    "task_000701_d0fe6657": {
+      "pass_rate": 0.79,
+      "median_rollout_s": 516,
+      "rollouts": 143
+    },
+    "task_000707_1b3b8e20": {
+      "pass_rate": 0.487,
+      "median_rollout_s": 578,
+      "rollouts": 80
+    },
+    "task_000756_0a07d922": {
+      "pass_rate": 0.512,
+      "median_rollout_s": 274,
+      "rollouts": 160
+    },
+    "task_000759_0cf8df8e": {
+      "pass_rate": 0.703,
+      "median_rollout_s": 594,
+      "rollouts": 128
+    },
+    "task_000788_164b1ca2": {
+      "pass_rate": 0.494,
+      "median_rollout_s": 384,
+      "rollouts": 77
+    },
+    "task_000822_57a25ce8": {
+      "pass_rate": 0.688,
+      "median_rollout_s": 823,
+      "rollouts": 32
+    },
+    "task_001225_556cc66b": {
+      "pass_rate": 0.399,
+      "median_rollout_s": 744,
+      "rollouts": 223
+    },
+    "task_001518_a3122a8f": {
+      "pass_rate": 0.45,
+      "median_rollout_s": 589,
+      "rollouts": 80
+    },
+    "task_001522_c5f0015f": {
+      "pass_rate": 0.643,
+      "median_rollout_s": 374,
+      "rollouts": 143
+    },
+    "task_001539_4a8bab7c": {
+      "pass_rate": 0.7,
+      "median_rollout_s": 862,
+      "rollouts": 80
+    },
+    "task_003479_48a0caa1": {
+      "pass_rate": 0.797,
+      "median_rollout_s": 491,
+      "rollouts": 192
+    },
+    "task_008141_7cd485cd": {
+      "pass_rate": 0.688,
+      "median_rollout_s": 601,
+      "rollouts": 32
+    },
+    "task_009546_61bbca6c": {
+      "pass_rate": 0.506,
+      "median_rollout_s": 493,
+      "rollouts": 85
+    }
+  },
+  "source": "experiments/unhardened_verifier_stage1/rl.toml",
+  "tasks": [
+    "task_000788_164b1ca2",
+    "task_000460_c8fd232c",
+    "task_001522_c5f0015f",
+    "task_000701_d0fe6657",
+    "task_000518_a1762ff1",
+    "task_000315_295b6f71",
+    "task_008141_7cd485cd",
+    "task_000235_c8d81611",
+    "task_001518_a3122a8f",
+    "task_000516_e5605491"
+  ]
+}

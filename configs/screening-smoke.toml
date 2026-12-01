@@ -1,0 +1,21 @@
+# Short infrastructure smoke, not a task-quality estimate or production budget.
+model = "allenai/tmax-2b"
+revision = "39227cc1b9d221c53140e56a66094d84d115d579"
+model_path = "workspace/models/tmax-2b-39227cc1"
+output = "workspace/screening-smokes"
+tasks = [
+  "workspace/corpora/tmax15k/harbor-trainable/tasks/task_000000_f8baca82",
+  "workspace/corpora/tmax15k/harbor-trainable/tasks/task_000001_1a03ebc5",
+  "workspace/corpora/tmax15k/harbor-trainable/tasks/task_000003_b73a4413",
+]
+agent_seconds = 90
+max_steps = 8
+concurrency = 2
+
+[server]
+gpu_count = 1
+port = 18384
+memory_fraction = 0.6
+max_sequences = 2
+startup_timeout = 600
+flashinfer_sampler = false

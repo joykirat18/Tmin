@@ -1,0 +1,30 @@
+{
+  "reason": "known disk-fillers, left out before the screen starts; run.py drops them from the task list at startup. Same 25 tasks as V11_DISK_FILLERS in one_pass_and_pool_size/make_subsets.py.",
+  "tasks": {
+    "task_000062_f7213dd3": "disk-filler: a disk guard removed its sandbox in the 790-task pool run (twice)",
+    "task_000247_8bbba731": "disk-filler: a disk guard removed its sandbox in the 790-task pool run (twice)",
+    "task_000460_c8fd232c": "disk-filler: a disk guard removed its sandbox in tmax15k N=10s2 (twice)",
+    "task_000672_0f6d1fb1": "disk-filler: a disk guard removed its sandbox in the 790-task pool run (three times)",
+    "task_000924_f91bed0e": "disk-filler: a disk guard removed its sandbox in the 790-task pool run",
+    "task_000982_1532bccd": "disk-filler: a disk guard removed its sandbox in the 790-task pool run",
+    "task_001005_996f92c7": "disk-filler: a disk guard removed its sandbox in N=200v11 (twice)",
+    "task_001518_a3122a8f": "disk-filler: a disk guard removed its sandbox in tmax15k N=10s2",
+    "task_001522_c5f0015f": "disk-filler: a disk guard removed its sandbox in tmax15k N=10s2 (five times)",
+    "task_001923_f32935cc": "disk-filler: a disk guard removed its sandbox in the 790-task pool run (20 GB low-disk cap)",
+    "task_002152_83b39322": "disk-filler: a disk guard removed its sandbox in N=200v11",
+    "task_002159_7b4ba626": "disk-filler: a disk guard removed its sandbox in N=200v11",
+    "task_002297_bad28e34": "disk-filler: a disk guard removed its sandbox in N=200v11",
+    "task_002469_6ef1942e": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_004061_00a8d006": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_004352_ca6d16b8": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_004433_92165326": "disk-filler: a disk guard removed its sandbox in N=200v11 or the 790-task pool run",
+    "task_004463_fcebde78": "disk-filler: a disk guard removed its sandbox in the 790-task pool run",
+    "task_004710_668cf18c": "disk-filler: a disk guard removed its sandbox in N=200v11 and the 790-task pool run",
+    "task_004791_cc6e17d8": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_005553_9ef78498": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_005631_a18c1fc6": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_008191_28d52122": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b), twice",
+    "task_008980_88a39fd3": "disk-filler: a disk guard removed its sandbox in the 4B ZPD screen (zpd_screen_4b)",
+    "task_009553_d57f7c80": "disk-filler: a disk guard removed its sandbox in N=200v11"
+  }
+}

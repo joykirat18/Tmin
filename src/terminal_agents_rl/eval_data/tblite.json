@@ -1,0 +1,601 @@
+{
+  "dataset": "openthoughts-tblite@2.0",
+  "selection_source": "codezakh/world-model-tmax@2ae7dc36f2192ee92d295346c381b0c3262b6f93",
+  "tasks": [
+    {
+      "path": "acl-permissions-inheritance",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "amuse-install",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "anomaly-detection-ranking",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "api-endpoint-permission-canonicalizer",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "application-debug",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "auth_token_race_condition",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "bandit-delayed-feedback",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "bash-log-processor-fix",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "basic-message-queue",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "battery-charging-optimization",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "bloom-filter-cache-penetration-prevention",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "book-portfolio-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "bracket-sequence-restoration",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "breast-cancer-mlflow",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "broken-python",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "build-merkle-tree-cli-sha512",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "build-system-task-ordering",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "california-housing-api",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "competitive-programming-solver",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "container-registry-optimization",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "convolutional-layers",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "corrupted-filesystem-recovery",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "cpp-daemon-sighup-segfault",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "csv-json-jsonl-merger",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "db-migration-local-storage",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "distributed-test-execution-scheduler",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "etl_checkpoint_resume_bug",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "fix-js-network-controller",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "fix_async_worker_queue",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "floor-plan-geometry",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "game-of-stones",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "grid-pathfinding",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "grpc-plant-position-server",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "html-index-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "hydra-debug-slurm-mode",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "image-tile-identification",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "industrial-kiln-controller",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "iot-device-registration-server",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "iris-dataset-classification",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "jq-data-processing",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "jsonl-aggregator",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "legal-summary-extraction",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "log-summary",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "maven-slf4j-conflict",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "mech-system",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "mlflow-register",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "monorepo-changelog-cli",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "multi-labeller",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "multi-server-configuration",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "network-log-normalization",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "neutron-submission",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "okhttp-trailers-crash",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "pandas-etl",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "pandas-numpy-data-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "parking-lot-pathfinding",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "pdf-table-parsing",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "permutation-construction-100k",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "pgn-chess-repair-puzzles",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "playing-card-recognition",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "prediction-model-evaluation",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "protein-sequence",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "publisher-market-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "publisher-market-analysis-v2",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "python-api-rate-limit",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "raft-log-repair-concurrent-access",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "react-typescript-debugg",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "reproducibility-and-envsetup",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "sakila-sqlite-queries",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "sales-data-csv-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "schedule-vacation",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "server-log-analysis",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "service-deployment-wave-planner",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "sign-vector-game",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "simple-database-query-tool",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "smiles-data-lab",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "submission_a63937a5_20251224_152124",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "supply-chain-fulfillment",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "symlink-chain-traversal",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "sympy-bug-fix",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "systemd-log-monitoring",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "todos-api",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "token-auth-websocket",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "tsl-test-case-generation",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "vimscript-vim-quine",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    },
+    {
+      "path": "word-derangement-mapping",
+      "git_url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+      "git_commit_id": "f075e463472c7790b85793b392dff1fff20cc0e3",
+      "overwrite": false,
+      "source": "openthoughts-tblite"
+    }
+  ]
+}

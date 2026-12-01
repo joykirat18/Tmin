@@ -1,0 +1,66 @@
+# TMax 13K v1.1 ZPD screen with base Qwen3.6-27B. Everything except the model and serving is the
+# 4B screen (zpd_screen_4b/configs/shard-a.toml), value for value, so the two screens' pass rates are measured the same way:
+# the pool-size scaling runs' training harness, 4 repeats then 8 for 1-3 passes, ZPD = 2-6 of 8.
+name = "screen"
+model = "Qwen/Qwen3.6-27B"
+revision = "8f33b98937c6031bb49e713dee3e8e185aafd26f"
+tokenizer = "Qwen/Qwen3.6-27B"
+# The converted TMax v1.1 tree (convert.py); workspace/ resolves into TARL_WORKSPACE.
+task_root = "workspace/corpora/tmax-13k-v1.1/tarl-tasks"
+# The 4B screen's 6,860 tasks in its seeded order; run.py drops the disk-fillers listed in
+# manifests/excluded-runtime.json at startup (6,837 left).
+tasks_file = "../manifests/all.json"
+collection = "zpd-27b"
+repeats = 4
+# One sequential pass (adaptive.py) until 600 tasks are confirmed or in stage 2, the 4B screen's
+# shared total. The order is random, so a screen stopped early is an unbiased sample.
+target = 600
+# 24 in flight, as the 4B screen's shard A. An agent waits on its commands
+# much of the time, so this keeps the one 27B replica busy.
+concurrency = 24
+seed = 20261103
+
+[server]
+# Two A6000s: bf16 weights (55.6 GB) split by tensor parallelism into ~28 GB per GPU, one
+# replica.
+gpu_count = 2
+tensor_parallel_size = 2
+data_parallel_size = 1
+port = 18601
+memory_fraction = 0.9
+max_sequences = 24
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# Training's env.agent.harness, value for value (as in the 4B screen). The 1,140 s agent budget is
+# wall-clock and counts generation and is kept, so a slow 27B turn costs time exactly as it
+# would in training on this hardware.
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+max_steps = 64
+agent_budget_sec = 1140
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_timeout_sec = 180
+command_overhead_sec = 5
+context_window_tokens = 65536
+context_warning_tokens = 16384
+context_response_tokens = 1024
+
+[runtime]
+cpu = 1
+memory = 2
+
+[sampling]
+# Training's sampling: temperature 1.0, 8,192 tokens per turn.
+temperature = 1.0
+top_p = 1.0
+max_tokens = 8192
+
+[timeouts]
+build = 3600
+rollout = 1200

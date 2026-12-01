@@ -1,0 +1,5 @@
+# Node overlay for 4 A100 80 GB cards.
+# Gives vLLM the same KV-cache budget as an A6000 at the default 0.9 (about 43 GB),
+# so the number of concurrent episodes matches the A6000 runs: 43.2 / 80 = 0.54.
+[inference.vllm]
+gpu_memory_utilization = 0.54

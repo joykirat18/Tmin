@@ -1,0 +1,67 @@
+"""TB-Lite / TB 2.1 grading, as TMax grades TB-Lite.
+
+A task passes when its reward is above zero, so partial credit passes. pass@1 is
+passes over all 85 tasks; a trial that produced no verdict (an infrastructure
+failure, or no reward) or never ran counts as zero and is listed. Repetitions
+are summarised as mean and standard error.
+
+Re-score a finished run with ``python score.py RUN_DIR``.
+"""
+
+import json
+import math
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+
+def has_verdict(row):
+    return row is not None and row["ok"] and row["reward"] is not None
+
+
+def repetition(results, names, rep):
+    rows = {row["task"]: row for row in results if row["repetition"] == rep}
+    rewards = [rows[name]["reward"] if has_verdict(rows.get(name)) else 0.0 for name in names]
+    return {
+        "repetition": rep,
+        "pass_at_1": sum(reward > 0 for reward in rewards) / len(names),
+        "mean_reward": statistics.fmean(rewards),
+        "full_passes": sum(reward == 1 for reward in rewards),
+        "partial_passes": sum(0 < reward < 1 for reward in rewards),
+        "no_verdict": sorted(name for name in rows if not has_verdict(rows[name])),
+        "not_run": sorted(name for name in names if name not in rows),
+        "endings": dict(Counter(row["termination"] for row in rows.values())),
+    }
+
+
+def mean_sem(values):
+    mean = statistics.fmean(values)
+    sem = statistics.stdev(values) / math.sqrt(len(values)) if len(values) > 1 else None
+    return {"mean": mean, "sem": sem, "values": values}
+
+
+def score(results, names, repetitions):
+    reps = [repetition(results, names, rep) for rep in range(repetitions)]
+    return {
+        "tasks": len(names),
+        "completed": len(results),
+        "expected": len(names) * repetitions,
+        "pass_at_1": mean_sem([rep["pass_at_1"] for rep in reps]),
+        "mean_reward": mean_sem([rep["mean_reward"] for rep in reps]),
+        "repetitions": reps,
+    }
+
+
+def main():
+    run_dir = Path(sys.argv[1])
+    names = json.loads((run_dir / "tasks.json").read_text())
+    repetitions = json.loads((run_dir / "run.json").read_text())["config"]["repetitions"]
+    results = json.loads((run_dir / "results.json").read_text())
+    report = score(results, names, repetitions)
+    (run_dir / "score.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: report[k] for k in ("completed", "expected", "pass_at_1", "mean_reward")}))
+
+
+if __name__ == "__main__":
+    main()

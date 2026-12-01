@@ -1,0 +1,5 @@
+# Node overlay for a 4x RTX A6000 (48 GB) node.
+# vLLM's memory share at prime-rl's default, stated so the KV-cache budget is explicit:
+# 0.9 x 48 GB = about 43 GB per inference card.
+[inference.vllm]
+gpu_memory_utilization = 0.9

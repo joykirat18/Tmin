@@ -1,0 +1,20 @@
+# Candidate from e0025 r0001_20260912T101637Z_5dbddef, trace stream line 519:
+# Qwen3.5-2B submitted successfully in 16 turns / 36.9 s. This checks TMax-2B
+# independently, without supplying its prior trajectory or reference solution.
+model = "allenai/tmax-2b"
+revision = "39227cc1b9d221c53140e56a66094d84d115d579"
+model_path = "workspace/models/tmax-2b-39227cc1"
+tasks = ["workspace/corpora/tmax15k/harbor-all/tasks/task_000161_931b8abb"]
+output = "workspace/screening-smokes"
+exercise_grid = false
+max_steps = 64
+agent_seconds = 300
+concurrency = 1
+
+[server]
+gpu_count = 1
+port = 18384
+memory_fraction = 0.6
+max_sequences = 2
+startup_timeout = 600
+flashinfer_sampler = false

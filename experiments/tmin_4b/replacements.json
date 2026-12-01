@@ -1,0 +1,20 @@
+{
+  "note": "Training-list substitutions, applied in place (same rank) by make_config.py. The pool file is unchanged.",
+  "replace": {
+    "task_000247_8bbba731": {
+      "with": "task_003140_6d842e09",
+      "why": "Disk-filler: two sandboxes of this task wrote 43 GB and 46 GB within 2.5 minutes in the first launch and were removed by the 40 GB cap. Rank 50, so it was in the first 64 active tasks.",
+      "replacement_evidence": "ZPD screen (zpd_screen_4b): 2 passes in 4 scored rollouts, median 555 s, no errors or disk-guard removals; it was waiting for its second 4 rollouts when the screen stopped, so it is not confirmed at 8. intricate x security (the pool is short on intricate tasks). No screened task in the original cell (complex x system_administration) was still in band and unused."
+    },
+    "task_000672_0f6d1fb1": {
+      "with": "task_009163_6f6436e0",
+      "why": "Disk-filler: the broker host's 40 GB cap removed three of its sandboxes in the second launch (43.5, 45 and 40.4 GB), and two more of its rollouts failed with 'runtime container is missing'. Rank 8, so always active. Swapped at the step-20 resume.",
+      "replacement_evidence": "ZPD screen (zpd_screen_4b): 1 pass in 4 scored rollouts, median 551 s, no errors or disk-guard removals; not confirmed at 8 when the screen stopped. moderate x data_processing, next to the original moderate x data_querying, and similar difficulty (the original screened 1/8). The only other unused in-band candidates were 4/4 at stage 1."
+    },
+    "task_000062_f7213dd3": {
+      "with": "task_008401_59702603",
+      "why": "Disk-filler: the broker host's 40 GB cap removed two of its sandboxes in the second launch (40.4 and 53 GB), and three of its rollouts failed with MissingReward (empty reward.txt), consistent with a full sandbox disk. Rank 38. Swapped at the step-20 resume.",
+      "replacement_evidence": "ZPD screen (zpd_screen_4b): 4 passes in 4 scored rollouts, median 663 s, no errors or disk-guard removals; still in band (4-6/8 reachable) when the screen stopped. Same cell as the original (short x file_operations). Every unused in-band candidate in that cell was 4/4; this one has by far the longest median (others 58-279 s), so it is the least likely to be trivially easy."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# aime_plain / one_pass_4b: One-Pass-4B: one pass over the 6,837 loadable TMax v1.1 tasks, update 100.
+# Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
+# Paths under workspace/ resolve into TARL_WORKSPACE.
+
+arm = "one_pass_4b"
+model = "joykirat/One-Pass-4B"
+revision = "main"
+tokenizer = "Qwen/Qwen3.5-4B"
+
+repetitions = 3
+seed = 42
+# Concurrent trials (sandboxes). Task time limits are wall-clock, so reduce this if host
+# load causes start or time-limit failures.
+concurrency = 24
+
+# Used only for tasks that declare no [agent]/[verifier] timeout (the dev smoke task).
+fallback_agent_timeout_sec = 1200
+fallback_scoring_timeout_sec = 600
+
+[bench]
+# AIME 2024 + 2025 (60 problems) single-turn, no tools, the standard "final answer in a box" prompt (aime_plain.py).
+name = "aime_plain"
+tree = "workspace/corpora/ood-evals/aime"
+listing = "aime.txt"
+prefix = "aime/"
+tasks = 60
+
+[plain]
+# Qwen3's recommended thinking-mode sampling; 8 draws per problem (avg@8).
+samples = 8
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+# 64,000 new tokens: at 32,768, 43% of the base model's answers were cut off before any answer.
+# 65,000 left too little room for the longest prompts (AIME 2025
+# II-5, II-6: 400 Bad Request), so 64,000 keeps prompt plus answer inside the 65,536-token context.
+max_tokens = 64000
+seed = 42
+
+[server]
+gpu_count = 4
+tensor_parallel_size = 1
+data_parallel_size = 4
+port = 18480
+memory_fraction = 0.85
+max_sequences = 32
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# Training's harness settings, from the run's rl.toml.
+id = "tarl-vanillux-v2"
+# auto_submit also changes the final-turn and time-warning wording the policy
+# was trained on, so it must match training.
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+context_window_tokens = 65536
+# Off for evaluation; training warns at 16,384 tokens remaining.
+context_warning_tokens = 0
+context_response_tokens = 1024
+max_steps = 64
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_overhead_sec = 5
+# Earlier TB-Lite evaluations gave each command 120 s (training uses 180 s).
+command_timeout_sec = 120
+# agent_budget_sec is not set here: run.py derives it per task from the task's
+# own [agent].timeout_sec, which is the episode limit earlier evaluations used.
+
+[sampling]
+# The earlier TB-Lite evaluations' sampling (training: 1.0 / 1.0), with
+# training's 8,192 tokens per response (max_completion_tokens in rl.toml).
+temperature = 0.7
+top_p = 0.95
+max_tokens = 8192
+logprobs = true
+
+[sampling.extra_body]
+top_k = -1
+min_p = 0.0
+return_token_ids = true

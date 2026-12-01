@@ -1,0 +1,18 @@
+{
+  "n": 10,
+  "seed": 20261101,
+  "source": "experiments/unhardened_verifier_stage1/rl.toml",
+  "screened_4b": 7,
+  "tasks": [
+    "task_000042_6e4922c3",
+    "task_000235_c8d81611",
+    "task_000756_0a07d922",
+    "task_000047_afbf5dcc",
+    "task_003998_25bb97b8",
+    "task_000012_58fdcccc",
+    "task_000788_164b1ca2",
+    "task_000496_7cb9fcdb",
+    "task_000041_b54d5f92",
+    "task_000214_04ecae58"
+  ]
+}

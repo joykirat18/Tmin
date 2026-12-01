@@ -1,0 +1,1 @@
+`/workspace/events.jsonl` has one JSON object per line with keys `user` and `bytes`. Find the user with the highest total `bytes` and write `<user> <total>` (one space between them) to `/workspace/answer.txt`.

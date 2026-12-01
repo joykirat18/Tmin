@@ -1,0 +1,6 @@
+# The 3 SWE-bench Verified tasks that replace the 3 of swebv100.txt whose reference solution fails
+# here, bringing the evaluation to 100: the first 3 of swebv_candidates.txt in draw order, all of which
+# verified (oracle.py, 2026-11-17: 6 of 6). One task per line; # lines are comments.
+django__django-12713
+astropy__astropy-7166
+django__django-14155

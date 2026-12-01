@@ -1,0 +1,30 @@
+# Credentials: never commit them. Put keys in your shell or in a local .env.
+.env
+.env.*
+*.env
+.openrouter_token
+
+# Python environments and caches
+.venv/
+.venvs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Generated outputs: corpora, runs, checkpoints, evaluations, logs.
+workspace/*
+# A command launched from a subdirectory creates a second `workspace`
+# there; generated output never belongs in Git wherever it lands.
+**/workspace/*
+!workspace/.gitkeep
+wandb/
+
+# Editors and agents
+.idea/
+.vscode/
+.DS_Store
+.claude/

@@ -1,0 +1,8 @@
+# Replacement candidates in draw order: random.Random(20261117).sample of the 400 not drawn,
+# for the 3 of swebv100.txt whose reference solution fails. One task per line.
+django__django-12713
+astropy__astropy-7166
+django__django-14155
+django__django-13807
+django__django-13964
+django__django-16116

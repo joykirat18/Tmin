@@ -1,0 +1,71 @@
+# aime / tmax_4b_v11_step100: Reference: TMax-4B v1.1 at its update 100 (TMaxxx/tmax-4b-v1.1, branch step-0100).
+# Paths under workspace/ resolve into TARL_WORKSPACE.
+
+arm = "tmax_4b_v11_step100"
+model = "TMaxxx/tmax-4b-v1.1"
+revision = "b689196f225d37a4d6955bbb6d0d03718b5385b5"
+tokenizer = "TMaxxx/tmax-4b-v1.1"
+
+repetitions = 4
+seed = 42
+# Concurrent trials (sandboxes). Task time limits are wall-clock, so reduce this if host
+# load causes start or time-limit failures.
+concurrency = 18
+
+# Used only for tasks that declare no [agent]/[verifier] timeout (the dev smoke task).
+fallback_agent_timeout_sec = 1200
+fallback_scoring_timeout_sec = 600
+
+[bench]
+# AIME 2024 + 2025 (60 problems), Harbor aime/aime, through the terminal harness as TMax's Table 4.
+name = "aime"
+tree = "workspace/corpora/ood-evals/aime"
+listing = "aime.txt"
+prefix = "aime/"
+tasks = 60
+
+[server]
+gpu_count = 2
+tensor_parallel_size = 1
+data_parallel_size = 2
+port = 18680
+memory_fraction = 0.85
+max_sequences = 32
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# Training's harness settings, from the run's rl.toml.
+id = "tarl-vanillux-v2"
+# auto_submit also changes the final-turn and time-warning wording the policy
+# was trained on, so it must match training.
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+context_window_tokens = 65536
+# Off for evaluation; training warns at 16,384 tokens remaining.
+context_warning_tokens = 0
+context_response_tokens = 1024
+max_steps = 64
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_overhead_sec = 5
+# Earlier TB-Lite evaluations gave each command 120 s (training uses 180 s).
+command_timeout_sec = 120
+# agent_budget_sec is not set here: run.py derives it per task from the task's
+# own [agent].timeout_sec, which is the episode limit earlier evaluations used.
+
+[sampling]
+# The earlier TB-Lite evaluations' sampling (training: 1.0 / 1.0), with
+# training's 8,192 tokens per response (max_completion_tokens in rl.toml).
+temperature = 0.7
+top_p = 0.95
+max_tokens = 8192
+logprobs = true
+
+[sampling.extra_body]
+top_k = -1
+min_p = 0.0
+return_token_ids = true

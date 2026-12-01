@@ -1,0 +1,69 @@
+# TMax 13K v1.1 ZPD screen, shard b: base Qwen3.5-4B through the pool-size scaling runs'
+# training harness (experiments/one_pass_and_pool_size/rl.template.toml), so a pass
+# rate here is the one training would see. Stage 1 is 4 repeats; stage 2 raises repeats to 8
+# for the tasks with 1-3 passes of 4 (a stage-2 manifest, same collection).
+name = "shard-b"
+model = "Qwen/Qwen3.5-4B"
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+tokenizer = "Qwen/Qwen3.5-4B"
+# The converted TMax v1.1 tree (convert.py); workspace/ resolves into TARL_WORKSPACE.
+task_root = "workspace/corpora/tmax-13k-v1.1/tarl-tasks"
+tasks_file = "../manifests/shard-b.json"
+collection = "zpd-b"
+repeats = 4
+# One sequential pass (adaptive.py). The target is shared: confirmed + stage-2 here plus the
+# other shard's confirmed.
+target = 600
+peer = "shard-a"
+# Trials in flight. Lowered from 32 to 8 when this shard's sandbox host, shared with training
+# runs, became overloaded (its Docker exec path stalled). Lower it if the sandbox host is short
+# of CPU or disk.
+concurrency = 8
+seed = 20261103
+
+[server]
+# Two A6000s per shard, replicated as in training's sampler
+# (data_parallel_size = 2, gpu_memory_utilization = 0.9 on A6000).
+# One GPU: at concurrency 8 a second replica is idle. Serving capacity only; sampling is
+# unchanged.
+gpu_count = 1
+tensor_parallel_size = 1
+data_parallel_size = 1
+port = 18502
+memory_fraction = 0.9
+max_sequences = 16
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# Training's env.agent.harness, value for value.
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+max_steps = 64
+agent_budget_sec = 1140
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_timeout_sec = 180
+command_overhead_sec = 5
+context_window_tokens = 65536
+context_warning_tokens = 16384
+context_response_tokens = 1024
+
+[runtime]
+# Training's env.agent.runtime.
+cpu = 1
+memory = 2
+
+[sampling]
+# Training's sampling: temperature 1.0, 8,192 tokens per turn.
+temperature = 1.0
+top_p = 1.0
+max_tokens = 8192
+
+[timeouts]
+build = 3600
+# Training's env.agent.timeout.rollout.
+rollout = 1200

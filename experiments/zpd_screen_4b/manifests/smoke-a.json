@@ -1,0 +1,8 @@
+{
+  "shard": "a",
+  "smoke": true,
+  "tasks": [
+    "task_003107_5cb378b7",
+    "task_005389_47dd7a4e"
+  ]
+}

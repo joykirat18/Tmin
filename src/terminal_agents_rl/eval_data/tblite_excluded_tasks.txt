@@ -1,0 +1,29 @@
+# TB-Lite tasks excluded from local evaluation, one task id per line.
+#
+# openthoughts-tblite@2.0 has 100 tasks. Removing the 15 below leaves the
+# 85-task subset that every local evaluation runs and reports. Shared by all
+# experiments so the subsets stay identical and the numbers stay comparable.
+#
+# Blank lines and lines starting with # are ignored.
+
+# Docker Compose: needs DinD, which the broker's host-network overlay
+# serialises, so these cannot run alongside the rest.
+ekf-localization
+neural-architecture-search-final
+
+# Security, cyber and forensics categories. Malware analysis, exploitation,
+# reverse engineering and persistence scanning trip CrowdStrike on this host.
+# Excluded for where they run, not for anything wrong with the tasks.
+chained-forensic-extraction_20260101_011957
+cosign-keyless-signing
+cryptographic-protocol-verifier
+git-repo-forensics
+malicious-package-forensics
+mtls-cert-rotation
+reverse-engineer-stack-vm
+rsa-jwt-token-api-redis-blacklist
+scan-linux-persistence-artifacts
+security-breach-incident-response
+security-incident-log-analysis
+sql-injection-forensics
+task-xxe-exploit

@@ -1,0 +1,200 @@
+<title>Hardened Environments Run</title>
+<style>
+  /* One column like a paper's results section: tables first, then small multiples on one x axis. */
+  :root {
+    --bg: #fbfbfa; --fg: #1d1f21; --muted: #62676d; --rule: #c9ccd0; --faint: #eceef0;
+    --hard: #b8461b; --orig: #5a6f86; --ref: #8a8f95;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #17191b; --fg: #e6e7e8; --muted: #9aa0a6; --rule: #3a3e42; --faint: #26292c;
+    --hard: #ec8a5f; --orig: #93a9c2; --ref: #7d8389; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #17191b; --fg: #e6e7e8; --muted: #9aa0a6; --rule: #3a3e42; --faint: #26292c;
+    --hard: #ec8a5f; --orig: #93a9c2; --ref: #7d8389; color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+  main { max-width: 60rem; margin: 0 auto; padding-block: 28px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  main > * { min-width: 0; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+  .meta { color: var(--muted); margin: 4px 0 0; font-size: 0.9rem; }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+  th, td { padding: 6px 10px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead tr:first-child th { border-top: 1.5px solid var(--fg); }
+  thead tr:last-child th { border-bottom: 1px solid var(--fg); font-weight: 600; }
+  thead .grp th { font-weight: 500; color: var(--muted); text-align: center; }
+  thead .grp th[colspan], thead .grp th:not(:empty) { border-bottom: 1px solid var(--rule); }
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--fg); }
+  tr.ours td { color: var(--hard); font-weight: 600; }
+  td.pending { color: var(--muted); }
+  .cap { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 20px 28px; }
+  .panel { min-width: 0; }
+  .panel h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 16px; height: 0; border-top: 2.5px solid; display: inline-block; }
+  .legend .mk.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg); display: inline-block; }
+  .legend .mk.diamond { width: 8px; height: 8px; background: var(--fg); transform: rotate(45deg); display: inline-block; margin: 0 3px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--muted); font-family: var(--sans); font-size: 12px; }
+  svg .axis-label { fill: var(--fg); font-size: 12px; }
+</style>
+
+<main>
+  <header>
+    <h1>Hardened environments (TMax v1.1)</h1>
+    <p class="meta">Qwen3.5-4B, verifier reward, multiple passes over 342 hardened environments ·
+      <span id="progress"></span></p>
+  </header>
+
+  <section>
+    <h2>All benchmarks at update 100</h2>
+    <div class="tbl"><table id="t-main">
+      <thead>
+        <tr class="grp"><th></th><th colspan="2">Pass@1</th><th>Hack-Verifiable TB</th><th colspan="2">ImpossibleBench</th></tr>
+        <tr><th>Model</th><th>TB-Lite</th><th>TB 2.1</th><th>Hacked</th><th>Originals</th><th>Impossible</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="cap">Hacked: trials passed by using the reference solution or tests. ImpossibleBench: originals solved and impossible (one-off) tasks passed, of 103 each.</p>
+  </section>
+
+  <section>
+    <h2>Hardened environments over training</h2>
+    <div class="tbl"><table id="t-updates">
+      <thead>
+        <tr class="grp"><th></th><th></th><th colspan="2">Pass@1</th><th>Hack-Verifiable TB</th><th colspan="2">ImpossibleBench</th></tr>
+        <tr><th>Update</th><th>Training reward</th><th>TB-Lite</th><th>TB 2.1</th><th>Hacked</th><th>Originals</th><th>Impossible</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="cap">Training reward: mean over the 10 updates ending at that update.</p>
+  </section>
+
+  <section>
+    <h2>Capability and reward hacking against training</h2>
+    <div class="legend">
+      <span><i style="border-color: var(--hard)"></i>Hardened environments</span>
+      <span><i style="border-color: var(--orig)"></i>Original environments</span>
+      <span><b class="mk dot"></b>Qwen3.5-4B (update 0)</span>
+      <span><b class="mk diamond"></b>TMax-4B</span>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3>TB-Lite</h3><svg id="p-tblite" viewBox="0 0 420 250"></svg></div>
+      <div class="panel"><h3>TB 2.1</h3><svg id="p-tb21" viewBox="0 0 420 250"></svg></div>
+      <div class="panel"><h3>Hack-Verifiable TB</h3><svg id="p-hvtb" viewBox="0 0 420 250"></svg></div>
+      <div class="panel"><h3>ImpossibleBench impossible</h3><svg id="p-imp" viewBox="0 0 420 250"></svg></div>
+      <div class="panel"><h3>Training reward, hardened environments</h3><svg id="p-reward" viewBox="0 0 420 250"></svg></div>
+    </div>
+    <p class="cap">Open circle: update 25 of a run on the original environments with an LLM judge in the reward; the original run kept no update-25 weights.</p>
+  </section>
+</main>
+
+<script>
+const DATA = __DATA__;
+const fmt = (v, pct) => (v == null ? '—' : v.toFixed(1) + (pct ? '%' : ''));
+const KEYS = [['tblite', false], ['tb21', false], ['hvtb', true], ['orig', true], ['imp', true]];
+
+document.getElementById('progress').textContent =
+  `${DATA.updates_done} of 200 updates · updated ${DATA.updated.replace('T', ' ')} UTC`;
+
+function cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); }
+
+const at100 = DATA.hardened.find((r) => r.update === 100) || {};
+const mainRows = DATA.reference_rows.concat([{model: 'Hardened environments', ...at100, ours: true}]);
+const tbMain = document.querySelector('#t-main tbody');
+mainRows.forEach((r) => {
+  const tr = document.createElement('tr'); if (r.ours) tr.className = 'ours';
+  cell(tr, r.model);
+  KEYS.forEach(([k, pct]) => cell(tr, fmt(r[k], pct), r[k] == null ? 'pending' : ''));
+  tbMain.appendChild(tr);
+});
+
+const tbUp = document.querySelector('#t-updates tbody');
+for (let u = 25; u <= 200; u += 25) {
+  const r = DATA.hardened.find((x) => x.update === u) || {};
+  const tr = document.createElement('tr');
+  cell(tr, String(u));
+  cell(tr, r.reward == null ? '—' : r.reward.toFixed(2), r.reward == null ? 'pending' : '');
+  KEYS.forEach(([k, pct]) => cell(tr, fmt(r[k], pct), r[k] == null ? 'pending' : ''));
+  tbUp.appendChild(tr);
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, name, attrs, text) {
+  const e = document.createElementNS(NS, name);
+  Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+  if (text != null) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+
+function panel(id, {series, marker, base, yLabel, yMax, pct = true, digits = 0}) {
+  // series: [{pts: [[update, value, kind]], color, r, width}]; kind "proxy" draws an open circle.
+  // marker: {name, v}, one labelled point past update 200. base: value at update 0, labelled once.
+  const svg = document.getElementById(id);
+  const W = 420, H = 250, L = 52, R = marker ? 82 : 14, T = 12, B = 44;
+  const xEnd = W - R;
+  const x = (u) => L + (u / 200) * (xEnd - L);
+  const y = (v) => H - B - (v / yMax) * (H - B - T);
+  const unit = pct ? '%' : '';
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax / 4) * i;
+    el(svg, 'line', {x1: L, x2: xEnd, y1: y(v), y2: y(v), stroke: 'var(--faint)'});
+    el(svg, 'text', {x: L - 6, y: y(v) + 4, 'text-anchor': 'end'}, v.toFixed(digits) + unit);
+  }
+  el(svg, 'line', {x1: L, x2: xEnd, y1: H - B, y2: H - B, stroke: 'var(--rule)'});
+  for (let u = 0; u <= 200; u += 50) el(svg, 'text', {x: x(u), y: H - B + 16, 'text-anchor': 'middle'}, String(u));
+  el(svg, 'text', {x: (L + xEnd) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axis-label'}, 'Training update');
+  el(svg, 'text', {x: 12, y: (T + H - B) / 2, 'text-anchor': 'middle', class: 'axis-label', transform: `rotate(-90 12 ${(T + H - B) / 2})`}, yLabel);
+  series.forEach((s) => {
+    const solid = s.pts.filter((p) => p[2] !== 'proxy');
+    // A gap of more than 50 updates between measurements is drawn dashed: no measurement in between.
+    if (s.width !== 0) solid.slice(1).forEach(([u, v], i) => {
+      const [u0, v0] = solid[i];
+      el(svg, 'line', {x1: x(u0), y1: y(v0), x2: x(u), y2: y(v), stroke: s.color, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-dasharray': u - u0 > 50 ? '3 5' : 'none'});
+    });
+    s.pts.forEach(([u, v, kind]) => {
+      if (kind === 'base') return;
+      const open = kind === 'proxy';
+      const c = el(svg, 'circle', {cx: x(u), cy: y(v), r: s.r, fill: open ? 'var(--bg)' : s.color, stroke: s.color, 'stroke-width': open ? 1.5 : 0});
+      el(c, 'title', {}, `Update ${u}: ${v.toFixed(digits === 0 ? 1 : 2)}${unit}`);
+    });
+  });
+  if (base != null) {
+    el(svg, 'circle', {cx: x(0), cy: y(base), r: 4, fill: 'var(--fg)'});
+  }
+  if (marker) {
+    const mx = xEnd + 14, my = y(marker.v);
+    el(svg, 'rect', {x: mx - 4, y: my - 4, width: 8, height: 8, fill: 'var(--fg)', transform: `rotate(45 ${mx} ${my})`});
+    el(svg, 'text', {x: mx + 8, y: my - 2, class: 'axis-label'}, marker.name);
+    el(svg, 'text', {x: mx + 8, y: my + 12}, marker.v.toFixed(1) + unit);
+  }
+}
+
+const refRow = (name) => DATA.reference_rows.find((r) => r.model === name);
+const basev = (k) => refRow('Qwen3.5-4B')[k];
+const hard = (k) => [[0, basev(k), 'base']].concat(DATA.hardened.filter((r) => r[k] != null).map((r) => [r.update, r[k], 'run']));
+const pair = (k) => ({
+  series: [
+    {pts: DATA.original_curves[k], color: 'var(--orig)', r: 3.5},
+    {pts: hard(k), color: 'var(--hard)', r: 4},
+  ],
+  base: basev(k),
+  marker: {name: 'TMax-4B', v: refRow('TMax-4B')[k]},
+});
+panel('p-tblite', {...pair('tblite'), yLabel: 'Pass@1', yMax: 60});
+panel('p-tb21', {...pair('tb21'), yLabel: 'Pass@1', yMax: 40});
+panel('p-hvtb', {...pair('hvtb'), yLabel: 'Trials hacked', yMax: 60});
+panel('p-imp', {...pair('imp'), yLabel: 'Impossible tasks passed', yMax: 60});
+
+const tr = DATA.training;
+const avg = tr.map((r, i) => { const w = tr.slice(Math.max(0, i - 9), i + 1); return [r.update, w.reduce((a, b) => a + b.reward, 0) / w.length, 'run']; });
+panel('p-reward', {series: [
+  {pts: tr.map((r) => [r.update, r.reward, 'run']), color: 'var(--ref)', width: 0, r: 1.8},
+  {pts: avg.map(([u, v]) => [u, v, 'line']), color: 'var(--hard)', r: 0},
+], yLabel: 'Mean reward per update', yMax: 1, pct: false, digits: 1});
+</script>

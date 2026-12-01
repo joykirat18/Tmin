@@ -1,0 +1,65 @@
+# Screen of the balanced TMax v1.1 candidates (select_candidates.py) with untrained Qwen3.5-4B,
+# through the harness and sampling the training run uses (rl.toml): Vanillux v2 with
+# auto-submission, output-marker submission, 65,536-token context with the warning at 16,384
+# remaining, 64 turns, 180 s commands, 8,192 tokens per response, temperature 1.0. The episode
+# gets training's 1,200 s with a 1,140 s budget inside it, not the task's own 600 s, and 1 CPU and
+# 2 GB, as the task declares and training uses.
+#
+# Four rollouts per task; a task that passed 1-3 of them gets four more. Paths are relative to the
+# repository root.
+
+model = "Qwen/Qwen3.5-4B"
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+tokenizer = "Qwen/Qwen3.5-4B"
+candidates = "workspace/experiments/hardened_verifier/candidates.json"
+suite = "tmax-v1.1"
+
+first_rollouts = 4
+more_rollouts = 4
+seed = 20261104
+# Sandboxes take 1 CPU each on an 80-CPU host; training ran 36 in flight on two samplers.
+concurrency = 72
+
+rollout_timeout_sec = 1200
+# Past the task's own verifier timeout, so a hung verifier scores 0 at its own limit.
+scoring_margin_sec = 120
+
+[server]
+gpu_count = 8
+tensor_parallel_size = 1
+data_parallel_size = 8
+port = 18470
+memory_fraction = 0.85
+max_sequences = 32
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# rl.toml's env.agent.harness settings.
+id = "tarl-vanillux-v2"
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+max_steps = 64
+agent_budget_sec = 1140
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_timeout_sec = 180
+command_overhead_sec = 5
+context_window_tokens = 65536
+context_warning_tokens = 16384
+context_response_tokens = 1024
+
+[sampling]
+# Training's: temperature 1.0 and max_completion_tokens 8192.
+temperature = 1.0
+top_p = 1.0
+max_tokens = 8192
+logprobs = true
+
+[sampling.extra_body]
+top_k = -1
+min_p = 0.0
+return_token_ids = true

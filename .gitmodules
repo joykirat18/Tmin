@@ -1,0 +1,6 @@
+[submodule "third_party/prime-rl"]
+	path = third_party/prime-rl
+	url = https://github.com/codezakh/prime-rl.git
+[submodule "third_party/docker-sandbox-broker"]
+	path = third_party/docker-sandbox-broker
+	url = https://github.com/codezakh/docker-sandbox-broker.git

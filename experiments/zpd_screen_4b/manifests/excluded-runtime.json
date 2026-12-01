@@ -1,0 +1,6 @@
+{
+  "reason": "excluded mid-screen; run.py drops these from the shard's task list at startup",
+  "tasks": {
+    "task_008191_28d52122": "disk-filler: two parallel repeats each wrote ~37 GB in ~7 min on the broker host, nearly filling its disk"
+  }
+}

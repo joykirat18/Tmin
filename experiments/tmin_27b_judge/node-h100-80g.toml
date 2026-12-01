@@ -1,0 +1,5 @@
+# Node overlay for one 8x H100 80 GB (PCIe) node. vLLM at prime-rl's default share, stated so the
+# KV-cache budget is explicit: 0.9 x 80 GB = 72 GB per inference card, ~27 GB of it the 27B's
+# weights at tensor parallel 2, the rest KV cache.
+[inference.vllm]
+gpu_memory_utilization = 0.9

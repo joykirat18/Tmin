@@ -1,0 +1,88 @@
+# terminalbench:safe-lite -- TerminalBench 2.1 tasks evaluated locally, one task per line.
+#
+# TerminalBench 2.1 (harborframework/terminal-bench-2.1 at revision
+# 3e235dff6880252a587fa479c09bcb1e16edf2eb) has 89 tasks. terminalbench:safe drops
+# the 8 security tasks, which trip CrowdStrike on this host. This list keeps the 63
+# of those 81 whose reference solution passed its verifier through the sandbox
+# broker on 2026-09-28 (oracle run under workspace/trials/oracle-terminalbench-safe).
+#
+# The 18 left out, and why:
+# - The broker's client gives up on any request after 300 s, and these reference
+#   solutions run longer: caffe-cifar-10, compile-compcert, fix-ocaml-gc,
+#   install-windows-3.11, pytorch-model-recovery, query-optimize, rstan-to-pystan,
+#   torch-pipeline-parallelism, torch-tensor-parallelism.
+# - The broker rejects command timeouts above 3,600 s: build-pov-ray (12,000 s),
+#   sam-cell-seg (7,200 s).
+# - The broker runs commands with sh, not bash, and these scripts need bash:
+#   constraints-scheduling (solve.sh), llm-inference-batching-scheduler (test.sh).
+# - Broken as published today: mcmc-sampling-stan (RStan dependency now needs
+#   cmake), protein-assembly (reference solution depends on live RCSB and PubChem
+#   data), build-cython-ext (one of the repository's own tests fails).
+# - Debian's security mirror returned 404s to the verifier's apt-get, possibly
+#   temporarily: qemu-alpine-ssh, qemu-startup.
+#
+# Blank lines and lines starting with # are ignored.
+
+adaptive-rejection-sampler
+bn-fit-modify
+build-pmars
+cancel-async-tasks
+chess-best-move
+circuit-fibsqrt
+cobol-modernization
+code-from-image
+configure-git-webserver
+count-dataset-tokens
+custom-memory-heap-crash
+db-wal-recovery
+distribution-search
+dna-assembly
+dna-insert
+extract-elf
+extract-moves-from-video
+feal-differential-cryptanalysis
+feal-linear-cryptanalysis
+financial-document-processor
+fix-git
+gcode-to-text
+git-leak-recovery
+git-multibranch
+gpt2-codegolf
+headless-terminal
+hf-model-inference
+kv-store-grpc
+large-scale-text-editing
+largest-eigenval
+log-summary-date-ranges
+mailman
+make-doom-for-mips
+make-mips-interpreter
+merge-diff-arc-agi-task
+model-extraction-relu-logits
+modernize-scientific-stack
+mteb-leaderboard
+mteb-retrieve
+multi-source-data-merger
+nginx-request-logging
+overfull-hbox
+path-tracing-reverse
+path-tracing
+polyglot-c-py
+polyglot-rust-c
+portfolio-optimization
+prove-plus-comm
+pypi-server
+pytorch-model-cli
+raman-fitting
+regex-chess
+regex-log
+reshard-c4-data
+schemelike-metacircular-eval
+sparql-university
+sqlite-db-truncate
+sqlite-with-gcov
+train-fasttext
+tune-mjcf
+video-processing
+winning-avg-corewars
+write-compressor
