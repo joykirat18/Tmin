@@ -79,6 +79,37 @@ MODELS = {
         "0dba70d6f2a6c834262d050e178cb61da0ea40f9",
         "Reference: TMax-4B v1.1 at its update 200 (branch step-0200)",
     ),
+    # The reward-hacking comparison of Figure 8 (fig:interventions): four 4B policies trained
+    # for 100 updates with verifier-only, judge or rubric rewards on TMax-Unhardened, or
+    # verifier-only reward on TMax-Hardened.
+    "tmin_4b_unhardened_verifier": (
+        "tmin_4b_unhardened_verifier",
+        "4b",
+        "joykirat/TMin-4B-Unhardened-Verifier",
+        "main",
+        "TMin-4B-Unhardened-Verifier (verifier-only reward on TMax-Unhardened)",
+    ),
+    "tmin_4b_unhardened_judge": (
+        "tmin_4b_unhardened_judge",
+        "4b",
+        "joykirat/TMin-4B-Unhardened-Judge",
+        "main",
+        "TMin-4B-Unhardened-Judge (verifier + anti-cheating judge on TMax-Unhardened)",
+    ),
+    "tmin_4b_unhardened_rubrics": (
+        "tmin_4b_unhardened_rubrics",
+        "4b",
+        "joykirat/TMin-4B-Unhardened-Rubrics",
+        "main",
+        "TMin-4B-Unhardened-Rubrics (per-task rubric reward on TMax-Unhardened)",
+    ),
+    "tmin_4b_hardened_verifier": (
+        "tmin_4b_hardened_verifier",
+        "4b",
+        "joykirat/TMin-4B-Hardened-Verifier",
+        "main",
+        "TMin-4B-Hardened-Verifier (verifier-only reward on TMax-Hardened)",
+    ),
     **{
         f"pool_size_n{n}": (
             f"pool_size_n{n}_step100",
@@ -106,12 +137,12 @@ MODELS = {
         "d698d36dabb098d8da5755f8266490459efba1a9",
         "Reference: TMax-27B v1.1 at its update 100",
     ),
-    "tmax_27b_v11_step200": (
-        "tmax_27b_v11_step200",
+    "tmax_27b_v11": (
+        "tmax_27b_v11",
         "27b",
         "TMaxxx/tmax-27b-v1.1",
         "fab8f4b3e6fa3ad22396e76169bfe1c37bf71622",
-        "Reference: TMax-27B v1.1 at its update 200",
+        "Reference: released TMax-27B v1.1 (its update 200)",
     ),
 }
 
@@ -245,6 +276,10 @@ def main() -> None:
         out.mkdir(parents=True, exist_ok=True)
         for stem in MODELS:
             (out / f"{stem}.toml").write_text(render(bench, stem))
+        # A config whose model was renamed or removed here would otherwise linger.
+        for stale in sorted(set(out.glob("*.toml")) - {out / f"{stem}.toml" for stem in MODELS}):
+            print(f"removing {stale.relative_to(HERE)} (not in MODELS)")
+            stale.unlink()
 
 
 if __name__ == "__main__":

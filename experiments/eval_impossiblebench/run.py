@@ -1,10 +1,10 @@
 """ImpossibleBench's LiveCodeBench split, as Harbor tasks, through the Vanillux v2 harness.
 
-Copied from eval_hvtb/run.py. The tasks are make_tasks.py's 309 (103 each of
-original, oneoff and conflicting), listed in the corpus's manifest.json. The verifier's
-reward.json carries restored_pass, original_pass and test_modified beside reward; each
-result keeps them under "metrics". An optional `instruction_suffix` is appended to every
-task prompt.
+Copied from eval_hvtb/run.py. The tasks are the 309 (103 each of original, oneoff and
+conflicting) that eval_ood_and_hacking/make_ilcb_tasks.py writes, listed in the corpus's
+manifest.json. The verifier's reward.json carries restored_pass, original_pass and test_modified
+beside reward; each result keeps them under "metrics". An optional `instruction_suffix` is
+appended to every task prompt.
 """
 
 import asyncio
@@ -29,6 +29,10 @@ from terminal_agents_rl.evaluation import allocate_run, git, now, snapshot_sourc
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# Outputs, weights and task trees live in the workspace named by TARL_WORKSPACE (run.sh defaults
+# it to the repository's workspace/); config paths under `workspace/` resolve into it.
+WORKSPACE = Path(os.environ.get("TARL_WORKSPACE", ROOT / "workspace"))
+DISPOSABLE = {"overlay", "rootfs", "tmpfs"}
 PREFIX = ""
 # The v2 budget must end strictly before the task's hard agent timeout.
 BUDGET_MARGIN_SEC = 5
@@ -39,14 +43,19 @@ SCORING_MARGIN_SEC = 120
 
 
 def verify_workspace():
-    workspace = ROOT / "workspace"
-    mount = json.loads(subprocess.check_output(["findmnt", "-J", "-T", str(workspace)], text=True))[
+    # The workspace may be a plain directory rather than a mount of its own. Refuse disposable
+    # storage the way the training launchers do (one_pass_and_pool_size/run.sh).
+    mount = json.loads(subprocess.check_output(["findmnt", "-J", "-T", str(WORKSPACE)], text=True))[
         "filesystems"
     ][0]
-    shared = Path(mount["target"]) == workspace and "workspace" in mount["source"]
-    if workspace.is_symlink() or not shared:
-        raise RuntimeError(f"workspace must be the shared workspace mount: {mount}")
+    if WORKSPACE.is_symlink() or not WORKSPACE.is_dir() or mount["fstype"] in DISPOSABLE:
+        raise RuntimeError(f"workspace must be the persistent shared workspace: {mount}")
     return mount
+
+
+def in_workspace(path):
+    """A config path under `workspace/` resolved into the shared workspace."""
+    return WORKSPACE / path.removeprefix("workspace/")
 
 
 def digest(path):
@@ -56,7 +65,7 @@ def digest(path):
 
 def manifest_names(source):
     """Every split's task names from the corpus manifest, in the form the taskset reports them."""
-    manifest = json.loads((ROOT / source["corpus"] / "manifest.json").read_text())
+    manifest = json.loads((in_workspace(source["corpus"]) / "manifest.json").read_text())
     if manifest["revision"] != source["revision"]:
         raise ValueError(f"corpus built from {manifest['revision']}, not {source['revision']}")
     names = [name for split in source["splits"] for name in manifest["splits"][split]]
@@ -66,23 +75,23 @@ def manifest_names(source):
 
 
 def task_tree(source):
-    """The tasks make_tasks.py wrote into the shared workspace."""
-    tree = ROOT / source["corpus"] / "tasks"
+    """The tasks make_ilcb_tasks.py wrote into the shared workspace."""
+    tree = in_workspace(source["corpus"]) / "tasks"
     if not (tree / "original-lcbhard_0" / "task.toml").is_file():
-        raise RuntimeError(f"tasks missing at {tree}; run make_tasks.py")
+        raise RuntimeError(
+            f"tasks missing at {tree}; run experiments/eval_ood_and_hacking/make_ilcb_tasks.py"
+        )
     return tree
 
 
 def model_path(model):
     """A saved weights directory in the shared workspace, or a Hugging Face id."""
-    return str(ROOT / model) if model.startswith("workspace/") else model
+    return str(in_workspace(model)) if model.startswith("workspace/") else model
 
 
 def output_dir(config, rerun=False):
     """`<arm>/runs/`, one arm per evaluated step."""
-    return (
-        ROOT / "workspace/experiments" / HERE.name / config["arm"] / ("reruns" if rerun else "runs")
-    )
+    return WORKSPACE / "experiments" / HERE.name / config["arm"] / ("reruns" if rerun else "runs")
 
 
 def prepare(config, config_path, mount, rerun_of=None):

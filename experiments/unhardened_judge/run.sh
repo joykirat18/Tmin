@@ -31,7 +31,7 @@ esac
 
 # The judge's OpenRouter key comes from the root .env, which _run_prime_rl.sh
 # exports into every process of the run. Fail now rather than judge nothing.
-grep -q '^OPENROUTER_API_KEY=.' .env || [ -n "${OPENROUTER_API_KEY:-}" ] \
+grep -qs '^OPENROUTER_API_KEY=.' .env || [ -n "${OPENROUTER_API_KEY:-}" ] \
     || { echo "OPENROUTER_API_KEY is not set in .env or the environment" >&2; exit 1; }
 
 # Widen prime-rl's sampler union in every process the launcher spawns, so the

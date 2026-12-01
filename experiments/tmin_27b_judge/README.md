@@ -39,7 +39,7 @@ SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b_judge/run.sh -
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b_judge/run.sh
 # resume (e.g. to continue past step 100)
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b_judge/run.sh \
-    --resume.dir workspace/experiments/tmin_27b_judge/runs/<run>/output/<run>/checkpoints/step_<N>
+    --resume.dir $PWD/workspace/experiments/tmin_27b_judge/runs/<run>/output/<run>/checkpoints/step_<N>
 ```
 
 The learning rate is constant, so stopping and resuming does not change the schedule. Servable

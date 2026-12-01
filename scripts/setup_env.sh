@@ -21,6 +21,13 @@ broker="${repo}/third_party/docker-sandbox-broker"
 
 case "${cu}" in cu130 | cu129) ;; *) echo "usage: $0 [cu130|cu129] [DEST]" >&2; exit 2 ;; esac
 command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/" >&2; exit 1; }
+# prime-rl's lockfile needs uv >= 0.11.1 (its pyproject's required-version); older uv fails with
+# "Failed to parse uv.lock". Upgrade with `uv self update` or the installer.
+uv_version="$(uv --version | awk '{print $2}')"
+if [ "$(printf '%s\n' 0.11.1 "${uv_version}" | sort -V | head -1)" != 0.11.1 ]; then
+    echo "uv ${uv_version} is too old: prime-rl needs uv >= 0.11.1 (run 'uv self update')" >&2
+    exit 1
+fi
 [ -f "${repo}/third_party/prime-rl/pyproject.toml" ] && [ -f "${broker}/pyproject.toml" ] || {
     echo "submodules missing: run: git -c url.\"https://github.com/\".insteadOf=git@github.com: submodule update --init --recursive" >&2
     exit 1

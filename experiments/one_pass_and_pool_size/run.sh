@@ -6,7 +6,7 @@
 #   e.g. run.sh 6837v11onepassll node-rtxpro6000-96g.toml     (One-Pass-4B)
 #        run.sh 25v11 node-a6000.toml                          (pool-size ablation, N=25)
 #
-# Needs PRIME_RL_VENV (the prime-rl environment, e.g. from native_venv.sh) and a remote sandbox
+# Needs PRIME_RL_VENV (the prime-rl environment, from scripts/setup_env.sh) and a remote sandbox
 # broker named by DSB_URL / DSB_AUTH_TOKEN (never a local socket, so every run uses the same
 # broker code and sandbox limits). SMOKE=1 runs SMOKE_STEPS (default 2) steps.
 set -euo pipefail

@@ -58,7 +58,7 @@ than editing a committed config:
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml --max-steps 200
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml \
-    --resume.dir workspace/experiments/tmin_4b/runs/<run>/output/<run>/checkpoints/step_<N>
+    --resume.dir $PWD/workspace/experiments/tmin_4b/runs/<run>/output/<run>/checkpoints/step_<N>
 SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml     # 2 updates
 ```
 
@@ -67,9 +67,11 @@ streaming pool, put `experiments/_pythonpath` on `PYTHONPATH` yourself.
 
 ## GPU layout
 
-GPU count is `deployment.num_train_gpus + num_infer_gpus`, and the trainer's card count must equal
-`trainer.model.cp`, the number of ways the sequence is split. The 4B runs use two vLLM cards
-(data parallel 2) and two trainer cards (`cp = 2`) on 48 GB GPUs. The 27B runs use eight H100s.
+GPU count is `deployment.num_train_gpus + num_infer_gpus`. The trainer cards form an FSDP mesh
+whose sequence dimension is `trainer.model.cp` (the number of ways each episode is split), so the
+trainer card count must be a multiple of `cp`. The 4B runs use two vLLM cards (data parallel 2)
+and two trainer cards (`cp = 2`) on 48 GB GPUs. The 27B runs use eight H100s: four for vLLM and
+four for the trainer (`cp = 2`, two FSDP shards).
 Keep the trainer cards on one NUMA node: Ulysses exchanges activations between them on every
 attention layer.
 

@@ -54,5 +54,5 @@ fi
 timeout_sec="${TARL_TIMEOUT_SEC:-2592000}"
 exec timeout --foreground --signal=TERM "${timeout_sec}" \
     bash experiments/_run_prime_rl.sh --node "${node}" \
-    "${experiment}" "${config}" "Qwen/Qwen3.6-27B@8f33b989" \
+    "${experiment}" "${config}" "Qwen/Qwen3.6-27B@8f33b98937c6031bb49e713dee3e8e185aafd26f" \
     "${overrides[@]+"${overrides[@]}"}" "$@"

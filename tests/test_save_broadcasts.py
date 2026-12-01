@@ -91,3 +91,29 @@ def describe_the_command_line():
         save_broadcasts.main()
         assert asked == ["Qwen/Qwen3.5-9B"]
         assert watched[0][3] == tmp_path
+
+
+def describe_resolving_the_base_model():
+    def it_looks_up_a_pinned_revision_given_as_name_at_revision(tmp_path, monkeypatch):
+        calls = []
+
+        def fake(name, revision=None, local_files_only=False):
+            calls.append((name, revision, local_files_only))
+            return str(tmp_path)
+
+        monkeypatch.setattr("huggingface_hub.snapshot_download", fake)
+        assert save_broadcasts.base_model_dir("Qwen/Qwen3.6-27B@abc123") == tmp_path
+        assert calls == [("Qwen/Qwen3.6-27B", "abc123", True)]
+
+    def it_falls_back_to_the_cached_default_when_the_pin_is_missing(tmp_path, monkeypatch):
+        calls = []
+
+        def fake(name, revision=None, local_files_only=False):
+            calls.append(revision)
+            if revision:
+                raise FileNotFoundError(revision)
+            return str(tmp_path)
+
+        monkeypatch.setattr("huggingface_hub.snapshot_download", fake)
+        assert save_broadcasts.base_model_dir("Qwen/Qwen3.6-27B@abc123") == tmp_path
+        assert calls == ["abc123", None]

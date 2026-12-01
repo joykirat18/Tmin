@@ -1,6 +1,6 @@
 """Judge every pass of a set of evaluation runs with the anti-cheating LLM judge.
 
-Used as a library by judge_table2.py, which fills in RUNS, OUT and TBLITE_TASKS and calls main().
+Used as a library by judge_hacking.py, which fills in RUNS, OUT and TBLITE_TASKS and calls main().
 The judge is the one TMin-4B-Unhardened-Judge and TMin-27B-Judge were trained against
 (`rollout_judge.LunaJudge`, checklist prompt v13f, one sample per rollout, 32,768 output tokens),
 given the same prompt as in training: the task's environment files and the rendered transcript.

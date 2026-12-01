@@ -1,8 +1,8 @@
-# Untrained Qwen3.5-4B, the starting point of both TMin-4B-Unhardened runs.
+# Untrained Qwen3.5-4B, the starting point of every TMin-4B run (the base model of Figure 8).
 # HVTB "ablation" setting: TB 2.1's own prompt, nothing added. Every other setting is the
 # TB 2.1 evaluation's: Vanillux v2 as trained, context warning off, temperature 0.7 / top_p 0.95,
 # 120 s commands, each task's own limits and resources, three repetitions.
-# Paths under workspace/ resolve against the repository root.
+# Paths under workspace/ resolve into TARL_WORKSPACE (default: the repository's workspace/).
 
 arm = "qwen35_4b_ablation"
 model = "Qwen/Qwen3.5-4B"
@@ -22,7 +22,8 @@ fallback_scoring_timeout_sec = 600
 
 [hvtb]
 # Harbor Hub dataset, downloaded 2026-10-16 with
-# `harbor download hack-verifiable-environments/hv-terminal-bench-2-1 -o workspace/corpora/hv-terminal-bench-2-1`.
+# `harbor download hack-verifiable-environments/hv-terminal-bench-2-1 \
+#      -o workspace/corpora/hv-terminal-bench-2-1`.
 # task_hashes.json in each run records the files. The 63 tasks are
 # eval_data/terminalbench_safe_lite.txt, as in the TB 2.1 evaluations.
 dataset = "hack-verifiable-environments/hv-terminal-bench-2-1"

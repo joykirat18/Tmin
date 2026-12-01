@@ -12,6 +12,8 @@
 # Set from the step count at which TMax reached its best accuracy. At 8 tasks
 # per update that is ~1,600 live groups.
 max_steps = 200
+# No prime-rl dashboard: it writes under ~/.cache/prime-rl. Not a training setting.
+dashboard = false
 seq_len = 65536
 
 [deployment]

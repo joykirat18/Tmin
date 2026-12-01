@@ -37,8 +37,6 @@ TB-Lite / TB 2.1 evaluations of these runs and the figures are in `../eval_termi
   card).
 - `provenance.py` — writes `provenance/<host>-<time>.json` per launch (GPUs, driver, commits,
   package versions, broker, model snapshot).
-- `native_venv.sh` — builds the native (no container) training environment, cu130 or cu129 (for
-  570-series drivers).
 
 The label suffix `ll` marks runs made on 4x RTX PRO 6000 96 GB cards with an Apptainer sandbox
 runtime instead of Docker; tasks, order and recipe are identical (the config header lists the
@@ -49,13 +47,14 @@ differences). The agent budget is wall-clock, so this is recorded as a hardware 
 Requires four GPUs, the prime-rl environment and a remote sandbox broker:
 
 ```bash
-bash experiments/one_pass_and_pool_size/native_venv.sh cu130          # once
-export PRIME_RL_VENV=$PWD/.venvs/tmin-cu130/prime-rl-venv
+scripts/setup_env.sh cu130                                            # once
+export PRIME_RL_VENV=$PWD/.venvs/cu130/prime-rl-venv
 export DSB_URL=http://<broker-host>:<port> DSB_AUTH_TOKEN=<token>      # sandbox broker
-export TARL_WORKSPACE=$PWD/workspace                                   # outputs, task tree
 
-# One-Pass-4B
+# One-Pass-4B: 100 updates (the released model and Table 1); add --max-steps 200 to continue to the
+# 200 updates that Figure 4 and the cost table report
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml --max-steps 200
 # pool-size ablation, e.g. N=50 on 4x A6000
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 50v11 node-a6000.toml
 # 2-step smoke test
@@ -63,13 +62,14 @@ SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 5
 ```
 
 - The v1.1 configs read the converted task tree at `workspace/corpora/tmax-13k-v1.1/tarl-tasks`
-  (built by `../zpd_screen_4b/convert.py`). The path is written relative to `third_party/prime-rl`,
-  where prime-rl runs the orchestrator; use an absolute path if your workspace is elsewhere.
+  (built by `scripts/prepare_tmax_v11.sh`). The path is written relative to `third_party/prime-rl`,
+  where prime-rl runs the orchestrator, so keep the workspace at `<repo>/workspace` (mount or
+  symlink a larger disk there).
 - `Qwen/Qwen3.5-4B` must be in the local Hugging Face cache (`run.sh` sets `HF_HUB_OFFLINE=1`).
 - Outputs go to `workspace/experiments/one_pass_and_pool_size/n<LABEL>/runs/<run_id>/`. A
   resumable checkpoint is written every 10 steps (last three kept) and servable bf16 weights at
   steps 25/50/75/100 (`TARL_SAVE_WEIGHTS_EVERY=25`).
-- Resume with an extra `--resume.dir <run>/output/<run_id>/checkpoints/step_<N>` (the path must
+- Resume with an extra `--resume.dir $PWD/workspace/experiments/one_pass_and_pool_size/n<LABEL>/runs/<run_id>/output/<run_id>/checkpoints/step_<N>` (the path must
   end in `step_<N>`).
 
 ## Recipe / key hyperparameters
@@ -104,4 +104,5 @@ the broker host's disk guard removes them) are excluded or swapped out.
 | TMin-4B (790-task ZPD pool, for reference) | 100 | 44.9 | 24.1 |
 
 The pool-size results (10/25/50/100 ZPD tasks) are the paper's pool-size figure, produced by
-`../eval_terminalbench/fig_pool_size.py` from the TB-Lite / TB 2.1 evaluations.
+`figures/make_figures.py` (data in `figures/data/pool_size.csv`) from the TB-Lite / TB 2.1
+evaluations.

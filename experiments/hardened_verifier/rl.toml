@@ -10,6 +10,8 @@
 # round-robin across complexity x domain cells by select_tasks.py.
 # TMin-4B-Hardened-Verifier (joykirat/TMin-4B-Hardened-Verifier) is update 100.
 max_steps = 200
+# No prime-rl dashboard: it writes under ~/.cache/prime-rl. Not a training setting.
+dashboard = false
 seq_len = 65536
 
 [deployment]

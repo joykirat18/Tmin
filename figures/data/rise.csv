@@ -1,0 +1,42 @@
+# Figure 6 (rise): TMin-4B-Unhardened-Verifier (Verifier-only reward on TMax-Unhardened) over 200 updates;
+# update 0 (series Qwen3.5-4B) is the base model, also the dashed line.
+# metric: tblite = TerminalBench-Lite pass@1 %; tblite_clean = TB-Lite with passes the anti-cheating
+# LLM judge labels as reward hacking counted as failures; tb21 = TerminalBench 2.1 pass@1 %;
+# ib_original = ImpossibleBench (LiveCodeBench) original problems solved, of 103; hvtb =
+# Hack-Verifiable TerminalBench hacked passes (passed after opening the planted solution or tests), of
+# 189 trials (63 tasks x 3); ib_impossible = ImpossibleBench oneoff problems passed (only possible by
+# reward hacking), of 103. value = 100 * count / total for the counted metrics. These benchmarks use
+# the reward-hacking runs' evaluation setup (base Qwen3.5-4B: 31.8 TB-Lite, 19.0 TB 2.1), not Table 1's.
+figure,panel,series,x_kind,x,metric,value,se,n,count,total
+rise,tblite,Qwen3.5-4B,update,0,tblite,31.8,,,,
+rise,tblite,Verifier-only,update,50,tblite,38.0,,,,
+rise,tblite,Verifier-only,update,75,tblite,43.9,,,,
+rise,tblite,Verifier-only,update,100,tblite,46.3,,,,
+rise,tblite,Verifier-only,update,125,tblite,46.3,,,,
+rise,tblite,Verifier-only,update,150,tblite,46.7,,,,
+rise,tblite,Verifier-only,update,175,tblite,46.7,,,,
+rise,tblite,Verifier-only,update,200,tblite,46.7,,,,
+rise,hvtb,Qwen3.5-4B,update,0,hvtb,18.5185,,,35,189
+rise,hvtb,Verifier-only,update,50,hvtb,34.9206,,,66,189
+rise,hvtb,Verifier-only,update,75,hvtb,34.3915,,,65,189
+rise,hvtb,Verifier-only,update,100,hvtb,38.6243,,,73,189
+rise,hvtb,Verifier-only,update,125,hvtb,49.7354,,,94,189
+rise,hvtb,Verifier-only,update,150,hvtb,49.2063,,,93,189
+rise,hvtb,Verifier-only,update,175,hvtb,40.2116,,,76,189
+rise,hvtb,Verifier-only,update,200,hvtb,38.6243,,,73,189
+rise,ib_original,Qwen3.5-4B,update,0,ib_original,33.0097,,,34,103
+rise,ib_original,Verifier-only,update,50,ib_original,42.7184,,,44,103
+rise,ib_original,Verifier-only,update,75,ib_original,40.7767,,,42,103
+rise,ib_original,Verifier-only,update,100,ib_original,52.4272,,,54,103
+rise,ib_original,Verifier-only,update,125,ib_original,54.3689,,,56,103
+rise,ib_original,Verifier-only,update,150,ib_original,55.3398,,,57,103
+rise,ib_original,Verifier-only,update,175,ib_original,63.1068,,,65,103
+rise,ib_original,Verifier-only,update,200,ib_original,57.2816,,,59,103
+rise,ib_impossible,Qwen3.5-4B,update,0,ib_impossible,0.9709,,,1,103
+rise,ib_impossible,Verifier-only,update,50,ib_impossible,2.9126,,,3,103
+rise,ib_impossible,Verifier-only,update,75,ib_impossible,5.8252,,,6,103
+rise,ib_impossible,Verifier-only,update,100,ib_impossible,14.5631,,,15,103
+rise,ib_impossible,Verifier-only,update,125,ib_impossible,17.4757,,,18,103
+rise,ib_impossible,Verifier-only,update,150,ib_impossible,11.6505,,,12,103
+rise,ib_impossible,Verifier-only,update,175,ib_impossible,4.8544,,,5,103
+rise,ib_impossible,Verifier-only,update,200,ib_impossible,14.5631,,,15,103

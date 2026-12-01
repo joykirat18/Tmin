@@ -37,7 +37,7 @@ SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b/run.sh --dry-r
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b/run.sh
 # resume from a checkpoint
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b/run.sh \
-    --resume.dir workspace/experiments/tmin_27b/runs/<run>/output/<run>/checkpoints/step_<N>
+    --resume.dir $PWD/workspace/experiments/tmin_27b/runs/<run>/output/<run>/checkpoints/step_<N>
 ```
 
 Outputs go to `$TARL_WORKSPACE/experiments/tmin_27b/runs/<run>/`. Servable bf16 weights are

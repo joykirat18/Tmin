@@ -5,7 +5,7 @@
 #   scripts/prepare_tmax_v11.sh
 #
 # Layout written under workspace/corpora/tmax-13k-v1.1/:
-#   ./                   TMaxxx/tmax-13k-v1.1          (image manifest, release metadata)
+#   ./                   TMaxxx/tmax-13k-v1.1          @ 777fb9a9 (image manifest, release metadata)
 #   harbor/              TMaxxx/tmax-13k-v1.1-harbor   @ 5305c260 (tasks.zip, extracted to tasks/)
 #   metadata/            TMaxxx/tmax-13k-v1.1-metadata @ bd6aa1e5 (taxonomy, validation status)
 #   tarl-tasks/          13,565 tasks, loadable by the Vanillux v2 taskset
@@ -20,7 +20,8 @@ corpus="${TARL_WORKSPACE:-${repo}/workspace}/corpora/tmax-13k-v1.1"
 mkdir -p "${corpus}"
 cd "${repo}"
 
-uv run hf download TMaxxx/tmax-13k-v1.1 --repo-type dataset --local-dir "${corpus}"
+uv run hf download TMaxxx/tmax-13k-v1.1 --repo-type dataset \
+    --revision 777fb9a935cc45caa25b0c69cda820d581a472bd --local-dir "${corpus}"
 uv run hf download TMaxxx/tmax-13k-v1.1-harbor --repo-type dataset \
     --revision 5305c26042bf4c312fe24cb1b6e3191a0057040a --local-dir "${corpus}/harbor"
 uv run hf download TMaxxx/tmax-13k-v1.1-metadata --repo-type dataset \

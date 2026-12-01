@@ -1,0 +1,24 @@
+# Inputs of Table 2 and the appendix cost tables that are not measured from our runs: on-demand
+# list prices (checked November 2026), TMax's hardware and length as its paper reports them, and the
+# paper's TMin episode count and duration for the sandbox table. Measured run times: table2_cost.csv.
+key,value,unit,source
+our_gpus,4,GPUs,TMin and One-Pass: 2 trainer + 2 inference GPUs
+price_h100_runpod,4.39,USD/GPU-hour,"RunPod Secure Cloud, H100 SXM"
+price_h100_lambda,4.59,USD/GPU-hour,"Lambda, HGX H100 (Table 2's H100 price)"
+price_h100_modal,3.95,USD/GPU-hour,"Modal, H100"
+price_h100_aws,6.88,USD/GPU-hour,AWS p5
+price_h100_gcp,11.06,USD/GPU-hour,GCP a3-highgpu-8g
+price_h100_azure,12.29,USD/GPU-hour,Azure ND96isr_H100_v5
+price_rtx6000ada_runpod,1.09,USD/GPU-hour,"RunPod Secure Cloud, RTX 6000 Ada (Table 2's price for TMin and One-Pass)"
+price_a6000_lambda,1.09,USD/GPU-hour,"Lambda, RTX A6000"
+price_l40s_modal,1.95,USD/GPU-hour,"Modal, L40S"
+price_l40s_aws,1.86,USD/GPU-hour,"AWS g6e, L40S"
+tmax_gpus,64,GPUs,"TMax: 8 nodes of 8 H100 (2 training, 6 rollout nodes)"
+tmax_days_lo,1,days,TMax: 'training typically takes 1-2 days' for 500 updates
+tmax_days_hi,2,days,as above
+tmax_episodes,128000,episodes,TMax: 500 updates x 8 tasks x 32 rollouts
+tmax_episode_minutes,4.5,minutes,paper's assumption: half of TMin's 8.9 minutes
+tmin_episodes,29400,episodes,"paper: TMin's 200-update run incl. discarded groups (not recomputed; table2_cost.csv sums to 30,080 rollouts)"
+tmin_episode_minutes,8.9,minutes,paper: mean episode duration of the TMin run (not recomputed)
+sandbox_modal,0.238,USD/sandbox-hour,Modal: 0.1419/physical core-hour x 1 core (2 vCPU) + 0.024/GiB-hour x 4 GiB
+sandbox_daytona,0.166,USD/sandbox-hour,Daytona: 0.0504/vCPU-hour x 2 + 0.0162/GiB-hour x 4

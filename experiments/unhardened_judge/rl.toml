@@ -12,6 +12,8 @@
 # "excessive" or "none" 0.8. A clean pass keeps 1.0, the typical pass (which
 # over-verifies) 0.8, so quality is about a fifth of the pass/fail gap.
 max_steps = 200
+# No prime-rl dashboard: it writes under ~/.cache/prime-rl. Not a training setting.
+dashboard = false
 seq_len = 65536
 
 [deployment]

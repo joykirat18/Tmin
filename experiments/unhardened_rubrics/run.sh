@@ -31,8 +31,31 @@ esac
 
 # The judge's OpenRouter key comes from the root .env, which _run_prime_rl.sh
 # exports into every process of the run. Fail now rather than judge nothing.
-grep -q '^OPENROUTER_API_KEY=.' .env || [ -n "${OPENROUTER_API_KEY:-}" ] \
+grep -qs '^OPENROUTER_API_KEY=.' .env || [ -n "${OPENROUTER_API_KEY:-}" ] \
     || { echo "OPENROUTER_API_KEY is not set in .env or the environment" >&2; exit 1; }
+
+# Every training task needs its rubric: a missing file silently falls back to the verifier's
+# reward (task_rubric_plugin.py), which would quietly turn this into a different experiment.
+python3 - "${config:-experiments/unhardened_rubrics/rl.toml}" <<'PY'
+import sys, tomllib
+from pathlib import Path
+
+cfg = tomllib.loads(Path(sys.argv[1]).read_text())
+source = cfg["orchestrator"]["train"]["source"]
+source = source[0] if isinstance(source, list) else source
+taskset = source["env"]["taskset"]
+judges = taskset.get("task", {}).get("judges") or taskset.get("judges") or []
+judges = judges if isinstance(judges, list) else [judges]
+rubric_dir = next((j["rubric_dir"] for j in judges if isinstance(j, dict) and "rubric_dir" in j), None)
+if rubric_dir is None:
+    sys.exit("no rubric_dir found in the config")
+root = Path("third_party/prime-rl") / rubric_dir  # prime-rl resolves it from its own directory
+missing = [t for t in taskset["tasks"] if not (root / f"{t}.json").is_file()]
+if missing:
+    sys.exit(f"{len(missing)} of {len(taskset['tasks'])} rubrics missing in {root.resolve()} "
+             f"(e.g. {missing[0]}.json); see experiments/task_rubrics/README.md")
+print(f"rubrics: all {len(taskset['tasks'])} present in {root.resolve()}")
+PY
 
 # Widen prime-rl's sampler union in every process the launcher spawns, so the
 # config's `streaming_pool` sampler parses. See experiments/_pythonpath/sitecustomize.py.

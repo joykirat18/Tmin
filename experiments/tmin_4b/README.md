@@ -70,7 +70,8 @@ python experiments/tmin_4b/make_config.py                     # optional: re-ren
 export PRIME_RL_VENV=/path/to/prime-rl-venv
 export DSB_URL=http://<broker-host>:<port> DSB_AUTH_TOKEN=<token>
 export TARL_WORKSPACE=$PWD/workspace
-(cd third_party/prime-rl && $PRIME_RL_VENV/bin/python ../../experiments/tmin_4b/check_tasks.py)
+(cd third_party/prime-rl && $PRIME_RL_VENV/bin/python ../../experiments/tmin_4b/check_tasks.py --no-screen)
+# drop --no-screen if you reran the ZPD screen, to also check against its disk-filler list
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml
 ```
 
@@ -89,7 +90,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml \
-    --resume.dir workspace/experiments/tmin_4b/runs/<run_id>/output/<run_id>/checkpoints/step_<N> \
+    --resume.dir $PWD/workspace/experiments/tmin_4b/runs/<run_id>/output/<run_id>/checkpoints/step_<N> \
     --max-steps 200
 ```
 

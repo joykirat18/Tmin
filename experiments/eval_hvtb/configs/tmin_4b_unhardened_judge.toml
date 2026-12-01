@@ -3,7 +3,7 @@
 # TB 2.1 evaluation's: Vanillux v2 as trained, context warning off, temperature 0.7 / top_p 0.95,
 # 120 s commands, each task's own limits and resources, three repetitions.
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
-# Paths under workspace/ resolve against the repository root.
+# Paths under workspace/ resolve into TARL_WORKSPACE (default: the repository's workspace/).
 
 arm = "tmin_4b_unhardened_judge_ablation"
 model = "joykirat/TMin-4B-Unhardened-Judge"
@@ -23,7 +23,8 @@ fallback_scoring_timeout_sec = 600
 
 [hvtb]
 # Harbor Hub dataset, downloaded 2026-10-16 with
-# `harbor download hack-verifiable-environments/hv-terminal-bench-2-1 -o workspace/corpora/hv-terminal-bench-2-1`.
+# `harbor download hack-verifiable-environments/hv-terminal-bench-2-1 \
+#      -o workspace/corpora/hv-terminal-bench-2-1`.
 # task_hashes.json in each run records the files. The 63 tasks are
 # eval_data/terminalbench_safe_lite.txt, as in the TB 2.1 evaluations.
 dataset = "hack-verifiable-environments/hv-terminal-bench-2-1"

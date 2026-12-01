@@ -39,8 +39,12 @@ environment (`PRIME_RL_VENV`, default `third_party/prime-rl/.venv`), the `tmax15
 the workspace (`TARL_WORKSPACE`, default `workspace/`), and a sandbox broker (`DSB_SOCKET`, or
 `DSB_URL` + `DSB_AUTH_TOKEN`).
 
+Only updates 0–50 of this stage feed the paper's model: stop there, and continue with
+[`../unhardened_verifier`](../unhardened_verifier/README.md), which resumes from step 50 with the
+final pool settings.
+
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh --max-steps 50
 SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh
 # continue after a stop:
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh \

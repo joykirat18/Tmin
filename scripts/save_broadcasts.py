@@ -30,10 +30,21 @@ BASE_MODEL = "Qwen/Qwen3.5-4B"
 
 
 def base_model_dir(model: str = BASE_MODEL) -> Path:
-    """The local Hugging Face snapshot of the base model."""
+    """The local Hugging Face snapshot of the base model.
+
+    *model* is a Hub id, optionally pinned as ``name@revision`` (a full commit hash), which is
+    how the 27B launchers record the snapshot they trained. A pinned revision that is not on
+    disk falls back to the locally cached default revision, with a warning.
+    """
     from huggingface_hub import snapshot_download
 
-    return Path(snapshot_download(model, local_files_only=True))
+    name, _, revision = model.partition("@")
+    if revision:
+        try:
+            return Path(snapshot_download(name, revision=revision, local_files_only=True))
+        except Exception as error:  # noqa: BLE001 - any lookup failure falls back to the default
+            print(f"{model} is not cached ({error}); using the cached {name}", flush=True)
+    return Path(snapshot_download(name, local_files_only=True))
 
 
 def due(broadcasts: Path, weights: Path, every: int) -> list[tuple[int, Path]]:
@@ -108,9 +119,20 @@ def main() -> None:
     parser.add_argument("--every", type=int, default=25)
     parser.add_argument("--poll-sec", type=float, default=60.0)
     parser.add_argument("--once", action="store_true", help="save what is due, then exit")
-    parser.add_argument("--model", default=BASE_MODEL, help="the base model the run trained")
+    parser.add_argument(
+        "--model", default=BASE_MODEL, help="the base model the run trained (name or name@revision)"
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="only resolve the base model's local snapshot, then exit",
+    )
     args = parser.parse_args()
-    watch(args.run, args.every, args.poll_sec, base_model_dir(args.model), args.once)
+    base = base_model_dir(args.model)
+    if args.check:
+        print(f"base model for saved weights: {base}", flush=True)
+        return
+    watch(args.run, args.every, args.poll_sec, base, args.once)
 
 
 if __name__ == "__main__":

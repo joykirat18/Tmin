@@ -25,8 +25,8 @@ suite under `TARL_WORKSPACE`, and a sandbox broker (`DSB_SOCKET`, or `DSB_URL` +
 `DSB_AUTH_TOKEN`).
 
 ```bash
-# 1. stage 1, until checkpoints/step_50 exists
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh
+# 1. stage 1: updates 0-50 (its rl.toml allows 200; stop at the handoff)
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier_stage1/run.sh --max-steps 50
 # 2. stage 2 (picks up the newest stage-1 run's step_50 by default)
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/unhardened_verifier/run.sh
 # continue stage 2 after a stop, or start from a specific stage-1 checkpoint:

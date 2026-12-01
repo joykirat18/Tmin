@@ -114,7 +114,18 @@ if [ "${#cards[@]}" -ne "${required}" ]; then
     exit 2
 fi
 
-runs="${repo}/workspace/experiments/${experiment}/runs"
+# Training configs name corpora and rubrics relative to prime-rl's directory
+# (../../workspace/...), so a run's workspace must be the repository's own workspace/.
+# For a larger disk, make workspace/ itself a mount point or a symlink to it.
+workspace="${repo}/workspace"
+if [ -n "${TARL_WORKSPACE:-}" ] && \
+    [ "$(realpath -m "${TARL_WORKSPACE}")" != "$(realpath -m "${workspace}")" ]; then
+    echo "TARL_WORKSPACE=${TARL_WORKSPACE} differs from ${workspace}: training configs read" \
+         "../../workspace from third_party/prime-rl. Point workspace/ at that disk instead" \
+         "(mount or symlink) and unset TARL_WORKSPACE." >&2
+    exit 2
+fi
+runs="${workspace}/experiments/${experiment}/runs"
 mkdir -p "${runs}"
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
 sha="$(git -C "${repo}" rev-parse --short HEAD)"
@@ -272,6 +283,14 @@ Path(path).write_text(json.dumps(record, indent=2) + "\n")
 PY
 
 echo "run=${run_id} experiment=${experiment} model=${model} steps=${steps} visible_devices=${visible_devices}"
+# Fail now, not hours in, if the weight saver cannot find the base model's config and tokenizer
+# (it runs in the background and would otherwise die silently, leaving no weights/step_N).
+if [ "${TARL_SAVE_WEIGHTS_EVERY:-0}" -gt 0 ]; then
+    uv run python "${repo}/scripts/save_broadcasts.py" "${run_dir}" --check --model "${model}" || {
+        echo "weight saver cannot resolve ${model}: download the base model first" >&2
+        exit 1
+    }
+fi
 # Every process of the run (env servers included) can find the run's directory,
 # e.g. the rollout judge, which archives its verdicts under it.
 export TARL_RUN_DIR="${run_dir}"

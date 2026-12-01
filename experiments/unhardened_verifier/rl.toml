@@ -13,6 +13,8 @@
 # Continues stage 1's numbering from 50, so 150 more updates.
 # TMin-4B-Unhardened-Verifier (joykirat/TMin-4B-Unhardened-Verifier) is update 100.
 max_steps = 200
+# No prime-rl dashboard: it writes under ~/.cache/prime-rl. Not a training setting.
+dashboard = false
 seq_len = 65536
 
 [deployment]

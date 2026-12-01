@@ -200,7 +200,7 @@ revision `step-200` of `joykirat/TMin-4B`.
 # Clone with submodules. The HTTPS rewrite lets prime-rl's nested submodules clone without SSH keys.
 git -c url."https://github.com/".insteadOf=git@github.com: clone --recursive https://github.com/joykirat18/Tmin.git
 cd Tmin
-scripts/setup_env.sh cu130                  # project + prime-rl environments (use cu129 for 570-series drivers)
+scripts/setup_env.sh cu130                  # needs uv >= 0.11.1; builds project + prime-rl environments (cu129 for 570-series drivers)
 export PRIME_RL_VENV=$PWD/.venvs/cu130/prime-rl-venv
 uv run pytest                               # unit tests: no GPU, Docker or network needed
 ```
@@ -260,7 +260,8 @@ worked, the expected numbers, and the cost. Point your agent at it, for example:
 | `runbooks/` | Longer guides: training, evaluation, the Vanillux v2 harness, screening, the training viewer. |
 | `tests/` | Unit and integration tests (`just check`, `just check-verifiers`). |
 | `third_party/` | Submodules: [`prime-rl`](https://github.com/codezakh/prime-rl) (training backend fork) and [`docker-sandbox-broker`](https://github.com/codezakh/docker-sandbox-broker). |
-| `assets/` | Figures from the paper. |
+| `figures/` | Data behind every paper figure and table, and `make_figures.py` to regenerate them. |
+| `assets/` | Figures from the paper, as shown in this README. |
 | `workspace/` | All generated output (corpora, runs, checkpoints, evaluations). Git-ignored. |
 
 </details>
@@ -293,7 +294,7 @@ directory under `workspace/experiments/<folder>/runs/`.
 <details>
 <summary><b>Requirements</b></summary>
 
-- Linux x86-64, Python 3.12 via [uv](https://docs.astral.sh/uv/), optionally [just](https://github.com/casey/just).
+- Linux x86-64, [uv](https://docs.astral.sh/uv/) **≥ 0.11.1** (it installs Python 3.12), optionally [just](https://github.com/casey/just).
 - NVIDIA driver ≥ 580 (or ≥ 570 with `scripts/setup_env.sh cu129`). Versions are locked: torch 2.13.0,
   vLLM 0.28.0, flash-attn 2.8.3, transformers 5.6.2.
 - **4B training:** four 48 GB GPUs (RTX 6000 Ada / A6000 / L40S). **27B training:** one node of 8× H100 80 GB.

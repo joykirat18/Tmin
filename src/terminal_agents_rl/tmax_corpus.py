@@ -38,6 +38,8 @@ from pydantic import BaseModel
 
 #: The published corpus. Its `tasks.zip` holds the raw generator format.
 DATASET = "allenai/TMax-15K"
+#: The revision every paper run used (the dataset's main since 2026-06-23).
+REVISION = "e3ded940596cc611c9815684ba51a7e8ee0cffc9"
 
 #: apt configuration written into every generated image, before anything installs.
 #:
@@ -140,7 +142,7 @@ def _extracted_corpus(root: Path) -> Path:
 
     from huggingface_hub import hf_hub_download
 
-    archive = hf_hub_download(DATASET, "tasks.zip", repo_type="dataset")
+    archive = hf_hub_download(DATASET, "tasks.zip", repo_type="dataset", revision=REVISION)
     raw.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive) as bundle:
         bundle.extractall(raw)

@@ -9,6 +9,8 @@
 # task_rubrics, version v10.
 # Every configuration in the paper trains for 100 updates.
 max_steps = 100
+# No prime-rl dashboard: it writes under ~/.cache/prime-rl. Not a training setting.
+dashboard = false
 seq_len = 65536
 
 [deployment]

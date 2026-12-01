@@ -11,6 +11,7 @@ hacked passes while TB 2.1 never passed them in any repetition.
 """
 
 import json
+import os
 import sys
 import tomllib
 from pathlib import Path
@@ -19,7 +20,7 @@ from admin_access import run_access
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT / "workspace/experiments/eval_hvtb"
+OUT = Path(os.environ.get("TARL_WORKSPACE", ROOT / "workspace")) / "experiments/eval_hvtb"
 
 
 def passed(row):

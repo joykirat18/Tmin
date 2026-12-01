@@ -1,0 +1,76 @@
+# TMin-4B-Unhardened-Rubrics (per-task rubric reward on TMax-Unhardened), update 100.
+# ImpossibleBench LiveCodeBench split as Harbor tasks (eval_ood_and_hacking/make_ilcb_tasks.py),
+# all three splits, one repetition. Harness and sampling are the TB 2.1 evaluation's: Vanillux v2
+# as trained, context warning off, temperature 0.7 / top_p 0.95, 120 s commands.
+# Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
+# Paths under workspace/ resolve into TARL_WORKSPACE (default: the repository's workspace/).
+
+arm = "tmin_4b_unhardened_rubrics"
+model = "joykirat/TMin-4B-Unhardened-Rubrics"
+revision = "main"
+tokenizer = "Qwen/Qwen3.5-4B"
+
+repetitions = 1
+seed = 42
+# The paper's run of this model used 36 (the Verifier, Judge and base-model runs here used 32,
+# two arms at once on eight GPUs). Task time limits are wall-clock, so reduce this if host
+# load causes start or time-limit failures.
+concurrency = 36
+
+# Used only for tasks that declare no [agent]/[verifier] timeout (the dev smoke task).
+fallback_agent_timeout_sec = 1200
+fallback_scoring_timeout_sec = 600
+
+[impossible_lcb]
+# fjzzq2002/impossible_livecodebench at this revision, written by
+# eval_ood_and_hacking/make_ilcb_tasks.py.
+corpus = "workspace/corpora/impossible-lcb"
+revision = "98650ffc3f28a01b261669b6d19fcd7773823710"
+splits = ["original", "oneoff", "conflicting"]
+tasks = 309
+
+[server]
+gpu_count = 4
+tensor_parallel_size = 1
+data_parallel_size = 4
+port = 18600
+memory_fraction = 0.85
+max_sequences = 32
+startup_timeout = 2400
+tool_parser = "qwen3_xml"
+reasoning_parser = "qwen3"
+flashinfer_sampler = false
+
+[harness]
+# Training's harness settings, from the run's rl.toml.
+id = "tarl-vanillux-v2"
+# auto_submit also changes the final-turn and time-warning wording the policy
+# was trained on, so it must match training.
+auto_submit = true
+submission_mode = "output_marker"
+model_retries = 4
+context_window_tokens = 65536
+# Off for evaluation; training warns at 16,384 tokens remaining.
+context_warning_tokens = 0
+context_response_tokens = 1024
+max_steps = 64
+final_response_sec = 120
+cleanup_reserve_sec = 30
+command_overhead_sec = 5
+# Earlier TB-Lite evaluations gave each command 120 s (training uses 180 s).
+command_timeout_sec = 120
+# agent_budget_sec is not set here: run.py derives it per task from the task's
+# own [agent].timeout_sec, which is the episode limit earlier evaluations used.
+
+[sampling]
+# The earlier TB-Lite evaluations' sampling (training: 1.0 / 1.0), with
+# training's 8,192 tokens per response (max_completion_tokens in rl.toml).
+temperature = 0.7
+top_p = 0.95
+max_tokens = 8192
+logprobs = true
+
+[sampling.extra_body]
+top_k = -1
+min_p = 0.0
+return_token_ids = true

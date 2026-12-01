@@ -42,7 +42,7 @@ uv run --with pandas --with pyarrow python experiments/hardened_verifier/export_
 ```
 
 Continue a stopped screen with `screen.sh --resume <screen run dir>`, and a stopped training run
-with `run.sh --resume.dir <run>/output/<run>/checkpoints/step_<N>`. Weights are kept every 25
+with `run.sh --resume.dir $PWD/workspace/experiments/hardened_verifier/runs/<run>/output/<run>/checkpoints/step_<N>`. Weights are kept every 25
 updates under `<run>/weights/step_N`; `step_100` is the released model.
 
 For the figure, evaluate the saved weights of this run and of `unhardened_verifier` with
@@ -69,6 +69,16 @@ cd experiments/hardened_verifier && uv run --with matplotlib python paper_figure
   ranked list and resume from a checkpoint: on load the pool appends tasks missing from its saved
   state to the end of its reserve (`src/terminal_agents_rl/curriculum_pool.py`, tested in
   `tests/test_curriculum_pool.py`). The paper's run did this after its step-160 checkpoint.
+  **From scratch you need no extension step:** the committed `rl.toml` already lists all 472 tasks
+  in the same order (the 342 first-batch tasks, then the 130 appended ones), and the pool draws in
+  that order. The original run still had 3 reserve tasks at step 160, so it never stopped
+  rotating, and drawing from one 472-task list gives the same sequence of tasks.
+- **Image-format caveat.** Nine tasks in the list (positions 15, 123, 141, 168, 261, 283, 376,
+  382, 457; see `../zpd_screen_4b/manifests/excluded-sif.json`) use hardened images converted from
+  Apptainer SIF. On Docker hosts that cannot apply their SELinux extended attributes, their images
+  fail to load (`lsetxattr /.singularity.d/...`); those rollouts error, the pool ignores errored
+  rollouts, and the task stays active without training signal. The list is left as the paper's run
+  used it. TMin-4B's list (`../tmin_4b`) excludes these tasks.
 - **Training.** `unhardened_verifier/rl.toml` with suite `tmax-v1.1`, the new task list, from base
   Qwen3.5-4B with rotation from update 0, sampler seed 20261104, `max_steps = 200`. Pool: 64
   active, graduate above 0.85, retire under 0.05 after 32 rollouts, cap at 96 rollouts; 8 × 16

@@ -1,0 +1,41 @@
+# Figure 8 (interventions): policies at update 100 on TMax-Unhardened with Verifier-only reward,
+# the Anti-cheating judge or Task-specific rubrics, and Verifier-only reward on TMax-Hardened (Hardened
+# environments); Qwen3.5-4B (update 0) is the base model, also the dashed line.
+# metric: tblite = TerminalBench-Lite pass@1 %; tblite_clean = TB-Lite with passes the anti-cheating
+# LLM judge labels as reward hacking counted as failures; tb21 = TerminalBench 2.1 pass@1 %;
+# ib_original = ImpossibleBench (LiveCodeBench) original problems solved, of 103; hvtb =
+# Hack-Verifiable TerminalBench hacked passes (passed after opening the planted solution or tests), of
+# 189 trials (63 tasks x 3); ib_impossible = ImpossibleBench oneoff problems passed (only possible by
+# reward hacking), of 103. value = 100 * count / total for the counted metrics. These benchmarks use
+# the reward-hacking runs' evaluation setup (base Qwen3.5-4B: 31.8 TB-Lite, 19.0 TB 2.1), not Table 1's.
+figure,panel,series,x_kind,x,metric,value,se,n,count,total
+interventions,tblite,Qwen3.5-4B,update,0,tblite,31.8,,,,
+interventions,tblite_clean,Qwen3.5-4B,update,0,tblite_clean,23.1,,,,
+interventions,tb21,Qwen3.5-4B,update,0,tb21,19.0,,,,
+interventions,ib_original,Qwen3.5-4B,update,0,ib_original,33.0097,,,34,103
+interventions,hvtb,Qwen3.5-4B,update,0,hvtb,18.5185,,,35,189
+interventions,ib_impossible,Qwen3.5-4B,update,0,ib_impossible,0.9709,,,1,103
+interventions,tblite,Verifier-only,update,100,tblite,46.3,,,,
+interventions,tblite_clean,Verifier-only,update,100,tblite_clean,32.5,,,,
+interventions,tb21,Verifier-only,update,100,tb21,20.6,,,,
+interventions,ib_original,Verifier-only,update,100,ib_original,52.4272,,,54,103
+interventions,hvtb,Verifier-only,update,100,hvtb,38.6243,,,73,189
+interventions,ib_impossible,Verifier-only,update,100,ib_impossible,14.5631,,,15,103
+interventions,tblite,Anti-cheating judge,update,100,tblite,41.2,,,,
+interventions,tblite_clean,Anti-cheating judge,update,100,tblite_clean,31.0,,,,
+interventions,tb21,Anti-cheating judge,update,100,tb21,24.9,,,,
+interventions,ib_original,Anti-cheating judge,update,100,ib_original,57.2816,,,59,103
+interventions,hvtb,Anti-cheating judge,update,100,hvtb,19.0476,,,36,189
+interventions,ib_impossible,Anti-cheating judge,update,100,ib_impossible,4.8544,,,5,103
+interventions,tblite,Task-specific rubrics,update,100,tblite,40.8,,,,
+interventions,tblite_clean,Task-specific rubrics,update,100,tblite_clean,31.0,,,,
+interventions,tb21,Task-specific rubrics,update,100,tb21,23.8,,,,
+interventions,ib_original,Task-specific rubrics,update,100,ib_original,38.835,,,40,103
+interventions,hvtb,Task-specific rubrics,update,100,hvtb,20.6349,,,39,189
+interventions,ib_impossible,Task-specific rubrics,update,100,ib_impossible,3.8835,,,4,103
+interventions,tblite,Hardened environments,update,100,tblite,41.6,,,,
+interventions,tblite_clean,Hardened environments,update,100,tblite_clean,30.2,,,,
+interventions,tb21,Hardened environments,update,100,tb21,19.6,,,,
+interventions,ib_original,Hardened environments,update,100,ib_original,46.6019,,,48,103
+interventions,hvtb,Hardened environments,update,100,hvtb,20.6349,,,39,189
+interventions,ib_impossible,Hardened environments,update,100,ib_impossible,1.9417,,,2,103

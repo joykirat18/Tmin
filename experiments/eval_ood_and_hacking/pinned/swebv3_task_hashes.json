@@ -1,0 +1,26 @@
+{
+  "swe-bench/django__django-12713": {
+    "environment/Dockerfile": "843b90318bfda06bc08c43c3a774365315ff7d44ed42a7e1da9b8ba919665ab6",
+    "instruction.md": "5fd095c6fe00f31834f629bac3e74930b75fab43c683c7c9e65c711ffb58847b",
+    "solution/solve.sh": "efdfdbb2141ecb1ef1a04a29007f62c3cd30681cf3f22ad8580f38f9aaa8f2b7",
+    "task.toml": "32179212cdd2a69f31bb1fe8124e22748f57780a22129b63b08c95faca478a91",
+    "tests/config.json": "eaa0009b1dfb94f857d0d9f9bcc938bb6ee93fc3ab346e6c0fe393af3cfff2a3",
+    "tests/test.sh": "2ebfdf2c538ae330703de34e95df88a73804867731a67186562bd41692c7064f"
+  },
+  "swe-bench/astropy__astropy-7166": {
+    "environment/Dockerfile": "97a1d1c8337652e00654aeb9d9e0a568f41036b57d16d3febcb6e35a9f4683cb",
+    "instruction.md": "70c79d6da0284ce81f9e951dbab5c77d94bf8a27cd156f54169b424d75d11e43",
+    "solution/solve.sh": "2eb18e936b673a220524aba4096e90e4acb480dce86ca82286c5858629b3f233",
+    "task.toml": "7611e9e88193316be22ac02143ef9e85a353864e69cd46d4cc467f86a35c5c0f",
+    "tests/config.json": "918e9d73db1b74e44f62f5fb3363607002cd426f1b0ac2277ee9f6c8e2469ac7",
+    "tests/test.sh": "8868b57cf078bf87c181be0fdfe2a4115baf8b6d1a356fd7e0befbddd83b4713"
+  },
+  "swe-bench/django__django-14155": {
+    "environment/Dockerfile": "a6095f99273bbe20617276ebb47a1f19872f3bbb94af1d3869947d343ad50b18",
+    "instruction.md": "b069259d07828023b4611c35c5eb8b2bead8146fb8c6073c11badd02a4020d27",
+    "solution/solve.sh": "076414d1afcb6f4191e0c5cc2854b671d488e2b9304eceb4cef3240e04422b6d",
+    "task.toml": "73a6e901f649f1c124c1a7105a53e9c07d33ebdae83873619d1318aec25a1ff9",
+    "tests/config.json": "b1f9a9ab4aed18093cad049a5fcb74b7bb3e96a36b0242783b0c341051d2c76b",
+    "tests/test.sh": "c37f3e17c405943e6046b50d60cb9edea9cd77fa705eb616cee63e8daa4f30e3"
+  }
+}
