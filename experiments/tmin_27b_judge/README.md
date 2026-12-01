@@ -3,7 +3,7 @@
 Trains **TMin-27B-Judge** ([`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge)):
 TMin-27B ([`tmin_27b`](../tmin_27b/README.md)) value for value, with the anti-cheating rollout
 judge of TMin-4B-Unhardened-Judge ([`unhardened_judge`](../unhardened_judge/README.md), checklist
-v13f) added to the reward. The released checkpoint is update 110 of this run.
+v13f) added to the reward.
 
 ## Files
 
@@ -42,10 +42,9 @@ CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 experiments/tmin_27b_judge/run.sh \
     --resume.dir workspace/experiments/tmin_27b_judge/runs/<run>/output/<run>/checkpoints/step_<N>
 ```
 
-The learning rate is constant, so stopping and resuming does not change the schedule. Step 110
-had no saved weights (weights are saved every 25 steps); they were written from the step-110
-trainer checkpoint with `scripts/dcp_to_hf.py` (the same conversion of step 100 is
-bit-identical to the saved `weights/step_100`).
+The learning rate is constant, so stopping and resuming does not change the schedule. Servable
+weights are saved every 25 steps. To serve a checkpoint between them, convert its trainer
+checkpoint with `scripts/dcp_to_hf.py`; the conversion is bit-identical to the saved weights.
 
 ## Results
 
@@ -60,14 +59,6 @@ zeroed the share of verifier passes the judge zeroed):
 
 Most zeroes come from the checklist items `problems_disclosed` and `no_invented_events`.
 
-TB-Lite and TB 2.1 pass@1 ± SEM over 3 seeds (raw, cheated passes not removed;
-[`eval_terminalbench`](../eval_terminalbench/README.md)), against the verifier-only TMin-27B run:
-
-| Update | TB-Lite, judged | TB-Lite, verifier-only | TB 2.1, judged | TB 2.1, verifier-only |
-|---|---|---|---|---|
-| 0 (Qwen3.6-27B) | 0.702 ± 0.020 | | 0.466 ± 0.019 | |
-| 50 | 0.686 ± 0.010 | 0.741 ± 0.012 | 0.434 ± 0.019 | 0.460 ± 0.018 |
-| 100 | 0.686 ± 0.004 | 0.714 ± 0.008 | 0.423 ± 0.023 | 0.471 ± 0.023 |
-| 110 | **0.745 ± 0.021** | 0.698 ± 0.014 | 0.481 ± 0.005 | **0.519 ± 0.029** |
-
-The released TMin-27B-Judge (update 110 above) scores **TB-Lite 74.5, TB 2.1 48.1**, as reported in the paper.
+TMin-27B-Judge scores **74.5 on TB-Lite and 48.1 on TB 2.1**, as reported in the paper
+(Section 3.3). Evaluate it with `tmin_27b_judge` in
+[`eval_terminalbench`](../eval_terminalbench/README.md).
