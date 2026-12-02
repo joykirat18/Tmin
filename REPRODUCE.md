@@ -16,7 +16,7 @@ evaluating a released checkpoint.
 | 4 | Evaluate released models (TB-Lite, TB 2.1) | 3–4 GPUs (48 GB) | ~4–8 h per model |
 | 5 | Prepare TMax v1.1 | disk, network | ~1 h + image pulls |
 | 6 | Screen a ZPD pool (optional: released in the dataset) | 4–8 GPUs | ~70 GPU-h |
-| 7 | Train TMin-4B and One-Pass-4B | 4× 48 GB GPUs | ~6.4 days per 200 updates |
+| 7 | Train TMin-4B and Single-Visit-4B | 4× 48 GB GPUs | ~6.4 days per 200 updates |
 | 8 | Reward-hacking runs and benchmarks | 4× 48 GB GPUs + OpenRouter key | ~3 days per 100 updates |
 | 9 | 27B runs | 8× 80 GB H100 | days |
 | 10 | Figures and tables | CPU | minutes |
@@ -165,7 +165,7 @@ repetitions; one repetition can differ by ±3–5 points):
 | Model | TB-Lite | TB 2.1 |
 |---|---|---|
 | `Qwen/Qwen3.5-4B` (`qwen35_4b`) | 31.4 ± 2.4 | 16.9 ± 1.4 |
-| `joykirat/One-Pass-4B` (`one_pass_4b`) | 38.4 ± 2.6 | 20.6 ± 1.8 |
+| `joykirat/Single-Visit-4B` (`one_pass_4b`) | 38.4 ± 2.6 | 20.6 ± 1.8 |
 | `joykirat/TMin-4B` (`tmin_4b`) | 44.9 ± 1.1 | 24.1 ± 0.9 |
 | `TMaxxx/tmax-4b-v1.1` (`tmax_4b_v11`) | 46.3 ± 1.2 | 26.2 ± 1.6 |
 | `Qwen/Qwen3.6-27B` (`qwen36_27b`) | 70.2 ± 2.0 | 46.6 ± 1.9 |
@@ -180,22 +180,41 @@ TB 2.1 is scored on the 63 of its 89 tasks that run in our sandboxes (the list i
 because task time limits are wall-clock. A host much slower than 4× RTX 6000 Ada (or A6000) can
 score a few points lower.
 
-## Stage 5: Prepare TMax v1.1 (TMax-Hardened)
+## Stage 5: Install the training tasks
 
 ```bash
-scripts/prepare_tmax_v11.sh
+uv run python scripts/prepare_tasks.py
 ```
 
-This downloads `TMaxxx/tmax-13k-v1.1` and its Harbor tasks and metadata at the paper's pinned
-revisions into `workspace/corpora/tmax-13k-v1.1/`. It then converts them into
-`workspace/corpora/tmax-13k-v1.1/tarl-tasks/` (`experiments/zpd_screen_4b/convert.py`).
+Every task a paper training run draws from ships in
+[`joykirat/TMin-ZPD-Pools`](https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools) as a
+standalone Harbor task: 6,861 TMax-Hardened tasks (TMax v1.1) and 611 TMax-Unhardened tasks
+(original TMax), about 60 MB. The script puts them where the training configs read them:
 
-**Check.** The script ends with `TMax v1.1 tasks ready: 13565`. Task images are pulled from Docker
-Hub by the broker on first use (a few hundred for a ZPD pool; avoid pre-pulling the whole corpus,
-which is ~4 TB).
+| Tree | Read by |
+|---|---|
+| `workspace/corpora/tmax-13k-v1.1/tarl-tasks/` | `tmin_4b`, `tmin_27b`, `tmin_27b_judge`, `one_pass_and_pool_size`, `eval_ood_and_hacking` (`pool64`) |
+| `workspace/corpora/tmax-v1.1/loadable/tasks/` | `hardened_verifier` (suite `tmax-v1.1`) |
+| `workspace/corpora/tmax15k/harbor-all/tasks/` | `unhardened_*`, `task_rubrics` (suite `tmax15k`) |
 
-For the TMax-Unhardened runs (Stage 8), the original corpus is the `tmax15k` suite:
-`uv run terminal-agent prepare tmax15k` (converted from `allenai/TMax-15K` on first use).
+Each task's `environment/Dockerfile` builds its sandbox from `ubuntu:jammy-20260410` and the task's
+own setup script; the broker builds it on first use (about 25 s). For TMax-Hardened this replays
+the recipe of the prebuilt TMax image the paper's runs pulled, and gives the same packages and
+files, with package versions from today's mirrors (the dataset card describes how this was
+checked). To use the prebuilt images themselves while they remain on Docker Hub:
+
+```bash
+uv run python scripts/prepare_tasks.py --images paper
+```
+
+TMax-Unhardened tasks always build from source, as they did in the paper's runs.
+
+**Check.** The script reports 6,861 + 6,861 + 611 tasks and `environments: built from source`.
+
+Re-screening for a new model (Stage 6) needs the whole TMax v1.1 corpus instead:
+`scripts/prepare_tmax_v11.sh` downloads it at the paper's pinned revisions and converts it into
+the same `tarl-tasks/` tree, with each task `FROM` its prebuilt TMax image (13,565 tasks; the
+broker pulls an image on first use, about 4 TB for the whole corpus).
 
 ## Stage 6: ZPD screening (optional)
 
@@ -214,7 +233,7 @@ about 0.15 GPU-hours per task kept.
 tasks. Expect a similar size per candidate (the 4B full-corpus screen confirmed ~500 tasks) and a
 median pass rate near 0.45.
 
-## Stage 7: Train TMin-4B and One-Pass-4B
+## Stage 7: Train TMin-4B and Single-Visit-4B
 
 Both need Stages 1–3 and 5, four 48 GB GPUs and `PRIME_RL_VENV`, `DSB_URL` and `DSB_AUTH_TOKEN` set.
 The layout is 2 GPUs for vLLM rollouts and 2 for the trainer (context parallel 2). Each
@@ -246,18 +265,18 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml --max-steps 200
 - **Evaluate** `weights/step_100` and `weights/step_200` as in Stage 4, pointing a config's
   `model` at the directory. Expected: 44.9 / 24.1 at update 100 and 48.6 / 27.0 at update 200 (TB-Lite / TB 2.1).
 
-**One-Pass-4B** (the baseline) and the **pool-size ablation** (10, 25, 50, 100 ZPD tasks for 100
+**Single-Visit-4B** (the baseline) and the **pool-size ablation** (10, 25, 50, 100 ZPD tasks for 100
 updates each) are in [`experiments/one_pass_and_pool_size`](experiments/one_pass_and_pool_size/README.md):
 
 ```bash
-# One-Pass-4B: 100 updates for Table 1; --max-steps 200 for Figure 4 and the cost table
+# Single-Visit-4B: 100 updates for Table 1; --max-steps 200 for Figure 4 and the cost table
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-a6000.toml --max-steps 200
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 25v11 node-a6000.toml             # N = 25
 ```
 
 The node overlay (`node-a6000.toml`, `node-a100-80g.toml`, `node-rtxpro6000-96g.toml`) only sets the
 vLLM memory fraction for that GPU, so every node gets the same KV-cache budget. Expected at update
-100: One-Pass 38.4 / 20.6, 10 tasks 38.8 TB-Lite. One-Pass and the N = 10 and 25 runs (configs ending
+100: Single-Visit 38.4 / 20.6, 10 tasks 38.8 TB-Lite. Single-Visit and the N = 10 and 25 runs (configs ending
 in `ll`) ran on 4× RTX PRO 6000 with an Apptainer sandbox runtime that is not part of this release;
 tasks, order and recipe are identical, and the Docker broker runs the same configs.
 
@@ -358,5 +377,5 @@ and 9 come from the reward-hacking runs' evaluation tables rather than raw outpu
 | `frac_reward_zero_std` near 1.0 | All groups unanimous: wrong pool for the model (too easy or too hard) or episodes cut off. Read it with the mean reward. |
 | vLLM cannot find the model with `HF_HUB_OFFLINE=1` | Download the base model first (Stage 3). |
 | Sandboxes left behind after a crash | `uv run terminal-agent sandboxes` lists them; `--release` reclaims them (only when nothing else runs). |
-| A task's sandbox fills tens of GB of disk | Known for a few TMax tasks. The paper's hosts removed any sandbox that wrote more than 40 GB (a host-side guard, not part of the broker). The TMin-4B and One-Pass lists already exclude the known cases; for other lists, watch Docker disk use on the broker host or limit container storage there. |
+| A task's sandbox fills tens of GB of disk | Known for a few TMax tasks. The paper's hosts removed any sandbox that wrote more than 40 GB (a host-side guard, not part of the broker). The TMin-4B and Single-Visit lists already exclude the known cases; for other lists, watch Docker disk use on the broker host or limit container storage there. |
 | FlashInfer sampler JIT errors during evaluation | Set `server.flashinfer_sampler = false` in the eval config, or set `CUDA_HOME` to a CUDA 13.0 toolkit with `nvcc`. |

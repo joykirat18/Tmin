@@ -24,8 +24,8 @@ from TMax-Hardened (TMax v1.1), with verifier reward. The paper reports update 1
 Requirements: one node with 8x H100 80 GB and enough host RAM for CPU-offloaded fp32 weights,
 gradients and AdamW state; `PRIME_RL_VENV` (the prime-rl environment); a sandbox broker reachable
 through `DSB_URL` + `DSB_AUTH_TOKEN`; `TARL_WORKSPACE` on persistent storage (default
-`<repo>/workspace`) holding the converted TMax v1.1 tree at `corpora/tmax-13k-v1.1/tarl-tasks`
-(built by `../zpd_screen_4b/convert.py`); `Qwen/Qwen3.6-27B` at revision `8f33b989` in the HF
+`<repo>/workspace`) holding the TMax v1.1 tree at `corpora/tmax-13k-v1.1/tarl-tasks`
+(installed by `scripts/prepare_tasks.py`); `Qwen/Qwen3.6-27B` at revision `8f33b989` in the HF
 cache (`run.sh` sets `HF_HUB_OFFLINE=1`).
 
 ```bash

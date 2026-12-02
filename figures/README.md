@@ -27,16 +27,16 @@ define its metrics.
 
 | File | Paper | Content |
 | --- | --- | --- |
-| `broad_sweep.csv` | Fig. 1 | One-Pass per update (1-200): new environments drawn, mean training reward, rollout groups mixed / all-pass / all-fail |
+| `broad_sweep.csv` | Fig. 1 | Single-Visit per update (1-200): new environments drawn, mean training reward, rollout groups mixed / all-pass / all-fail |
 | `recipe.csv` | Fig. 2 (b, c) | TMin-4B pool state per update (0-200): mastered, capped, exhausted (discarded = capped + exhausted), reserve, active; mean estimated pass rate of the active set |
-| `dead_groups.csv` | Fig. 3 | First 100 updates: TMin tasks drawn per update (8 live groups each); One-Pass groups by outcome |
-| `passes.csv` | Fig. 4 | TB-Lite and TB 2.1 pass@1 (mean, s.e., n) of TMin and One-Pass checkpoints, TMax-4B at updates 100 / 200 / 500, and Qwen3.5-4B |
-| `pool_size.csv` | Fig. 5 | TB-Lite and TB 2.1 at update 100 against distinct tasks trained on: ZPD pools of N = 10, 25, 50, 100, TMin (206), One-Pass (1,185), Qwen3.5-4B |
+| `dead_groups.csv` | Fig. 3 | First 100 updates: TMin tasks drawn per update (8 live groups each); Single-Visit groups by outcome |
+| `passes.csv` | Fig. 4 | TB-Lite and TB 2.1 pass@1 (mean, s.e., n) of TMin and Single-Visit checkpoints, TMax-4B at updates 100 / 200 / 500, and Qwen3.5-4B |
+| `pool_size.csv` | Fig. 5 | TB-Lite and TB 2.1 at update 100 against distinct tasks trained on: ZPD pools of N = 10, 25, 50, 100, TMin (206), Single-Visit (1,185), Qwen3.5-4B |
 | `rise.csv` | Fig. 6 | Verifier-only reward on TMax-Unhardened over 200 updates: TB-Lite, ImpossibleBench originals / impossible, Hack-Verifiable TB |
 | `interventions.csv` | Fig. 8 | Update 100 of Verifier-only, Anti-cheating judge, Task-specific rubrics, Hardened environments, and the base model: six benchmarks |
 | `hardened.csv` | Fig. 9 | As `rise.csv`, plus Verifier-only reward on TMax-Hardened |
 | `table1_main.csv` | Table 1 | Seven models on TB-Lite, TB 2.1, AIME 24/25, SWE-bench Verified, and the average |
-| `table2_cost.csv` | Table 2, appendix | Per-update wall-clock, rollouts, tasks and tokens of the TMin and One-Pass runs (1-200) |
+| `table2_cost.csv` | Table 2, appendix | Per-update wall-clock, rollouts, tasks and tokens of the TMin and Single-Visit runs (1-200) |
 | `cost_inputs.csv` | Table 2, appendix | GPU and sandbox list prices, TMax's hardware and length, the paper's TMin episode count and duration |
 | `eval_repetitions.csv` | Figs. 4-5, Table 1 | Every evaluation repetition's pass@1 behind the means |
 

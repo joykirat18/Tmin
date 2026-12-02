@@ -152,7 +152,7 @@ def panel_title(ax, text: str) -> None:
 # ------------------------------------------------------------------ Figure 1: broad_sweep
 
 GB_PER_IMAGE = 0.276  # mean TMax image size (paper, Section 2)
-PROJECT_TO = 500  # length of a TMax run; One-Pass stopped at 200, so this bar is projected
+PROJECT_TO = 500  # length of a TMax run; Single-Visit stopped at 200, so this bar is projected
 
 
 def rolling(values: list[float], window: int = 10) -> list[float]:
@@ -167,12 +167,12 @@ def rolling(values: list[float], window: int = 10) -> list[float]:
 
 def broad_sweep(out: Path) -> None:
     d = Fig("broad_sweep.csv")
-    new = {int(x): v for x, v, _ in d.get("a", "One-Pass", "new_envs")}
+    new = {int(x): v for x, v, _ in d.get("a", "Single-Visit", "new_envs")}
     visited = {u: sum(new[v] for v in range(1, u + 1)) for u in (100, 200)}
     visited[PROJECT_TO] = round(visited[200] / 200 * PROJECT_TO, -2)
-    reward = d.get("b", "One-Pass", "mean_reward")
+    reward = d.get("b", "Single-Visit", "mean_reward")
     groups = {
-        k: [v for x, v, _ in d.get("c", "One-Pass", f"groups_{k}") if x <= 100]
+        k: [v for x, v, _ in d.get("c", "Single-Visit", f"groups_{k}") if x <= 100]
         for k in ("mixed", "all_pass", "all_fail")
     }
     dead = [(p + f) / (m + p + f) for m, p, f in zip(*groups.values(), strict=True)]
@@ -396,24 +396,24 @@ def dead_groups(out: Path) -> None:
     drawn = d.get("a,b", "TMin", "tasks_drawn")
     tmin = [max(0.0, 1 - LIVE_GROUPS / v) for _, v, _ in drawn]
     groups = {
-        k: [v for _, v, _ in d.get("a,b", "One-Pass", f"groups_{k}")]
+        k: [v for _, v, _ in d.get("a,b", "Single-Visit", f"groups_{k}")]
         for k in ("mixed", "all_pass", "all_fail")
     }
     onepass = [(p + f) / (m + p + f) for m, p, f in zip(*groups.values(), strict=True)]
     total = sum(sum(v) for v in groups.values())
     wasted = {
-        "One-Pass": 100 * (sum(groups["all_pass"]) + sum(groups["all_fail"])) / total,
+        "Single-Visit": 100 * (sum(groups["all_pass"]) + sum(groups["all_fail"])) / total,
         "TMin": 100
         * (sum(v for _, v, _ in drawn) - LIVE_GROUPS * len(drawn))
         / sum(v for _, v, _ in drawn),
     }
-    colors = {"One-Pass": PALETTE["onepass"], "TMin": PALETTE["tmin"]}
+    colors = {"Single-Visit": PALETTE["onepass"], "TMin": PALETTE["tmin"]}
 
     with plt.rc_context(STYLE):
         fig, (a, b) = plt.subplots(
             1, 2, figsize=(6.75, 2.2), gridspec_kw={"width_ratios": [2.2, 1]}
         )
-        for name, ys in (("One-Pass", onepass), ("TMin", tmin)):
+        for name, ys in (("Single-Visit", onepass), ("TMin", tmin)):
             xs = list(range(1, len(ys) + 1))
             a.scatter(xs, ys, s=6, color=colors[name], alpha=0.25, lw=0)
             line = smooth(ys)
@@ -434,7 +434,7 @@ def dead_groups(out: Path) -> None:
         a.set_xlabel("RL training updates")
         a.set_ylabel("Dead-group rate")
 
-        for x, name in enumerate(("One-Pass", "TMin")):
+        for x, name in enumerate(("Single-Visit", "TMin")):
             dead = wasted[name]
             b.bar(x, 100 - dead, 0.62, color=colors[name], edgecolor="black", lw=0.8)
             b.bar(
@@ -460,7 +460,7 @@ def dead_groups(out: Path) -> None:
             b.text(
                 x, 102, f"{dead:.0f}% dead", ha="center", va="bottom", fontsize=8, fontweight="bold"
             )
-        b.set_xticks([0, 1], ["One-Pass", "TMin"])
+        b.set_xticks([0, 1], ["Single-Visit", "TMin"])
         b.set_xlim(-0.55, 1.55)
         b.set_ylim(0, 114)
         b.spines["left"].set_bounds(0, 100)
@@ -525,7 +525,7 @@ def passes(out: Path) -> None:
     d = Fig("passes.csv")
     specs = {  # series -> colour, marker, label side (offset points)
         "TMin": (PALETTE["tmin"], "o", 4),
-        "One-Pass": (PALETTE["onepass"], "s", -4),
+        "Single-Visit": (PALETTE["onepass"], "s", -4),
     }
     ylims = {"tblite": ((29.5, 53.2), range(30, 51, 5)), "tb21": ((14, 29.5), range(14, 29, 2))}
     tmax_side = {100: ("left", 6), 200: ("right", -6), 500: ("right", -6)}
@@ -615,7 +615,7 @@ def passes(out: Path) -> None:
                 marker="s",
                 ms=5,
                 mec="white",
-                label="One-Pass",
+                label="Single-Visit",
             ),
             Line2D(
                 [], [], color=PALETTE["tmax"], lw=0, marker="D", ms=5, mec="white", label="TMax-4B"
@@ -655,7 +655,7 @@ def pool_size(out: Path) -> None:
         for ax, bench in zip(axes, BENCHES, strict=True):
             line = [d.one(bench, f"ZPD pool, N={n}", "pass_at_1") for n in (10, 25, 50, 100)]
             line.append(d.one(bench, "TMin", "pass_at_1"))
-            onepass = d.one(bench, "One-Pass", "pass_at_1")
+            onepass = d.one(bench, "Single-Visit", "pass_at_1")
             base = d.one(bench, "Qwen3.5-4B", "pass_at_1")[1]
             ax.axhline(base, color=PALETTE["base"], lw=1.6, ls=(0, (1.5, 1.5)), zorder=1)
             xs, ys, es = zip(*line, strict=True)
@@ -716,7 +716,7 @@ def pool_size(out: Path) -> None:
                 marker="s",
                 ms=5,
                 mec="white",
-                label="One-Pass",
+                label="Single-Visit",
             ),
             Line2D(
                 [],
@@ -972,7 +972,7 @@ def r10(x: float, digits: int = -1) -> str:
 def table2() -> str:
     k = cost_inputs()
     rows = []
-    for series, label in (("TMin", "TMin (ours)"), ("One-Pass", "One-Pass")):
+    for series, label in (("TMin", "TMin (ours)"), ("Single-Visit", "Single-Visit")):
         hours, rollouts = run_totals(series)
         gpu_h = k["our_gpus"] * hours
         rows.append(

@@ -93,7 +93,7 @@ attention layer.
 | metric | meaning |
 | --- | --- |
 | `reward` | mean verifier (or shaped) reward of the update's rollouts |
-| `frac_reward_zero_std` | share of groups whose rollouts all scored the same ("dead" groups; ~10% for TMin, ~32% for One-Pass). Read it together with `reward`: 0 means too hard or cut off, the maximum means saturated |
+| `frac_reward_zero_std` | share of groups whose rollouts all scored the same ("dead" groups; ~10% for TMin, ~32% for Single-Visit). Read it together with `reward`: 0 means too hard or cut off, the maximum means saturated |
 | `dppo/masked_fraction` | near zero: the trust region is inactive; near one: the policy has run away from the sampler |
 | `completions/clipped_ratio` | share of episodes that ran out of budget instead of finishing |
 | `judge/*` (judge runs) | share of judged rollouts kept, scaled, zeroed or failed, and API cost |

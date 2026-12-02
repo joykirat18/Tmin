@@ -1,4 +1,4 @@
-"""Task subsets and training configs for the pool-size ablation and the One-Pass baseline.
+"""Task subsets and training configs for the pool-size ablation and the Single-Visit baseline.
 
 The first (earlier, TMax v1.0) version of the ablation draws nested subsets of the 611-task
 v1.0 ZPD pool built for TMin-4B-Unhardened-Verifier.
@@ -391,7 +391,7 @@ def write_v11_random(out: Path = HERE, n: int = 100) -> list[str]:
     return tasks
 
 
-# One-Pass-4B: one pass over TMax v1.1 with no adaptive sampling, 100 updates. The paper's baseline
+# Single-Visit-4B: one pass over TMax v1.1 with no adaptive sampling, 100 updates. The paper's baseline
 # for training on a large corpus (as in TMax): every validated, loadable task
 # (minus disk-fillers) in one seeded shuffle, walked in order by prime-rl's standard sampler. No
 # pass-rate screen, no pool, no retirement. Unanimous groups are still dropped at admission
@@ -447,7 +447,7 @@ def write_v11_onepass(out: Path = HERE) -> list[str]:
     return tasks
 
 
-# The run reported as One-Pass-4B used the "ll" variant (label "6837v11onepassll"): same config,
+# The run reported as Single-Visit-4B used the "ll" variant (label "6837v11onepassll"): same config,
 # only the hardware and sandbox runtime differ.
 LL_ONEPASS_HEADER = LL_HEADER.replace(
     "N={n}v11, label {n}v11ll: the same pool, order and recipe as configs/rl-n{n}v11.toml.",

@@ -81,8 +81,8 @@ uv run python experiments/eval_ood_and_hacking/verify_tasks.py
 The Harbor downloads resolve the registry's current version of each dataset, which may have changed
 since the paper; `verify_tasks.py` says whether yours matches, file by file. The ImpossibleBench
 tasks are generated from a pinned dataset revision and reproduce the paper's files exactly.
-`pool64` reads `$TARL_WORKSPACE/corpora/tmax-13k-v1.1/tarl-tasks` (`zpd_screen_4b/convert.py`) and
-is not pinned here.
+`pool64` reads `$TARL_WORKSPACE/corpora/tmax-13k-v1.1/tarl-tasks` (installed by
+`scripts/prepare_tasks.py`) and is not pinned here.
 
 ## Run
 
@@ -144,7 +144,7 @@ absolute numbers are not comparable with TMax's Table 4.
 | Model | AIME 24/25 | SWE-bench Verified |
 |---|---|---|
 | Qwen3.5-4B | 51.7 ± 2.0 | 27.0 ± 1.0 |
-| One-Pass | 65.0 ± 2.2 | 30.3 ± 0.7 |
+| Single-Visit | 65.0 ± 2.2 | 30.3 ± 0.7 |
 | TMin-4B | 82.1 ± 0.8 | 39.3 ± 0.3 |
 | TMax-4B (released) | 82.1 ± 1.4 | 39.0 ± 1.5 |
 | Qwen3.6-27B | 92.5 ± 0.5 | 56.7 ± 1.2 |

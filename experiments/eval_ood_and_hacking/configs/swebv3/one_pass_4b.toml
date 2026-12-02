@@ -1,9 +1,9 @@
-# swebv3 / one_pass_4b: One-Pass-4B: one pass over the 6,837 loadable TMax v1.1 tasks, update 100.
+# swebv3 / one_pass_4b: Single-Visit-4B: one pass over the 6,837 loadable TMax v1.1 tasks, update 100.
 # Released checkpoint on the Hugging Face Hub; `revision` is passed to vLLM --revision.
 # Paths under workspace/ resolve into TARL_WORKSPACE.
 
 arm = "one_pass_4b"
-model = "joykirat/One-Pass-4B"
+model = "joykirat/Single-Visit-4B"
 revision = "main"
 tokenizer = "Qwen/Qwen3.5-4B"
 

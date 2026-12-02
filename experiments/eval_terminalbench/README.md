@@ -30,7 +30,7 @@ the evaluation points of Figures 4 and 5. The figures and tables themselves are 
 | `qwen35_4b` | `Qwen/Qwen3.5-4B` | pinned commit |
 | `tmin_4b` | `joykirat/TMin-4B` | `main` |
 | `tmin_4b_step200` | `joykirat/TMin-4B` after 200 updates | `step-200` |
-| `one_pass_4b` | `joykirat/One-Pass-4B` | `main` |
+| `one_pass_4b` | `joykirat/Single-Visit-4B` | `main` |
 | `tmin_4b_unhardened_verifier`, `tmin_4b_unhardened_judge`, `tmin_4b_unhardened_rubrics`, `tmin_4b_hardened_verifier` | `joykirat/TMin-4B-Unhardened-Verifier`, `-Unhardened-Judge`, `-Unhardened-Rubrics`, `-Hardened-Verifier` (Figure 8) | `main` |
 | `tmax_4b_v10` | `allenai/tmax-4b` (TMax v1.0) | pinned commit |
 | `tmax_4b_v11`, `tmax_4b_v11_step{100,200}` | `TMaxxx/tmax-4b-v1.1` (released, its update 500; and its updates 100 and 200) | pinned commits |
@@ -121,7 +121,7 @@ pass@1 (%), mean ± s.e. over three evaluation repetitions (reward > 0 passes).
 | Model | TB-Lite | TB 2.1 |
 |---|---|---|
 | Qwen3.5-4B | 31.4 ± 2.4 | 16.9 ± 1.4 |
-| One-Pass | 38.4 ± 2.6 | 20.6 ± 1.8 |
+| Single-Visit | 38.4 ± 2.6 | 20.6 ± 1.8 |
 | TMin-4B | 44.9 ± 1.1 | 24.1 ± 0.9 |
 | TMax-4B (released) | 46.3 ± 1.2 | 26.2 ± 1.6 |
 | Qwen3.6-27B | 70.2 ± 2.0 | 46.6 ± 1.9 |

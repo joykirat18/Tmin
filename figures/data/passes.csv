@@ -1,6 +1,6 @@
 # Figure 4 (passes): TerminalBench-Lite (panel tblite) and TerminalBench 2.1 (panel tb21) pass@1 (%)
 # against RL updates, mean (value) and standard error (se) over n evaluation repetitions.
-# TMin and One-Pass at their saved checkpoints (One-Pass was not evaluated at update 75); TMax-4B at
+# TMin and Single-Visit at their saved checkpoints (Single-Visit was not evaluated at update 75); TMax-4B at
 # its own updates 100 and 200 and released (500); Qwen3.5-4B (x = 0) is the untrained base model,
 # the start of both curves and the dotted line.
 figure,panel,series,x_kind,x,metric,value,se,n
@@ -12,13 +12,13 @@ passes,tblite,TMin,update,125,pass_at_1,48.2353,1.7971,3
 passes,tblite,TMin,update,150,pass_at_1,45.098,0.3922,3
 passes,tblite,TMin,update,175,pass_at_1,47.8431,1.7094,3
 passes,tblite,TMin,update,200,pass_at_1,48.6275,2.0751,3
-passes,tblite,One-Pass,update,25,pass_at_1,34.902,0.3922,3
-passes,tblite,One-Pass,update,50,pass_at_1,37.2549,1.5686,3
-passes,tblite,One-Pass,update,100,pass_at_1,38.4314,2.5715,3
-passes,tblite,One-Pass,update,125,pass_at_1,36.4706,0.6792,3
-passes,tblite,One-Pass,update,150,pass_at_1,35.2941,1.7971,3
-passes,tblite,One-Pass,update,175,pass_at_1,37.6471,1.7971,3
-passes,tblite,One-Pass,update,200,pass_at_1,39.6078,1.4139,3
+passes,tblite,Single-Visit,update,25,pass_at_1,34.902,0.3922,3
+passes,tblite,Single-Visit,update,50,pass_at_1,37.2549,1.5686,3
+passes,tblite,Single-Visit,update,100,pass_at_1,38.4314,2.5715,3
+passes,tblite,Single-Visit,update,125,pass_at_1,36.4706,0.6792,3
+passes,tblite,Single-Visit,update,150,pass_at_1,35.2941,1.7971,3
+passes,tblite,Single-Visit,update,175,pass_at_1,37.6471,1.7971,3
+passes,tblite,Single-Visit,update,200,pass_at_1,39.6078,1.4139,3
 passes,tblite,TMax-4B,update,100,pass_at_1,44.3137,2.0751,3
 passes,tblite,TMax-4B,update,200,pass_at_1,43.9216,0.7843,3
 passes,tblite,TMax-4B,update,500,pass_at_1,46.2745,1.2401,6
@@ -31,13 +31,13 @@ passes,tb21,TMin,update,125,pass_at_1,23.8095,0.9164,3
 passes,tb21,TMin,update,150,pass_at_1,21.164,1.0582,3
 passes,tb21,TMin,update,175,pass_at_1,22.7513,1.3999,3
 passes,tb21,TMin,update,200,pass_at_1,26.9841,0.9164,3
-passes,tb21,One-Pass,update,25,pass_at_1,20.1058,1.0582,3
-passes,tb21,One-Pass,update,50,pass_at_1,18.5185,3.2184,3
-passes,tb21,One-Pass,update,100,pass_at_1,20.6349,1.8329,3
-passes,tb21,One-Pass,update,125,pass_at_1,19.0476,0.9164,3
-passes,tb21,One-Pass,update,150,pass_at_1,17.9894,1.3999,3
-passes,tb21,One-Pass,update,175,pass_at_1,17.9894,0.5291,3
-passes,tb21,One-Pass,update,200,pass_at_1,19.0476,1.8329,3
+passes,tb21,Single-Visit,update,25,pass_at_1,20.1058,1.0582,3
+passes,tb21,Single-Visit,update,50,pass_at_1,18.5185,3.2184,3
+passes,tb21,Single-Visit,update,100,pass_at_1,20.6349,1.8329,3
+passes,tb21,Single-Visit,update,125,pass_at_1,19.0476,0.9164,3
+passes,tb21,Single-Visit,update,150,pass_at_1,17.9894,1.3999,3
+passes,tb21,Single-Visit,update,175,pass_at_1,17.9894,0.5291,3
+passes,tb21,Single-Visit,update,200,pass_at_1,19.0476,1.8329,3
 passes,tb21,TMax-4B,update,100,pass_at_1,19.5767,2.1164,3
 passes,tb21,TMax-4B,update,200,pass_at_1,21.164,2.7997,3
 passes,tb21,TMax-4B,update,500,pass_at_1,26.1905,1.574,6

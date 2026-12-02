@@ -59,9 +59,11 @@ cd experiments/hardened_verifier && uv run --with matplotlib python paper_figure
 - **Why re-screen.** Of the 611 v1.0 pool tasks, 29 are not in v1.1 and 523 of the remaining
   582 have a rewritten verifier; the old pass rates say nothing about the new verifiers.
 - **Tasks.** Suite `tmax-v1.1` (`src/terminal_agents_rl/tmax_v11_corpus.py`) is the published
-  Harbor tasks at `TMaxxx/tmax-13k-v1.1-harbor@5305c260`, with `user = "root"` and a `[task]`
-  table added so each task is named by its ID. Each environment is a short Dockerfile over the
-  task's prebuilt image, which the broker pulls on first use.
+  Harbor tasks at `TMaxxx/tmax-13k-v1.1-harbor@5305c260`, with the `user = "root"` lines and the
+  `[task]` table removed so each task is named by its directory. In the paper's run each
+  environment was a short Dockerfile over the task's prebuilt image; `scripts/prepare_tasks.py`
+  installs the same tasks with a Dockerfile that builds that image from source (`--images paper`
+  keeps the prebuilt image).
 - **Screen.** 4 rollouts per task, 4 more if it passed 1–3; temperature 1.0, 1,200 s episodes.
   342 of the 864 first-batch candidates landed in the band (87 short, 91 moderate, 100 complex,
   64 intricate); the second batch added 130 of 360, for 472 tasks.

@@ -47,9 +47,9 @@ MODELS = {
     "one_pass_4b": (
         "one_pass_4b",
         "4b",
-        "joykirat/One-Pass-4B",
+        "joykirat/Single-Visit-4B",
         "main",
-        "One-Pass-4B (one pass over 6,837 TMax v1.1 tasks)",
+        "Single-Visit-4B (one pass over 6,837 TMax v1.1 tasks)",
     ),
     "tmax_4b_v10": (
         "tmax_4b_v10",

@@ -12,8 +12,8 @@ folders got their public names, so their outputs sit under the old directory nam
 
 - Training runs (prime-rl's file monitor, `output/<run>/monitors/file/metrics.jsonl`):
   TMin-4B (`experiments/tmin_4b`), resumed five times, so each update is read from the run segment
-  that produced it (TMIN_SEGMENTS); One-Pass (`experiments/one_pass_and_pool_size`, config
-  `n6837v11onepassll`), updates 1-100 and 101-200 in two segments. One-Pass's group outcomes come
+  that produced it (TMIN_SEGMENTS); Single-Visit (`experiments/one_pass_and_pool_size`, config
+  `n6837v11onepassll`), updates 1-100 and 101-200 in two segments. Single-Visit's group outcomes come
   from each segment's `analysis/{steps,tasks}.csv` (the trace-stream summary of `onepass_analysis.py`).
 - TerminalBench evaluations (`experiments/eval_terminalbench`): `<bench>/<arm>/runs/<run>/score.json`.
   An arm pools every repetition of its complete runs (completed == expected, not STOPPED or
@@ -92,7 +92,7 @@ ARMS = {
 }
 MODEL = {  # arm -> name in the paper
     "qwen35_4b": "Qwen3.5-4B",
-    "one_pass_4b": "One-Pass",
+    "one_pass_4b": "Single-Visit",
     "tmin_4b": "TMin-4B",
     "tmax_4b_v11": "TMax-4B",
     "qwen36_27b": "Qwen3.6-27B",
@@ -184,7 +184,7 @@ def broad_sweep(ws: Path) -> None:
                 dict(
                     figure="broad_sweep",
                     panel=panel,
-                    series="One-Pass",
+                    series="Single-Visit",
                     x_kind="update",
                     x=u,
                     metric=metric,
@@ -196,7 +196,7 @@ def broad_sweep(ws: Path) -> None:
         FIG_FIELDS,
         rows,
         """
-Figure 1 (broad_sweep): One-Pass (Qwen3.5-4B, one pass over 6,837 TMax environments), per update.
+Figure 1 (broad_sweep): Single-Visit (Qwen3.5-4B, one pass over 6,837 TMax environments), per update.
 new_envs: environments drawn for the first time (each is drawn once), so distinct environments
 visited by update U is the running sum; panel (a) multiplies by 0.276 GB per image (paper text).
 mean_reward: mean training reward of the update (train/agg/all/agent/reward/mean).
@@ -286,7 +286,7 @@ def dead_groups(ws: Path) -> None:
                 dict(
                     figure="dead_groups",
                     panel="a,b",
-                    series="One-Pass",
+                    series="Single-Visit",
                     x_kind="update",
                     x=u,
                     metric=f"groups_{metric}",
@@ -301,7 +301,7 @@ def dead_groups(ws: Path) -> None:
 Figure 3 (dead_groups): dead rollout groups in the first 100 updates.
 TMin: tasks_drawn = tasks the orchestrator drew to fill the update (progress/tasks); every update
 keeps {LIVE_GROUPS} live groups, so the update's dead share is 1 - {LIVE_GROUPS} / tasks_drawn.
-One-Pass: groups by outcome from its trace analysis, as in broad_sweep.csv; dead share =
+Single-Visit: groups by outcome from its trace analysis, as in broad_sweep.csv; dead share =
 (all_pass + all_fail) / all groups. Panel (b) pools the 100 updates.
 """,
     )
@@ -311,7 +311,7 @@ def table2_cost(ws: Path) -> None:
     rows = []
     for series, runs, segments in (
         ("TMin", TMIN_RUNS, TMIN_SEGMENTS),
-        ("One-Pass", ONEPASS_RUNS, ONEPASS_SEGMENTS),
+        ("Single-Visit", ONEPASS_RUNS, ONEPASS_SEGMENTS),
     ):
         per = stitched(ws / runs, segments)
         for u in range(1, 201):
@@ -332,7 +332,7 @@ def table2_cost(ws: Path) -> None:
         rows,
         """
 Table 2 (cost of one run): per-update wall-clock (time/step, seconds) and rollouts, tasks and
-tokens generated, for TMin (4x RTX 6000 Ada) and One-Pass (4x RTX PRO 6000 Blackwell, priced as
+tokens generated, for TMin (4x RTX 6000 Ada) and Single-Visit (4x RTX PRO 6000 Blackwell, priced as
 RTX 6000 Ada: the paper reports the same speed per generated token), updates 1-200.
 GPU-hours = 4 x sum(step_seconds) / 3600. Prices and TMax's figures: cost_inputs.csv.
 """,
@@ -343,7 +343,7 @@ GPU-hours = 4 x sum(step_seconds) / 3600. Prices and TMax's figures: cost_inputs
 # November 2026), TMax's hardware and run length as its paper reports them, and the episode count
 # and mean episode duration the paper states for the TMin run (not recomputed here).
 COST_INPUTS = (
-    ("our_gpus", 4, "GPUs", "TMin and One-Pass: 2 trainer + 2 inference GPUs"),
+    ("our_gpus", 4, "GPUs", "TMin and Single-Visit: 2 trainer + 2 inference GPUs"),
     ("price_h100_runpod", 4.39, "USD/GPU-hour", "RunPod Secure Cloud, H100 SXM"),
     ("price_h100_lambda", 4.59, "USD/GPU-hour", "Lambda, HGX H100 (Table 2's H100 price)"),
     ("price_h100_modal", 3.95, "USD/GPU-hour", "Modal, H100"),
@@ -354,7 +354,7 @@ COST_INPUTS = (
         "price_rtx6000ada_runpod",
         1.09,
         "USD/GPU-hour",
-        "RunPod Secure Cloud, RTX 6000 Ada (Table 2's price for TMin and One-Pass)",
+        "RunPod Secure Cloud, RTX 6000 Ada (Table 2's price for TMin and Single-Visit)",
     ),
     ("price_a6000_lambda", 1.09, "USD/GPU-hour", "Lambda, RTX A6000"),
     ("price_l40s_modal", 1.95, "USD/GPU-hour", "Modal, L40S"),
@@ -500,7 +500,7 @@ def passes(reps) -> None:
     series = (
         ("TMin", {u: f"tmin_4b_step{u}" for u in range(25, 201, 25)} | {100: "tmin_4b"}),
         (
-            "One-Pass",
+            "Single-Visit",
             {u: f"one_pass_4b_step{u}" for u in (25, 50, 125, 150, 175, 200)}
             | {100: "one_pass_4b"},
         ),
@@ -528,7 +528,7 @@ def passes(reps) -> None:
         """
 Figure 4 (passes): TerminalBench-Lite (panel tblite) and TerminalBench 2.1 (panel tb21) pass@1 (%)
 against RL updates, mean (value) and standard error (se) over n evaluation repetitions.
-TMin and One-Pass at their saved checkpoints (One-Pass was not evaluated at update 75); TMax-4B at
+TMin and Single-Visit at their saved checkpoints (Single-Visit was not evaluated at update 75); TMax-4B at
 its own updates 100 and 200 and released (500); Qwen3.5-4B (x = 0) is the untrained base model,
 the start of both curves and the dotted line.
 """,
@@ -543,7 +543,7 @@ def pool_size(ws: Path, reps) -> None:
     points = [(f"ZPD pool, N={n}", seen[n], f"pool_size_n{n}_step100") for n in (10, 25, 50, 100)]
     points += [
         ("TMin", seen[790], "tmin_4b"),
-        ("One-Pass", onepass_seen, "one_pass_4b"),
+        ("Single-Visit", onepass_seen, "one_pass_4b"),
         ("Qwen3.5-4B", 0, "qwen35_4b"),
     ]
     rows = [
@@ -566,7 +566,7 @@ def pool_size(ws: Path, reps) -> None:
         """
 Figure 5 (pool_size): pass@1 (%) at update 100 against the number of distinct tasks a run trained
 on in its 100 updates (x). ZPD pool, N=10..100: Qwen3.5-4B trained on the first N tasks of the ZPD
-pool (all N drawn). TMin draws 206 of its 790-task pool; One-Pass draws 1,185 of 6,837. Qwen3.5-4B
+pool (all N drawn). TMin draws 206 of its 790-task pool; Single-Visit draws 1,185 of 6,837. Qwen3.5-4B
 (x = 0): the untrained base model, drawn as the dotted line. value: mean, se: standard error over
 n evaluation repetitions.
 """,
@@ -599,7 +599,7 @@ def table1(reps) -> None:
 Table 1 (main results): pass@1 (%), mean (value) and standard error (se) over n evaluation
 repetitions. TB-Lite and TB 2.1: 3 repetitions (6 where an arm was evaluated twice); AIME 24/25:
 4 repetitions of 60 problems through the agent harness; SWE-bench Verified: 3 repetitions of 100
-tasks. Average: mean of the four benchmarks. TMin-4B and One-Pass at update 100; TMin-27B at
+tasks. Average: mean of the four benchmarks. TMin-4B and Single-Visit at update 100; TMin-27B at
 update 100; TMax-4B and TMax-27B are the released checkpoints (500 and 200 updates).
 """,
     )

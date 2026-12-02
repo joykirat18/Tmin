@@ -1,11 +1,11 @@
-# One-Pass-4B baseline and the pool-size ablation
+# Single-Visit-4B baseline and the pool-size ablation
 
 Two paper artifacts from the same TMin recipe, differing only in which tasks are trained on:
 
-- **One-Pass-4B** — the large-corpus baseline: Qwen3.5-4B makes one pass, in a random order, over
+- **Single-Visit-4B** — the large-corpus baseline: Qwen3.5-4B makes one pass, in a random order, over
   all 6,837 loadable TMax v1.1 (TMax-Hardened) tasks, as in TMax. prime-rl's standard sampler, no
   ZPD screen, no active pool, no retirement; 100 updates. Released as
-  [`joykirat/One-Pass-4B`](https://huggingface.co/joykirat/One-Pass-4B).
+  [`joykirat/Single-Visit-4B`](https://huggingface.co/joykirat/Single-Visit-4B).
 - **Pool-size ablation** — the TMin-4B recipe on nested ZPD pools of N = 10 / 25 / 50 / 100 TMax
   v1.1 tasks (seeded subsets of the 790-task ZPD pool from `zpd_screen_4b` / `tmin_4b`), 100
   updates each. Not released as models.
@@ -19,7 +19,7 @@ TB-Lite / TB 2.1 evaluations of these runs and the figures are in `../eval_termi
   (`configs/rl-n*.toml`). `python experiments/one_pass_and_pool_size/make_subsets.py` regenerates
   every committed manifest and config exactly.
 - `configs/`
-  - `rl-n6837v11onepassll.toml` — **One-Pass-4B** as reported (`rl-n6837v11onepass.toml` is the
+  - `rl-n6837v11onepassll.toml` — **Single-Visit-4B** as reported (`rl-n6837v11onepass.toml` is the
     same run without the `ll` hardware header / wandb names).
   - `rl-n10v11ll.toml`, `rl-n25v11ll.toml`, `rl-n50v11.toml`, `rl-n100v11.toml` — the pool-size
     points in the paper. `rl-n200v11.toml`, `rl-n400v11{,ll}.toml` are larger v1.1 pools;
@@ -51,7 +51,7 @@ scripts/setup_env.sh cu130                                            # once
 export PRIME_RL_VENV=$PWD/.venvs/cu130/prime-rl-venv
 export DSB_URL=http://<broker-host>:<port> DSB_AUTH_TOKEN=<token>      # sandbox broker
 
-# One-Pass-4B: 100 updates (the released model and Table 1); add --max-steps 200 to continue to the
+# Single-Visit-4B: 100 updates (the released model and Table 1); add --max-steps 200 to continue to the
 # 200 updates that Figure 4 and the cost table report
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml --max-steps 200
@@ -61,8 +61,9 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 50v11 nod
 SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 50v11 node-a6000.toml
 ```
 
-- The v1.1 configs read the converted task tree at `workspace/corpora/tmax-13k-v1.1/tarl-tasks`
-  (built by `scripts/prepare_tmax_v11.sh`). The path is written relative to `third_party/prime-rl`,
+- The v1.1 configs read the task tree at `workspace/corpora/tmax-13k-v1.1/tarl-tasks`
+  (installed by `scripts/prepare_tasks.py`; the v1.0 configs read the `tmax15k` suite it also
+  installs). The path is written relative to `third_party/prime-rl`,
   where prime-rl runs the orchestrator, so keep the workspace at `<repo>/workspace` (mount or
   symlink a larger disk there).
 - `Qwen/Qwen3.5-4B` must be in the local Hugging Face cache (`run.sh` sets `HF_HUB_OFFLINE=1`).
@@ -85,7 +86,7 @@ the reward is the verifier alone:
 - Pool runs: `streaming_pool` sampler, 64 active, graduate above 0.85, retire below 0.05 after
   >= 32 rollouts, at most 96 rollouts (6 visits) per task, decay 0.5. With N <= 64 every task is
   active from the start and nothing rotates.
-- One-Pass: no curriculum sampler; every task of `tmax-v11-validated-loadable-6860.txt` minus the
+- Single-Visit: no curriculum sampler; every task of `tmax-v11-validated-loadable-6860.txt` minus the
   23 known disk-filler tasks in it (`V11_DISK_FILLERS`), in one seeded shuffle (seed 20261101).
   The standard sampler would cycle only after the last task, far beyond 100 updates.
 
@@ -100,7 +101,7 @@ the broker host's disk guard removes them) are excluded or swapped out.
 
 | Model | Update | TB-Lite | TB 2.1 |
 |---|---|---|---|
-| One-Pass-4B | 100 | 38.4 | 20.6 |
+| Single-Visit-4B | 100 | 38.4 | 20.6 |
 | TMin-4B (790-task ZPD pool, for reference) | 100 | 44.9 | 24.1 |
 
 The pool-size results (10/25/50/100 ZPD tasks) are the paper's pool-size figure, produced by

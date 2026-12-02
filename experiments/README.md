@@ -17,7 +17,7 @@ Each folder has its own README with the exact commands, hardware and settings.
 | [`tmin_4b`](tmin_4b/README.md) | TMin-4B (Qwen3.5-4B, verifier reward, 200 updates) | [`joykirat/TMin-4B`](https://huggingface.co/joykirat/TMin-4B) (`main` = update 100, the paper's checkpoint; `step-200` = update 200) |
 | [`tmin_27b`](tmin_27b/README.md) | TMin-27B (Qwen3.6-27B, 8xH100, update 100) | [`joykirat/TMin-27B`](https://huggingface.co/joykirat/TMin-27B) |
 | [`tmin_27b_judge`](tmin_27b_judge/README.md) | TMin-27B-Judge (verifier + anti-cheating judge) | [`joykirat/TMin-27B-Judge`](https://huggingface.co/joykirat/TMin-27B-Judge) |
-| [`one_pass_and_pool_size`](one_pass_and_pool_size/README.md) | One-Pass-4B baseline; pool-size ablation (10/25/50/100 ZPD tasks) | [`joykirat/One-Pass-4B`](https://huggingface.co/joykirat/One-Pass-4B) |
+| [`one_pass_and_pool_size`](one_pass_and_pool_size/README.md) | Single-Visit-4B baseline; pool-size ablation (10/25/50/100 ZPD tasks) | [`joykirat/Single-Visit-4B`](https://huggingface.co/joykirat/Single-Visit-4B) |
 | [`unhardened_verifier_stage1`](unhardened_verifier_stage1/README.md) | TMin-4B-Unhardened-Verifier, updates 0–50; builds the 611-task TMax v1.0 ZPD pool | — |
 | [`unhardened_verifier`](unhardened_verifier/README.md) | TMin-4B-Unhardened-Verifier, updates 50–200 (verifier-only reward on TMax-Unhardened) | [`joykirat/TMin-4B-Unhardened-Verifier`](https://huggingface.co/joykirat/TMin-4B-Unhardened-Verifier) (update 100) |
 | [`unhardened_judge`](unhardened_judge/README.md) | TMin-4B-Unhardened-Judge (verifier + anti-cheating judge, checklist v13f) | [`joykirat/TMin-4B-Unhardened-Judge`](https://huggingface.co/joykirat/TMin-4B-Unhardened-Judge) (update 100) |
@@ -46,7 +46,7 @@ Keep 64 tasks active; each update trains 8 tasks x 16 rollouts with DPPO
 (prime-rl backend, Vanillux v2 harness, 65K context, 64 turns). A task leaves
 the active set when its recency-weighted pass rate exceeds 0.85 (mastered),
 falls below 0.05 after at least 32 rollouts (discarded), or after 96 rollouts /
-6 visits (capped); the next pool task replaces it. The One-Pass baseline
+6 visits (capped); the next pool task replaces it. The Single-Visit baseline
 instead makes one pass over all 6,837 loadable TMax v1.1 tasks in random order.
 
 ## Shared pieces

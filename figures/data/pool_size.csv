@@ -1,6 +1,6 @@
 # Figure 5 (pool_size): pass@1 (%) at update 100 against the number of distinct tasks a run trained
 # on in its 100 updates (x). ZPD pool, N=10..100: Qwen3.5-4B trained on the first N tasks of the ZPD
-# pool (all N drawn). TMin draws 206 of its 790-task pool; One-Pass draws 1,185 of 6,837. Qwen3.5-4B
+# pool (all N drawn). TMin draws 206 of its 790-task pool; Single-Visit draws 1,185 of 6,837. Qwen3.5-4B
 # (x = 0): the untrained base model, drawn as the dotted line. value: mean, se: standard error over
 # n evaluation repetitions.
 figure,panel,series,x_kind,x,metric,value,se,n
@@ -9,12 +9,12 @@ pool_size,tblite,"ZPD pool, N=25",distinct_tasks,25,pass_at_1,38.8235,1.7971,3
 pool_size,tblite,"ZPD pool, N=50",distinct_tasks,50,pass_at_1,42.7451,2.8279,3
 pool_size,tblite,"ZPD pool, N=100",distinct_tasks,100,pass_at_1,40.7843,2.1834,3
 pool_size,tblite,TMin,distinct_tasks,206,pass_at_1,44.902,1.0704,6
-pool_size,tblite,One-Pass,distinct_tasks,1185,pass_at_1,38.4314,2.5715,3
+pool_size,tblite,Single-Visit,distinct_tasks,1185,pass_at_1,38.4314,2.5715,3
 pool_size,tblite,Qwen3.5-4B,distinct_tasks,0,pass_at_1,31.3725,2.3854,3
 pool_size,tb21,"ZPD pool, N=10",distinct_tasks,10,pass_at_1,17.9894,2.9459,3
 pool_size,tb21,"ZPD pool, N=25",distinct_tasks,25,pass_at_1,19.0476,1.8329,3
 pool_size,tb21,"ZPD pool, N=50",distinct_tasks,50,pass_at_1,21.164,2.1164,3
 pool_size,tb21,"ZPD pool, N=100",distinct_tasks,100,pass_at_1,23.2804,0.6693,6
 pool_size,tb21,TMin,distinct_tasks,206,pass_at_1,24.0741,0.8613,6
-pool_size,tb21,One-Pass,distinct_tasks,1185,pass_at_1,20.6349,1.8329,3
+pool_size,tb21,Single-Visit,distinct_tasks,1185,pass_at_1,20.6349,1.8329,3
 pool_size,tb21,Qwen3.5-4B,distinct_tasks,0,pass_at_1,16.9312,1.3999,3

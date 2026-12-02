@@ -75,9 +75,10 @@ export TARL_WORKSPACE=$PWD/workspace
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml
 ```
 
-- **Task tree:** `rl.toml` reads the converted v1.1 tree at
-  `workspace/corpora/tmax-13k-v1.1/tarl-tasks`, which `../zpd_screen_4b/convert.py` builds. The
-  path is relative to `third_party/prime-rl`.
+- **Task tree:** `rl.toml` reads the v1.1 tree at `workspace/corpora/tmax-13k-v1.1/tarl-tasks`,
+  which `scripts/prepare_tasks.py` installs from the released pools (or
+  `../zpd_screen_4b/convert.py` builds from the whole TMax v1.1 corpus). The path is relative to
+  `third_party/prime-rl`.
 - **Outputs:** `workspace/experiments/tmin_4b/runs/<run_id>/`.
 - **Checkpoints:** a resumable checkpoint every 10 steps, of which the last three are kept (about
   51 GB each).
@@ -128,7 +129,7 @@ slower GPUs the tasks play easier or harder than screened.
 |---|---|---|
 | TMin-4B (`joykirat/TMin-4B`, update 100; Table 1) | 44.9 | 24.1 |
 | TMin-4B after 200 updates (`joykirat/TMin-4B@step-200`) | 48.6 | 27.0 |
-| One-Pass (baseline, update 100) | 38.4 | 20.6 |
+| Single-Visit (baseline, update 100) | 38.4 | 20.6 |
 
 Training reward is the batch reward on sampled tasks, not an evaluation. It rose from 0.49
 (steps 1–10) to about 0.65 by step 30 and stayed between 0.65 and 0.73 through step 100. The pool

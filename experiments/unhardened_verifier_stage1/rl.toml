@@ -2,7 +2,7 @@
 # screened pool of tasks the base policy can already sometimes solve: steps 0-50
 # of TMin-4B-Unhardened-Verifier (TMax v1.0, suite tmax15k).
 #
-# The recipe is the One-Pass baseline's in every respect but the tasks. The
+# The recipe is the Single-Visit baseline's in every respect but the tasks. The
 # baseline walks all of tmax15k once, and about half its groups come
 # back unanimous and are thrown away. This run draws from ~600 tasks screened
 # out of earlier RL traces and keeps a small active pool of them, retiring a
