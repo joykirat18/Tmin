@@ -37,7 +37,9 @@ import tempfile
 from pathlib import Path
 
 DATASET = "joykirat/TMin-ZPD-Pools"
-REVISION = "29237a7bdecd8e8ad3fc2e2e510045b8c7709ce1"  # TMin-ZPD-Pools commit with the task archives
+REVISION = (
+    "29237a7bdecd8e8ad3fc2e2e510045b8c7709ce1"  # TMin-ZPD-Pools commit with the task archives
+)
 
 REPO = Path(__file__).resolve().parents[1]
 WORKSPACE = Path(os.environ.get("TARL_WORKSPACE", REPO / "workspace"))
