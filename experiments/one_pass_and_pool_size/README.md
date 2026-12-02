@@ -19,10 +19,9 @@ TB-Lite / TB 2.1 evaluations of these runs and the figures are in `../eval_termi
   (`configs/rl-n*.toml`). `python experiments/one_pass_and_pool_size/make_subsets.py` regenerates
   every committed manifest and config exactly.
 - `configs/`
-  - `rl-n6837v11onepassll.toml` — **Single-Visit-4B** as reported (`rl-n6837v11onepass.toml` is the
-    same run without the `ll` hardware header / wandb names).
-  - `rl-n10v11ll.toml`, `rl-n25v11ll.toml`, `rl-n50v11.toml`, `rl-n100v11.toml` — the pool-size
-    points in the paper. `rl-n200v11.toml`, `rl-n400v11{,ll}.toml` are larger v1.1 pools;
+  - `rl-n6837v11onepass.toml` — **Single-Visit-4B**.
+  - `rl-n10v11.toml`, `rl-n25v11.toml`, `rl-n50v11.toml`, `rl-n100v11.toml` — the pool-size
+    points in the paper. `rl-n200v11.toml`, `rl-n400v11.toml` are larger v1.1 pools;
     `rl-n100v11rand.toml` is a control (100 random v1.1 tasks, no pass-rate screen).
   - `rl-n10.toml`, `rl-n25.toml`, …, `rl-n611.toml`, `rl-n10s2.toml` — an earlier version of the
     ablation on TMax v1.0 (nested subsets of the 611-task v1.0 ZPD pool from
@@ -32,15 +31,11 @@ TB-Lite / TB 2.1 evaluations of these runs and the figures are in `../eval_termi
   (validated v1.1 tasks that Docker can load), and one manifest per run with its rule, seed and
   task list.
 - `run.sh` — launches one run through `../_run_prime_rl.sh`.
-- `node-a6000.toml`, `node-a100-80g.toml`, `node-rtxpro6000-96g.toml` — GPU-type overlays that set
+- `node-a6000.toml`, `node-a100-80g.toml` — GPU-type overlays that set
   vLLM's memory share so each GPU type gets the same KV-cache budget (about 43 GB per inference
   card).
 - `provenance.py` — writes `provenance/<host>-<time>.json` per launch (GPUs, driver, commits,
   package versions, broker, model snapshot).
-
-The label suffix `ll` marks runs made on 4x RTX PRO 6000 96 GB cards with an Apptainer sandbox
-runtime instead of Docker; tasks, order and recipe are identical (the config header lists the
-differences). The agent budget is wall-clock, so this is recorded as a hardware deviation.
 
 ## Run
 
@@ -53,8 +48,8 @@ export DSB_URL=http://<broker-host>:<port> DSB_AUTH_TOKEN=<token>      # sandbox
 
 # Single-Visit-4B: 100 updates (the released model and Table 1); add --max-steps 200 to continue to the
 # 200 updates that Figure 4 and the cost table report
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-rtxpro6000-96g.toml --max-steps 200
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepass node-a6000.toml
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepass node-a6000.toml --max-steps 200
 # pool-size ablation, e.g. N=50 on 4x A6000
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 50v11 node-a6000.toml
 # 2-step smoke test

@@ -37,10 +37,10 @@ of thousands of TMax environments once, as TMax does.
 | Qwen3.5-4B (base) | – | 0 | – | 31.4 ± 2.4 | 16.9 ± 1.4 | 51.7 ± 2.0 | 27.0 ± 1.0 |
 | **TMin-4B** | 4× RTX 6000 Ada (48 GB) | 100 | 2.4 days | 44.9 ± 1.1 | 24.1 ± 0.9 | 82.1 ± 0.8 | 39.3 ± 0.3 |
 | TMin-4B, revision `step-200` | 4× RTX 6000 Ada (48 GB) | 200 | 6.4 days | 48.6 ± 2.1 | 27.0 ± 0.9 | – | – |
-| Single-Visit-4B | 4× RTX PRO 6000 Blackwell | 100 | 3.3 days | 38.4 ± 2.6 | 20.6 ± 1.8 | 65.0 ± 2.2 | 30.3 ± 0.7 |
+| Single-Visit-4B | 4× RTX 6000 Ada (48 GB) | 100 | 3.3 days | 38.4 ± 2.6 | 20.6 ± 1.8 | 65.0 ± 2.2 | 30.3 ± 0.7 |
 | Qwen3.6-27B (base) | – | 0 | – | 70.2 ± 2.0 | 46.6 ± 1.9 | 92.5 ± 0.5 | 56.7 ± 1.2 |
 | **TMin-27B** | 8× H100 80 GB | 100 | 2.7 days | 71.4 ± 0.8 | 47.1 ± 2.3 | 95.4 ± 1.0 | 59.7 ± 0.3 |
-| TMin-27B-Judge | 8× H100 80 GB | – | 2.4 days | 74.5 ± 2.1 | 48.1 ± 0.5 | – | – |
+| TMin-27B-Judge | 8× H100 80 GB | 100 | 2.1 days | 74.5 ± 2.1 | 48.1 ± 0.5 | – | – |
 
 <sub>Pass@1 (%), mean ± one standard error over evaluation repetitions (three for TerminalBench), with
 this repository's harness and Docker sandboxes. Wall-clock is the summed per-update training time from

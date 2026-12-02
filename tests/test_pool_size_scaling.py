@@ -248,14 +248,3 @@ def describe_the_one_pass_over_tmax_v11():
             config["monitors"]["wandb"]["group"] = None
             config["monitors"]["wandb"]["tags"] = None
         assert rand == onepass
-
-    def it_differs_from_its_ll_copy_only_in_wandb_names() -> None:
-        ll = tomllib.loads((HERE / "configs/rl-n6837v11onepassll.toml").read_text())
-        nas = tomllib.loads((HERE / "configs/rl-n6837v11onepass.toml").read_text())
-        assert taskset(ll)["env"]["taskset"]["tasks_dir"] == str(subsets.LL_TASKS_DIR)
-        assert ll["monitors"]["wandb"]["group"].endswith("-n6837v11onepassll")
-        for config in (ll, nas):
-            taskset(config)["env"]["taskset"]["tasks_dir"] = None
-            config["monitors"]["wandb"]["group"] = None
-            config["monitors"]["wandb"]["tags"] = None
-        assert ll == nas

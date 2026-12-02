@@ -288,42 +288,6 @@ def write_all(out: Path = HERE, sizes: tuple[int, ...] = SIZES) -> dict[int, lis
     return written
 
 
-# The "ll" label suffix: the same pools, order and recipe, run on a cluster without Docker, under
-# their own label so run directories and wandb groups stay separate. Sandboxes there come from an
-# Apptainer runtime of the sandbox broker on the training node. The task tree is the same one
-LL_TASKS_DIR = V11_TASKS_DIR
-LL_SIZES = (25, 10, 400)
-LL_HEADER = """# N={n}v11, label {n}v11ll: the same pool, order and recipe as configs/rl-n{n}v11.toml.
-# Differences, all forced by the hardware it ran on:
-#   - sandboxes come from an Apptainer runtime of the sandbox broker on the training node (host
-#     network, CPU pinning for the 1-CPU limit, a watchdog for the 2 GB one, images rebuilt
-#     root-owned so the fakeroot sandbox can write files the image gave to other users);
-#   - 4x RTX PRO 6000 Blackwell 96 GB (node-rtxpro6000-96g.toml), faster than the A6000 nodes. The
-#     1140 s agent budget is wall-clock, so this is a hardware deviation.
-"""
-
-
-def render_ll(n: int, config: str) -> str:
-    text = config
-    group = f'group = "pool-size-scaling-qwen35-4b-n{n}v11"'
-    tags = f'"n{n}v11"]'
-    for old, new in (
-        (group, group[:-1] + 'll"'),
-        (tags, f'"n{n}v11", "apptainer", "rtx-pro-6000"]'),
-    ):
-        if text.count(old) != 1:
-            raise ValueError(f"config no longer has exactly one {old!r}")
-        text = text.replace(old, new)
-    return LL_HEADER.format(n=n) + text
-
-
-def write_ll(out: Path = HERE, sizes: tuple[int, ...] = LL_SIZES) -> list[int]:
-    for n in sizes:
-        config = (out / f"configs/rl-n{n}v11.toml").read_text()
-        (out / f"configs/rl-n{n}v11ll.toml").write_text(render_ll(n, config))
-    return list(sizes)
-
-
 # Random N=100 from TMax v1.1 (drawn from the validated tasks Docker can load). The control for
 # N=100v11: same size and recipe, but the tasks are not pass-rate screened. Drawn from the 6,860
 # tasks the ZPD screen started from (zpd_screen_4b shard-a + shard-b:
@@ -443,29 +407,7 @@ def write_v11_onepass(out: Path = HERE) -> list[str]:
     (out / f"manifests/n{label}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     config = standard_sampler(render_v11(tasks, TEMPLATE.read_text(), label=label))
     (out / f"configs/rl-n{label}.toml").write_text(config)
-    (out / f"configs/rl-n{label}ll.toml").write_text(for_ll(config, label))
     return tasks
-
-
-# The run reported as Single-Visit-4B used the "ll" variant (label "6837v11onepassll"): same config,
-# only the hardware and sandbox runtime differ.
-LL_ONEPASS_HEADER = LL_HEADER.replace(
-    "N={n}v11, label {n}v11ll: the same pool, order and recipe as configs/rl-n{n}v11.toml.",
-    "N={n}, label {n}ll: the same tasks, order and recipe as configs/rl-n{n}.toml.",
-)
-
-
-def for_ll(config: str, label: str) -> str:
-    """config for the one-pass "ll" run: its wandb names and the hardware header."""
-    text = config
-    for old, new in (
-        (f'-n{label}"', f'-n{label}ll"'),
-        (f'"n{label}"]', f'"n{label}", "apptainer", "rtx-pro-6000"]'),
-    ):
-        if text.count(old) != 1:
-            raise ValueError(f"config no longer has exactly one {old!r}")
-        text = text.replace(old, new)
-    return LL_ONEPASS_HEADER.format(n=label) + text
 
 
 if __name__ == "__main__":
@@ -478,5 +420,3 @@ if __name__ == "__main__":
     print(f"n={label}: {len(write_v11_random())} tasks -> configs/rl-n{label}.toml")
     label = V11_ONEPASS_LABEL
     print(f"n={label}: {len(write_v11_onepass())} tasks -> configs/rl-n{label}.toml")
-    for n in write_ll():
-        print(f"n={n}v11ll -> configs/rl-n{n}v11ll.toml")

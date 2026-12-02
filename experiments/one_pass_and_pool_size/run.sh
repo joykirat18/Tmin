@@ -3,7 +3,7 @@
 # on the task list in configs/rl-n{LABEL}.toml.
 #
 #   CUDA_VISIBLE_DEVICES=0,1,2,3 run.sh LABEL NODE_OVERLAY [extra rl overrides...]
-#   e.g. run.sh 6837v11onepassll node-rtxpro6000-96g.toml     (Single-Visit-4B)
+#   e.g. run.sh 6837v11onepass node-a6000.toml                (Single-Visit-4B)
 #        run.sh 25v11 node-a6000.toml                          (pool-size ablation, N=25)
 #
 # Needs PRIME_RL_VENV (the prime-rl environment, from scripts/setup_env.sh) and a remote sandbox

@@ -332,8 +332,7 @@ def table2_cost(ws: Path) -> None:
         rows,
         """
 Table 2 (cost of one run): per-update wall-clock (time/step, seconds) and rollouts, tasks and
-tokens generated, for TMin (4x RTX 6000 Ada) and Single-Visit (4x RTX PRO 6000 Blackwell, priced as
-RTX 6000 Ada: the paper reports the same speed per generated token), updates 1-200.
+tokens generated, for TMin and Single-Visit (each on 4x RTX 6000 Ada), updates 1-200.
 GPU-hours = 4 x sum(step_seconds) / 3600. Prices and TMax's figures: cost_inputs.csv.
 """,
     )

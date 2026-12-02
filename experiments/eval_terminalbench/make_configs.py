@@ -119,7 +119,7 @@ MODELS = {
             f"Pool-size ablation: {n} ZPD tasks (one_pass_and_pool_size/configs/rl-n{label}.toml), "
             "update 100",
         )
-        for n, label in ((10, "10v11ll"), (25, "25v11ll"), (50, "50v11"), (100, "100v11"))
+        for n, label in ((10, "10v11"), (25, "25v11"), (50, "50v11"), (100, "100v11"))
     },
     "qwen36_27b": ("qwen36_27b", "27b", *QWEN36_27B, "Untrained Qwen3.6-27B"),
     "tmin_27b": ("tmin_27b", "27b", "joykirat/TMin-27B", "main", "TMin-27B"),

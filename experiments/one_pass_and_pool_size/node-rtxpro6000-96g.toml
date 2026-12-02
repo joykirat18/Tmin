@@ -1,5 +1,0 @@
-# Node overlay for 4 RTX PRO 6000 Blackwell 96 GB cards.
-# Gives vLLM the same KV-cache budget as an A6000 at the default 0.9 (about 43 GB), as
-# node-a100-80g.toml does, so concurrent episodes match the A6000 runs: 43.2 / 95.6 = 0.45.
-[inference.vllm]
-gpu_memory_utilization = 0.45

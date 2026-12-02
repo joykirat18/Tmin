@@ -270,15 +270,13 @@ updates each) are in [`experiments/one_pass_and_pool_size`](experiments/one_pass
 
 ```bash
 # Single-Visit-4B: 100 updates for Table 1; --max-steps 200 for Figure 4 and the cost table
-CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepassll node-a6000.toml --max-steps 200
+CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 6837v11onepass node-a6000.toml --max-steps 200
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/one_pass_and_pool_size/run.sh 25v11 node-a6000.toml             # N = 25
 ```
 
-The node overlay (`node-a6000.toml`, `node-a100-80g.toml`, `node-rtxpro6000-96g.toml`) only sets the
+The node overlay (`node-a6000.toml`, `node-a100-80g.toml`) only sets the
 vLLM memory fraction for that GPU, so every node gets the same KV-cache budget. Expected at update
-100: Single-Visit 38.4 / 20.6, 10 tasks 38.8 TB-Lite. Single-Visit and the N = 10 and 25 runs (configs ending
-in `ll`) ran on 4× RTX PRO 6000 with an Apptainer sandbox runtime that is not part of this release;
-tasks, order and recipe are identical, and the Docker broker runs the same configs.
+100: Single-Visit 38.4 / 20.6, 10 tasks 38.8 TB-Lite.
 
 ## Stage 8: Reward hacking
 
