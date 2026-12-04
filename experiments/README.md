@@ -1,8 +1,8 @@
 # Experiments
 
 Entry points, committed configurations and analysis scripts for every result in
-*TMin: Efficiently Post-Training Terminal Agents and Studying Reward Hacking at
-Academic Scale*. Generated artifacts (runs, checkpoints, rollouts, evaluation
+*TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with
+Academic Compute*. Generated artifacts (runs, checkpoints, rollouts, evaluation
 output) are written to `workspace/experiments/<folder>/`, or to
 `${TARL_WORKSPACE}/experiments/<folder>/` when `TARL_WORKSPACE` is set.
 

@@ -1,7 +1,7 @@
 # Instructions for coding agents
 
 You are working in the TMin repository: the code for the paper *TMin: Efficiently Post-Training
-Terminal Agents and Studying Reward Hacking at Academic Scale*.
+Terminal Agents Enables Studying Reward Hacking with Academic Compute*.
 
 - **To reproduce results, follow [`REPRODUCE.md`](REPRODUCE.md) step by step.** It says what to run,
   what each step should print, and which numbers to expect.

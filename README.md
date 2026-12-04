@@ -1,11 +1,11 @@
 <h1 align="center">TMin</h1>
 
 <p align="center">
-  <b>Efficiently Post-Training Terminal Agents and Studying Reward Hacking at Academic Scale</b>
+  <b>Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute</b>
 </p>
 
 <p align="center">
-  📜 Paper (coming soon) ·
+  📜 <a href="https://arxiv.org/abs/2612.04874">Paper</a> ·
   🤗 <a href="https://huggingface.co/collections/joykirat/tmin-6b0ef83f6100469b120f2bf2">Models &amp; data</a> ·
   📦 <a href="https://huggingface.co/datasets/joykirat/TMin-ZPD-Pools">ZPD task pools</a> ·
   🧭 <a href="REPRODUCE.md">Reproduction guide</a>
@@ -185,11 +185,12 @@ every figure and table of the paper, and `make_figures.py` to regenerate them.
 ## Citation
 
 ```bibtex
-@article{tmin2026,
-  title  = {TMin: Efficiently Post-Training Terminal Agents and Studying Reward Hacking at Academic Scale},
-  author = {Anonymous Authors},
-  year   = {2026},
-  note   = {Under review at TMLR}
+@article{khan2026tmin,
+  title   = {TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute},
+  author  = {Khan, Zaid and Singh, Joykirat and Tian, Runchu and Chen, Justin Chih-Yao and Nambi, Akshay and Lee, Hyunji and Stengel-Eskin, Elias and Bansal, Mohit},
+  journal = {arXiv preprint arXiv:2612.04874},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.04874}
 }
 ```
 
