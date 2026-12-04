@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software or the TMin models and ZPD task pools, please cite our paper."
+title: "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/joykirat18/Tmin"
+url: "https://arxiv.org/abs/2612.04874"
+authors:
+  - family-names: Khan
+    given-names: Zaid
+    affiliation: UNC Chapel Hill
+    email: zaidkhan@cs.unc.edu
+  - family-names: Singh
+    given-names: Joykirat
+    affiliation: UNC Chapel Hill
+  - family-names: Tian
+    given-names: Runchu
+    affiliation: UNC Chapel Hill
+  - family-names: Chen
+    given-names: Justin Chih-Yao
+    affiliation: UNC Chapel Hill
+  - family-names: Nambi
+    given-names: Akshay
+    affiliation: Microsoft Research
+  - family-names: Lee
+    given-names: Hyunji
+    affiliation: UNC Chapel Hill
+  - family-names: Stengel-Eskin
+    given-names: Elias
+    affiliation: UT Austin
+  - family-names: Bansal
+    given-names: Mohit
+    affiliation: UNC Chapel Hill
+preferred-citation:
+  type: article
+  title: "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute"
+  authors:
+    - family-names: Khan
+      given-names: Zaid
+    - family-names: Singh
+      given-names: Joykirat
+    - family-names: Tian
+      given-names: Runchu
+    - family-names: Chen
+      given-names: Justin Chih-Yao
+    - family-names: Nambi
+      given-names: Akshay
+    - family-names: Lee
+      given-names: Hyunji
+    - family-names: Stengel-Eskin
+      given-names: Elias
+    - family-names: Bansal
+      given-names: Mohit
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.04874"
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2612.04874"

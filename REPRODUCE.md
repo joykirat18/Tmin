@@ -288,8 +288,8 @@ three rotate with the final settings from update 0.
 | Run | Folder | Environments | Reward | Extra requirement |
 |---|---|---|---|---|
 | TMin-4B-Unhardened-Verifier | [`unhardened_verifier_stage1`](experiments/unhardened_verifier_stage1/README.md) → [`unhardened_verifier`](experiments/unhardened_verifier/README.md) | `tmax15k` | verifier | — |
-| TMin-4B-Unhardened-Judge | [`unhardened_judge`](experiments/unhardened_judge/README.md) | `tmax15k` | verifier + anti-cheating judge | `OPENROUTER_API_KEY` (~\$46 / 100 updates) |
-| TMin-4B-Unhardened-Rubrics | [`task_rubrics`](experiments/task_rubrics/README.md) → [`unhardened_rubrics`](experiments/unhardened_rubrics/README.md) | `tmax15k` | task-specific rubrics | `OPENROUTER_API_KEY` (~\$49 / 100 updates) |
+| TMin-4B-Unhardened-Judge | [`unhardened_judge`](experiments/unhardened_judge/README.md) | `tmax15k` | verifier + anti-cheating judge | `OPENROUTER_API_KEY` (~$46 / 100 RL steps) |
+| TMin-4B-Unhardened-Rubrics | [`task_rubrics`](experiments/task_rubrics/README.md) → [`unhardened_rubrics`](experiments/unhardened_rubrics/README.md) | `tmax15k` | task-specific rubrics | `OPENROUTER_API_KEY` (~$49 / 100 RL steps) |
 | TMin-4B-Hardened-Verifier | [`hardened_verifier`](experiments/hardened_verifier/README.md) | TMax v1.1 | verifier | — |
 
 Per run:

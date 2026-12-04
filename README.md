@@ -26,13 +26,13 @@ you should get.
 </p>
 
 **TMin** post-trains terminal agents with RL on a small pool of tasks that the untrained model
-sometimes solves (its *Zone of Proximal Difficulty*, ZPD). It keeps 64 of them active and replaces
+sometimes solves (its *Zone of Proximal Development*, ZPD). It keeps 64 of them active and replaces
 each task once the model masters it or keeps failing it. The baseline, **Single-Visit**, visits each
 of thousands of TMax environments once, as TMax does.
 
 ## Numbers you should get
 
-| Model | Hardware | Updates | Wall-clock | TB-Lite | TB 2.1 | AIME 24/25 | SWE-bench Verified |
+| Model | Hardware | RL steps | Wall-clock | TB-Lite | TB 2.1 | AIME 24/25 | SWE-bench Verified |
 |---|---|---|---|---|---|---|---|
 | Qwen3.5-4B (base) | – | 0 | – | 31.4 ± 2.4 | 16.9 ± 1.4 | 51.7 ± 2.0 | 27.0 ± 1.0 |
 | **TMin-4B** | 4× RTX 6000 Ada (48 GB) | 100 | 2.4 days | 44.9 ± 1.1 | 24.1 ± 0.9 | 82.1 ± 0.8 | 39.3 ± 0.3 |
@@ -43,7 +43,7 @@ of thousands of TMax environments once, as TMax does.
 | TMin-27B-Judge | 8× H100 80 GB | 100 | 2.1 days | 74.5 ± 2.1 | 48.1 ± 0.5 | – | – |
 
 <sub>Pass@1 (%), mean ± one standard error over evaluation repetitions (three for TerminalBench), with
-this repository's harness and Docker sandboxes. Wall-clock is the summed per-update training time from
+this repository's harness and Docker sandboxes. Wall-clock is the summed per-step training time from
 the run logs, without evaluation or restarts. 4B runs use two GPUs for the trainer and two for vLLM;
 27B runs use four and four. SWE-bench Verified is scored on a fixed 100-task subset
 ([`experiments/eval_ood_and_hacking`](experiments/eval_ood_and_hacking)). Numbers for the
@@ -83,7 +83,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/eval_terminalbench/run_one.sh tblite tm
 
 ```bash
 uv run python scripts/prepare_tasks.py                                                   # install the training tasks
-SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml                # 2-update smoke test
+SMOKE=1 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml                # 2-step smoke test
 CUDA_VISIBLE_DEVICES=0,1,2,3 experiments/tmin_4b/run.sh rl.toml --max-steps 200
 ```
 
@@ -136,7 +136,7 @@ One folder per training run or evaluation, each with its config, launcher and RE
 | [`one_pass_and_pool_size`](experiments/one_pass_and_pool_size) | **Single-Visit-4B** and the pool-size ablation |
 | [`tmin_27b`](experiments/tmin_27b) | **TMin-27B** |
 | [`tmin_27b_judge`](experiments/tmin_27b_judge) | **TMin-27B-Judge** |
-| [`unhardened_verifier_stage1`](experiments/unhardened_verifier_stage1), [`unhardened_verifier`](experiments/unhardened_verifier) | **TMin-4B-Unhardened-Verifier** (updates 0–50, then 50–200) |
+| [`unhardened_verifier_stage1`](experiments/unhardened_verifier_stage1), [`unhardened_verifier`](experiments/unhardened_verifier) | **TMin-4B-Unhardened-Verifier** (RL steps 0–50, then 50–200) |
 | [`unhardened_judge`](experiments/unhardened_judge) | **TMin-4B-Unhardened-Judge** |
 | [`task_rubrics`](experiments/task_rubrics), [`unhardened_rubrics`](experiments/unhardened_rubrics) | task rubrics, then **TMin-4B-Unhardened-Rubrics** |
 | [`hardened_verifier`](experiments/hardened_verifier) | **TMin-4B-Hardened-Verifier** |
@@ -178,7 +178,7 @@ every figure and table of the paper, and `make_figures.py` to regenerate them.
 - **4B training:** four 48 GB GPUs (RTX 6000 Ada / A6000 / L40S). **27B training:** one node of 8× H100 80 GB.
 - **Sandboxes:** a Docker host with plenty of CPU, RAM and fast disk. A 4B run keeps up to ~36
   1-CPU / 2 GB containers in flight.
-- **Judge and rubric runs:** an `OPENROUTER_API_KEY` (under \$50 per 100 updates).
+- **Judge and rubric runs:** an `OPENROUTER_API_KEY` (under $50 per 100 RL steps).
 
 </details>
 
